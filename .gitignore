@@ -1,0 +1,16 @@
+# team Drive files: only the taxonomy is in the repo
+/drive/*
+!/drive/Metallurgy_Concept_Taxonomy.md
+
+# pipeline outputs and environment (symlinks to shared storage)
+/data
+/.venv
+/venv
+
+# class slides (kept outside the repo for now)
+/slides/
+
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store

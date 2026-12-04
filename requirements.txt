@@ -1,0 +1,11 @@
+numpy<2
+scipy<1.14
+pandas
+scikit-learn
+gensim==4.3.3
+pylatexenc
+ruptures
+pyyaml
+tqdm
+jieba
+pytest
