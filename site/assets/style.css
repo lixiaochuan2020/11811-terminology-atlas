@@ -201,6 +201,8 @@ mark { background: var(--mark); color: var(--mark-ink); padding: 0 2px; border-r
   border: 1px solid var(--line); background: transparent; color: var(--muted); cursor: pointer;
 }
 .theme-btn:hover { color: var(--fg); border-color: var(--line-strong); }
+.corpus-sel { max-width: 15rem; min-width: 0; text-overflow: ellipsis; }
+body.is-switching .main { opacity: 0.45; transition: opacity 0.15s; pointer-events: none; }
 
 /* Main column */
 .main { flex: 1 0 auto; width: 100%; outline: none; }
@@ -725,7 +727,8 @@ table.data tr:last-child td { border-bottom: 0; }
   .topbar-inner { gap: 10px; flex-wrap: wrap; padding-block: 6px; }
   .brand-text { font-size: 0.95rem; }
   .nav { order: 3; flex-basis: 100%; margin-inline: -4px; }
-  .topbar-tools { margin-left: auto; }
+  .topbar-tools { margin-left: auto; min-width: 0; }
+  .corpus-sel { max-width: 52vw; }
   .hero .wrap { padding-block: 32px 28px; gap: 18px; }
   .panel { padding: 14px; }
   .bar-row { grid-template-columns: minmax(0, 120px) minmax(0, 1fr) 40px; }

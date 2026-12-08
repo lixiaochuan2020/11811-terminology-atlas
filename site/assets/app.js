@@ -32,6 +32,8 @@ const S = {
   drift: { term: null, query: null, period: null },
   about: { lang: null },
   lastRoute: null,
+  corpora: [], // from data/corpora.json; each corpus has its own data/<id>/ folder
+  corpus: null,
 };
 
 /* ---------- small helpers ---------- */
@@ -153,8 +155,12 @@ const tip = {
 
 /* ---------- data loading & indexing ---------- */
 async function loadJSON(name) {
+  return fetchJSON(S.corpus ? `data/${S.corpus}/${name}.json` : `data/${name}.json`);
+}
+
+async function fetchJSON(path) {
   try {
-    const r = await fetch(`data/${name}.json`, { cache: 'no-cache' });
+    const r = await fetch(path, { cache: 'no-cache' });
     if (!r.ok) return null;
     return await r.json();
   } catch (e) {
@@ -1008,7 +1014,7 @@ function viewFindings() {
   const st = findingStats();
   const nDocs = (D.meta.sources || []).reduce((a, s) => a + (s.n_docs || 0), 0);
   page.append(h('div', { class: 'section-title' }, h('h2', null, 'Findings'),
-    h('p', null, `What the pipeline finds in ${fmtInt(nDocs)} English papers from the Rollett library. The Chinese comparison (H2) and the extraction-quality study (H3) need data that is not in yet.`)));
+    h('p', null, `What the pipeline finds in ${fmtInt(nDocs)} English papers (${corpusPhrase()}). The Chinese comparison (H2) and the extraction-quality study (H3) need data that is not in yet.`)));
   const kpi = (big, label, sub) => h('div', { class: 'kpi' }, h('div', { class: 'kpi-big' }, big), h('div', { class: 'kpi-label' }, label), sub ? h('div', { class: 'kpi-sub' }, sub) : null);
   const ev = st.ev;
   page.append(h('div', { class: 'kpis' },
@@ -1072,13 +1078,32 @@ function viewFindings() {
   page.append(tm);
 
   page.append(h('section', { class: 'panel caveats' }, h('div', { class: 'panel-head' }, h('h3', null, 'How far these results go')),
-    h('ul', null,
-      h('li', null, 'The seed list (28 concepts, 110 names) and the event years were drafted by the pipeline team from domain knowledge. The MSE teammates have not reviewed them yet.'),
-      h('li', null, 'All counts come from one English library, collected by one materials group. It leans toward texture, EBSD and additive manufacturing.'),
-      h('li', null, 'Before 1990 almost every record is a title only, so early curves rest on titles.'),
-      h('li', null, 'The event test is descriptive. The events were picked knowing the history, so a baseline with random event years is still needed before H1 can be called supported.'),
-      h('li', null, 'Time-model periods before 2000 are small (140k tokens for 1950–1989), so most old names are too rare to rank there.'))));
+    h('ul', null, caveats().map((c) => h('li', null, c)))));
   return page;
+}
+
+function caveats() {
+  const D = S.D;
+  const src = (D.meta.sources || [])[0] || {};
+  const out = ['The seed list (28 concepts, 110 names) and the event years were drafted by the pipeline team from domain knowledge. The MSE teammates have not reviewed them yet.'];
+  if (src.id === 'abstracts') {
+    out.push('Counts come from 38 metals journals at Elsevier and Springer Nature chosen by the team. 18,260 of the 61,900 papers are on metal additive manufacturing, so AM names have far more papers than other concepts.');
+  } else if (src.id === 'fulltext') {
+    out.push('Only the Elsevier part of the team corpus (18 journals) has full text. The Springer Nature papers are in the abstracts corpus only.');
+    out.push('Full text also counts names in methods sections. Instrument and software names are counted more often than in abstracts: OIM is also the name of the EBSD software, which is why orientation imaging microscopy switches to EBSD so late here.');
+    out.push('Before about 1995 the text is OCR of scanned pages. OCR breaks some words, so early counts are slightly low.');
+  } else {
+    out.push('All counts come from one English library, collected by one materials group. It leans toward texture, EBSD and additive manufacturing.');
+  }
+  const dpy = (D.meta.docs_per_year || {}).en || {};
+  const apy = (D.meta.abstracts_per_year || {}).en || {};
+  let n = 0, a = 0;
+  for (const [y, c] of Object.entries(dpy)) if (+y < 1990) { n += c; a += apy[y] || 0; }
+  if (src.id !== 'fulltext' && n && a / n < 0.5) out.push('Before 1990 most records are a title only, so early curves rest on titles.');
+  out.push('The event test is descriptive. The events were picked knowing the history, so a baseline with random event years is still needed before H1 can be called supported.');
+  const tok = (D.drift && D.drift.model && D.drift.model.tokens) || {};
+  if (isNum(tok.p1) && tok.p1 < 2e6) out.push(`Time-model periods before 2000 are small (${d3.format('.2~s')(tok.p1)} tokens for 1950–1989), so most old names are too rare to rank there.`);
+  return out;
 }
 
 function h1Mini(r) {
@@ -1729,8 +1754,8 @@ function viewAbout() {
   const hasLLM = D.terms.some((t) => t.provenance === 'llm');
   const hasLink = D.edges.some((e) => e.provenance === 'embedding' || e.provenance === 'llm');
   const steps = [
-    ['Collect', 'Rollett BibDesk library (English). Chinese papers from OpenAlex are next', true],
-    ['Clean', 'One record per paper: language, year, title, abstract', true],
+    ['Collect', `${corpusPhrase()}. Chinese papers from OpenAlex are next`, true],
+    ['Clean', `One record per paper: language, year, ${(D.meta.sources || [])[0]?.text || 'title and abstract'}`, true],
     ['Match seed names', 'Hand-listed names and acronyms, counted per year', hasCounts],
     ['Extract with an LLM', 'Methods, materials and findings with evidence spans', hasLLM],
     ['Link names', 'Multilingual embeddings propose pairs; teammates review them', hasLink],
@@ -1748,7 +1773,7 @@ function viewAbout() {
   const paintCorpus = () => {
     cPanel.innerHTML = '';
     cPanel.append(h('div', { class: 'panel-head' }, h('div', { class: 'section-title' }, h('h3', null, 'What the corpus covers'),
-      h('p', null, 'Documents per year, and how many of them have an abstract. Before 1990 almost every record is a title only, so trends for early decades rest on titles.')),
+      h('p', null, corpusCoverageNote())),
     langs.length > 1 ? h('select', { class: 'select', id: 'about-lang', 'aria-label': 'Language', onchange: (ev) => { S.about.lang = ev.target.value; paintCorpus(); } }, langs.map((l) => h('option', { value: l, selected: l === S.about.lang ? true : null }, langName(l)))) : null));
     if (!langs.length) { cPanel.append(h('div', { class: 'empty' }, 'No corpus statistics in meta.json yet.')); return; }
     const box = h('div');
@@ -1768,7 +1793,7 @@ function viewAbout() {
 
   page.append(h('div', { class: 'two-col' },
     h('section', { class: 'panel' }, h('div', { class: 'panel-head' }, h('h3', null, 'Data sources')),
-      (D.meta.sources || []).length ? h('div', { class: 'sources' }, D.meta.sources.map((s) => h('div', null, h('b', null, s.name || s.id), h('div', { class: 'muted' }, [langName(s.lang), s.n_docs != null ? `${fmtInt(s.n_docs)} documents` : null, s.n_abstracts != null ? `${fmtInt(s.n_abstracts)} with abstracts` : null].filter(Boolean).join(' · ')))))
+      (D.meta.sources || []).length ? h('div', { class: 'sources' }, D.meta.sources.map((s) => h('div', null, h('b', null, s.name || s.id), h('div', { class: 'muted' }, [langName(s.lang), s.n_docs != null ? `${fmtInt(s.n_docs)} documents` : null, s.n_abstracts != null ? `${fmtInt(s.n_abstracts)} with abstracts` : null, s.text ? `matched in ${s.text}` : null].filter(Boolean).join(' · ')))))
         : h('div', { class: 'empty' }, 'No sources listed in meta.json.')),
     h('section', { class: 'panel' }, h('div', { class: 'panel-head' }, h('h3', null, 'Team')),
       h('div', { class: 'team' },
@@ -1811,6 +1836,65 @@ function drawCorpus(box, lang) {
       tip.show(`<div class="tt-title">${yr}</div><div class="tt-row"><span>documents</span><span>${fmtInt(+(docs[yr] || 0))}</span></div><div class="tt-row"><span>with abstract</span><span>${fmtInt(+(abs[yr] || 0))}</span></div>`, ev);
     }).on('pointerleave', () => tip.hide());
   box.append(h('div', { class: 'legend' }, h('span', null, h('i', { style: 'background:var(--line-strong)' }), 'all documents'), h('span', null, h('i', { style: 'background:var(--accent)' }), 'with an abstract')));
+}
+
+/* ---------- corpus ---------- */
+function corpusPhrase() {
+  const src = (S.D.meta.sources || [])[0];
+  if (!src) return 'no corpus listed';
+  return `${src.name}; matched in ${src.text || 'title and abstract'}`;
+}
+
+function corpusCoverageNote() {
+  const src = (S.D.meta.sources || [])[0] || {};
+  if (src.id === 'fulltext') return 'Documents per year. Every document here has its full article text: structured XML from about 1995, OCR of scanned pages before that.';
+  const dpy = (S.D.meta.docs_per_year || {}).en || {};
+  const apy = (S.D.meta.abstracts_per_year || {}).en || {};
+  let n = 0, a = 0;
+  for (const [y, c] of Object.entries(dpy)) if (+y < 1990) { n += c; a += apy[y] || 0; }
+  if (n && a / n < 0.5) return 'Documents per year, and how many of them have an abstract. Before 1990 most records are a title only, so trends for early decades rest on titles.';
+  return 'Documents per year, and how many of them have an abstract.';
+}
+
+async function loadData() {
+  const names = ['meta', 'concepts', 'terms', 'edges', 'drift'];
+  const vals = await Promise.all(names.map(loadJSON));
+  const raw = Object.fromEntries(names.map((n, i) => [n, vals[i]]));
+  S.D = buildIndex(raw);
+  document.getElementById('mock-badge').hidden = !S.D.meta.mock;
+  const foot = document.getElementById('footer-gen');
+  foot.textContent = '';
+  if (S.D.meta.generated_at) {
+    const d = new Date(S.D.meta.generated_at);
+    foot.textContent = `Data generated ${Number.isNaN(d.getTime()) ? S.D.meta.generated_at : d.toISOString().slice(0, 10)}${S.D.meta.mock ? ' · example data' : ''}`;
+  }
+  return !!(vals[1] || vals[2]);
+}
+
+function setupCorpusPicker() {
+  const sel = document.getElementById('corpus-sel');
+  if (!sel || S.corpora.length < 2) return;
+  sel.innerHTML = '';
+  for (const c of S.corpora) {
+    sel.append(h('option', { value: c.id, selected: c.id === S.corpus ? true : null }, c.label));
+  }
+  sel.title = (S.corpora.find((c) => c.id === S.corpus) || {}).description || '';
+  sel.hidden = false;
+  sel.addEventListener('change', async () => {
+    S.corpus = sel.value;
+    sel.title = (S.corpora.find((c) => c.id === S.corpus) || {}).description || '';
+    try { localStorage.setItem('atlas-corpus', S.corpus); } catch (e) { /* ignore */ }
+    sel.disabled = true;
+    document.body.classList.add('is-switching');
+    try {
+      await loadData();
+      S.lastRoute = null;
+      render();
+    } finally {
+      sel.disabled = false;
+      document.body.classList.remove('is-switching');
+    }
+  });
 }
 
 /* ---------- router ---------- */
@@ -1876,16 +1960,16 @@ async function boot() {
     main.append(h('div', { class: 'wrap page' }, h('div', { class: 'empty' }, h('strong', null, 'The charting library did not load.'), 'Check the network connection and reload the page.')));
     return;
   }
-  const names = ['meta', 'concepts', 'terms', 'edges', 'drift'];
-  const vals = await Promise.all(names.map(loadJSON));
-  const raw = Object.fromEntries(names.map((n, i) => [n, vals[i]]));
-  S.D = buildIndex(raw);
-  if (S.D.meta.mock) document.getElementById('mock-badge').hidden = false;
-  if (S.D.meta.generated_at) {
-    const d = new Date(S.D.meta.generated_at);
-    document.getElementById('footer-gen').textContent = `Data generated ${Number.isNaN(d.getTime()) ? S.D.meta.generated_at : d.toISOString().slice(0, 10)}${S.D.meta.mock ? ' · example data' : ''}`;
+  const index = await fetchJSON('data/corpora.json');
+  if (index && Array.isArray(index.corpora) && index.corpora.length) {
+    S.corpora = index.corpora;
+    let saved = null;
+    try { saved = localStorage.getItem('atlas-corpus'); } catch (e) { /* storage unavailable */ }
+    S.corpus = (S.corpora.find((c) => c.id === saved) || S.corpora.find((c) => c.id === index.default) || S.corpora[0]).id;
+    setupCorpusPicker();
   }
-  if (!vals[1] && !vals[2]) {
+  const ok = await loadData();
+  if (!ok) {
     main.innerHTML = '';
     main.append(h('div', { class: 'wrap page' }, h('div', { class: 'empty' }, h('strong', null, 'No data files found.'), 'The site expects data/meta.json, concepts.json, terms.json, edges.json and drift.json next to this page.')));
     return;

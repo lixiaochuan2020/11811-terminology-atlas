@@ -77,11 +77,13 @@ A concept groups its terms. Edges between terms record renaming and translation,
 
 ## Document and mention (pipeline tables, not shown as nodes)
 
-Document (`data/docs.jsonl`): `doc_id, source, lang, year, venue, doi, url, title, abstract, keywords, has_abstract`.
+Document (`data/docs.jsonl`): `doc_id, source, lang, year, venue, doi, url, title, abstract, keywords, has_abstract`. Team-corpus documents add `publisher, topic`; full-text documents add `body` (article text) and `body_kind` (`xml` or `ocr`).
 
-Mention (`data/mentions.jsonl`): `doc_id, term_id, matched, field (title|abstract), start, end, method, confidence`.
+Mention (`data/mentions.jsonl`): `doc_id, term_id, matched, field (title|abstract|body), start, end, method, confidence`.
 
-## Files the website reads (`site/data/`)
+## Files the website reads (`site/data/<corpus>/`)
+
+`site/data/corpora.json` lists the corpus folders: `{default, corpora: [{id, label, description, n_docs}]}`.
 
 | File | Content |
 |---|---|

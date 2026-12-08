@@ -6,7 +6,8 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent  # ~/11811
-DATA = ROOT / "data"  # symlink to /mnt/weka/shrd/ci/xiaochuan.li/11811/data
+# one data directory per corpus run; MLP_DATA picks it (default: data/, the Rollett library)
+DATA = Path(os.environ["MLP_DATA"]) if os.environ.get("MLP_DATA") else ROOT / "data"
 DRIVE = ROOT / "drive"
 SITE_DATA = ROOT / "site" / "data"
 

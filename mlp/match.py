@@ -1,4 +1,4 @@
-"""Dictionary matcher: find seed terms in document titles and abstracts.
+"""Dictionary matcher: find seed terms in document titles, abstracts and (if present) full-text bodies.
 
 Rules (see seeds.yaml header):
   * long forms and variants: case-insensitive, hyphen/space-insensitive, optional plural -s/-es
@@ -11,12 +11,13 @@ Rules (see seeds.yaml header):
 """
 import argparse
 import collections
+import multiprocessing as mp
 import re
 
 from .seeds import load_seeds
 from .util import DATA, norm_dashes, read_jsonl, write_jsonl
 
-FIELDS = ("title", "abstract")
+FIELDS = ("title", "abstract", "body")
 
 
 def _norm_key(s: str) -> str:
@@ -95,19 +96,40 @@ class Matcher:
         return out
 
 
+_M = None
+
+
+def _init_worker():
+    global _M
+    _M = Matcher(load_seeds())
+
+
+def _match_one(d):
+    return d["doc_id"], d["year"], d["lang"], _M.match_doc(d)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--docs", default=str(DATA / "docs.jsonl"))
     ap.add_argument("--out", default=str(DATA / "mentions.jsonl"))
+    ap.add_argument("--workers", type=int, default=1)
     a = ap.parse_args(argv)
-    matcher = Matcher(load_seeds())
     per_term = collections.Counter()
 
     def rows():
-        for d in read_jsonl(a.docs):
-            for m in matcher.match_doc(d):
+        if a.workers > 1:
+            pool = mp.Pool(a.workers, initializer=_init_worker)
+            results = pool.imap(_match_one, read_jsonl(a.docs), chunksize=32)
+        else:
+            _init_worker()
+            pool, results = None, map(_match_one, read_jsonl(a.docs))
+        for doc_id, year, lang, ms in results:
+            for m in ms:
                 per_term[m["term_id"]] += 1
-                yield {"doc_id": d["doc_id"], "year": d["year"], "lang": d["lang"], **m, "method": "dictionary", "confidence": 1.0}
+                yield {"doc_id": doc_id, "year": year, "lang": lang, **m, "method": "dictionary", "confidence": 1.0}
+        if pool:
+            pool.close()
+            pool.join()
 
     n = write_jsonl(a.out, rows())
     print(f"wrote {n} mentions -> {a.out}")

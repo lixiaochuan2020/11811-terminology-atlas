@@ -56,8 +56,9 @@ def main(argv=None):
     meta = {
         "generated_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "mock": False,
-        "sources": [{"id": "rollett", "name": "Rollett BibDesk library (CMU MSE)", "lang": "en",
-                     "n_docs": stats["n_docs"], "n_abstracts": stats["n_abstracts"]}],
+        "sources": [stats.get("source") or {"id": "rollett", "name": "Rollett BibDesk library (CMU MSE)", "lang": "en",
+                                            "text": "title and abstract",
+                                            "n_docs": stats["n_docs"], "n_abstracts": stats["n_abstracts"]}],
         "docs_per_year": {l: v for l, v in stats["docs_per_year"].items() if l in ("en", "zh")},
         "abstracts_per_year": {l: v for l, v in stats["abstracts_per_year"].items() if l in ("en", "zh")},
         "periods": periods,

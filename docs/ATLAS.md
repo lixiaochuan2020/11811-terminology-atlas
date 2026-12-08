@@ -5,19 +5,21 @@ The atlas is the start view of the website (`#space`). Every concept and every n
 ## Data flow
 
 ```
-drive/bibdesk-library-rollett.bib + mlp/seeds.yaml
+a corpus (.bib, optional full-text zip) + mlp/seeds.yaml
   → mlp/ pipeline (ingest → match → series → drift → export)
-  → site/data/*.json
+  → site/data/<corpus>/*.json, listed in site/data/corpora.json
   → site/assets/app.js    (router; loads the JSON)
   → site/assets/space.js  (the 3D view, loaded only when #space opens)
 ```
 
-| File | What the atlas takes from it |
+Each corpus has its own folder (`rollett`, `abstracts`, `fulltext`); the picker in the top bar switches between them and reloads the same views.
+
+| File (in `site/data/<corpus>/`) | What the atlas takes from it |
 |---|---|
-| `site/data/concepts.json` | 28 concepts: label, taxonomy code, definition, paper count, renaming test results |
-| `site/data/terms.json` | 110 names: papers per year, share, first/peak year, earliest examples |
-| `site/data/edges.json` | 90 links (renamed to, translation of, same as, …) and papers that mention both names |
-| `site/data/meta.json` | corpus size and the 6 naming events (year, label, concepts) |
+| `concepts.json` | 28 concepts: label, taxonomy code, definition, paper count, renaming test results |
+| `terms.json` | 110 names: papers per year, share, first/peak year, earliest examples |
+| `edges.json` | 90 links (renamed to, translation of, same as, …) and papers that mention both names |
+| `meta.json` | corpus name and size, and the 6 naming events (year, label, concepts) |
 
 [`docs/SCHEMA.md`](SCHEMA.md) lists every field.
 
@@ -57,5 +59,5 @@ You need an internet connection for three.js, d3 and the web fonts.
 ## Change what it shows
 
 1. Edit `mlp/seeds.yaml` to add or fix concepts, names, links or events.
-2. Rerun the pipeline. See the README; it needs the Rollett `.bib` from the team Drive at `drive/bibdesk-library-rollett.bib`.
-3. Copy the exported JSON into `site/data/` and reload the page.
+2. Rerun the pipeline. See the README; it needs the corpus files from the team Drive.
+3. Copy the exported JSON into `site/data/<corpus>/`, run `python -m mlp.site_index`, and reload the page.

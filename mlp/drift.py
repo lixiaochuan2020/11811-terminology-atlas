@@ -21,6 +21,7 @@
     python -m mlp.drift [--workers 64]
 """
 import argparse
+import multiprocessing as mp
 import collections
 import hashlib
 import json
@@ -84,14 +85,14 @@ def unphrase(sent, seed_internal):
 
 
 def doc_sentences(doc: dict, matcher: Matcher, terms: dict):
-    """Title + abstract -> list of token lists, with seed-term mentions merged into one token."""
+    """Title + abstract (+ full-text body) -> list of token lists, seed-term mentions merged into one token."""
     spans = collections.defaultdict(list)
     for m in matcher.match_doc(doc):
         t = terms[m["term_id"]]
         if t["lang"] == "en":
             spans[m["field"]].append((m["start"], m["end"], internal_token(t)))
     sents = []
-    for field in ("title", "abstract"):
+    for field in ("title", "abstract", "body"):
         text = norm_dashes(doc.get(field) or "")
         if not text:
             continue
@@ -108,16 +109,35 @@ def doc_sentences(doc: dict, matcher: Matcher, terms: dict):
     return sents
 
 
-def build_corpora(seeds: dict):
-    terms = {t["id"]: t for t in seeds["terms"]}
-    matcher = Matcher(seeds)
-    corp = collections.defaultdict(list)
+_W = None
+
+
+def _init_worker():
+    global _W
+    seeds = load_seeds()
+    _W = (Matcher(seeds), {t["id"]: t for t in seeds["terms"]})
+
+
+def _doc_job(d):
+    return period_of(d["year"]), doc_sentences(d, *_W)
+
+
+def _en_docs():
     for d in read_jsonl(DATA / "docs.jsonl"):
-        if d["lang"] != "en":
-            continue
-        pid = period_of(d["year"])
-        if pid:
-            corp[pid].extend(doc_sentences(d, matcher, terms))
+        if d["lang"] == "en" and period_of(d["year"]):
+            yield d
+
+
+def build_corpora(seeds: dict, workers: int = 1):
+    corp = collections.defaultdict(list)
+    if workers > 1:
+        with mp.Pool(workers, initializer=_init_worker) as pool:
+            for pid, sents in pool.imap(_doc_job, _en_docs(), chunksize=16):
+                corp[pid].extend(sents)
+    else:
+        _init_worker()
+        for pid, sents in map(_doc_job, _en_docs()):
+            corp[pid].extend(sents)
     return corp
 
 
@@ -164,7 +184,7 @@ def main(argv=None):
     seed_internal = {internal_token(t) for t in en_terms}
 
     print("building corpora…", flush=True)
-    corp = build_corpora(seeds)
+    corp = build_corpora(seeds, a.workers)
     all_sents = [s for pid, _, _, _ in PERIODS for s in corp[pid]]
     phr = Phrases(all_sents, min_count=15, threshold=0.5, scoring="npmi", connector_words=ENGLISH_CONNECTOR_WORDS).freeze()
 

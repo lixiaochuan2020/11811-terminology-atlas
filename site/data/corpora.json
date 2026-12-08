@@ -1,0 +1,23 @@
+{
+ "default": "abstracts",
+ "corpora": [
+  {
+   "id": "abstracts",
+   "label": "Team corpus · abstracts (61,900)",
+   "description": "Team corpus: Elsevier + Springer Nature abstracts; matched in title and abstract",
+   "n_docs": 61900
+  },
+  {
+   "id": "fulltext",
+   "label": "Team corpus · full text (36,085)",
+   "description": "Elsevier full text (from the team corpus); matched in title, abstract and full article text",
+   "n_docs": 36085
+  },
+  {
+   "id": "rollett",
+   "label": "Rollett library (52,126)",
+   "description": "Rollett BibDesk library (CMU MSE); matched in title and abstract",
+   "n_docs": 52126
+  }
+ ]
+}
