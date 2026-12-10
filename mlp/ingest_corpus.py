@@ -94,6 +94,8 @@ def main(argv=None):
     ap.add_argument("--fulltext", help="elsevier.zip; if given, keep only entries with full text")
     ap.add_argument("--workers", type=int, default=1)
     ap.add_argument("--out", default=str(DATA / "docs.jsonl"))
+    ap.add_argument("--id", help="corpus id and name for another .bib in the same format, e.g. --id zh")
+    ap.add_argument("--name")
     a = ap.parse_args(argv)
     mode = "fulltext" if a.fulltext else "abstracts"
 
@@ -144,6 +146,9 @@ def main(argv=None):
                   "text": "title and abstract", "n_docs": n,
                   "n_abstracts": sum(d["has_abstract"] for d in docs),
                   "publishers": dict(collections.Counter(d["publisher"] for d in docs).most_common())}
+    if a.id:
+        source.update(id=a.id, name=a.name or a.id,
+                      lang=collections.Counter(d["lang"] for d in docs).most_common(1)[0][0])
     stats = {
         "source": source,
         "n_docs": n,

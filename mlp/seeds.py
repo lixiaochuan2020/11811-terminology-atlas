@@ -1,17 +1,19 @@
 """Load the seed list into concept nodes, term nodes and edges (see docs/SCHEMA.md).
 
 Seed sets, chosen with MLP_SEEDSETS (comma-separated, default "expert"):
-  expert  mlp/seeds.yaml, written by hand (provenance "seed")
+  expert  mlp/seeds.yaml, written by hand (provenance "seed"); MLP_SEEDS_FILE picks another expert list,
+          e.g. mlp/seeds_77.yaml
   llm     mlp/seeds_llm.yaml, written by `python -m mlp.expand write` (provenance "llm"); its concepts either
           are new or `extends:` an expert concept, adding names and relations to it
 """
 import os
+from pathlib import Path
 
 import yaml
 
 from .util import ROOT, slug
 
-SEEDS = ROOT / "mlp" / "seeds.yaml"
+SEEDS = Path(os.environ.get("MLP_SEEDS_FILE") or ROOT / "mlp" / "seeds.yaml")
 SEEDS_LLM = ROOT / "mlp" / "seeds_llm.yaml"
 EDGE_TYPES = {"renamed_to", "translation_of", "same_as", "broader", "related", "depends_on"}
 ORIGINS = {"native", "native_craft", "transliteration", "calque", "acronym", "trade_name", "standard"}

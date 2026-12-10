@@ -1001,7 +1001,9 @@ function termName(id) { const t = S.D.termById.get(id); return t ? t.surface : S
 function keyFindings() {
   const D = S.D;
   const st = findingStats();
-  const lp = D.concepts.find((c) => c.id === 'c.lpbf' && c.h1 && isNum(c.h1.crossover_year)) || D.concepts.find((c) => c.h1 && isNum(c.h1.crossover_year));
+  // only a testable pair (at least 10 papers for each name), the same rule as the findings table
+  const shown = (c) => c.h1 && isNum(c.h1.crossover_year) && (c.h1_all || []).some((r) => r.testable && r.from === c.h1.from && r.to === c.h1.to);
+  const lp = D.concepts.find((c) => c.id === 'c.lpbf' && shown(c)) || D.concepts.find(shown);
   const top = bestAnalogies()[0];
   const tiles = [];
   if (lp) tiles.push(h('a', { class: 'kf', href: conceptHref(lp.id) }, h('span', { class: 'kf-big' }, lp.h1.crossover_year),
@@ -1022,7 +1024,9 @@ function viewFindings() {
   const st = findingStats();
   const nDocs = (D.meta.sources || []).reduce((a, s) => a + (s.n_docs || 0), 0);
   page.append(h('div', { class: 'section-title' }, h('h2', null, 'Findings'),
-    h('p', null, `What the pipeline finds in ${fmtInt(nDocs)} English papers (${corpusPhrase()}). The Chinese comparison (H2) and the extraction-quality study (H3) need data that is not in yet.`)));
+    h('p', null, ((D.meta.sources || [])[0] || {}).id === 'zh'
+      ? `What the pipeline finds in ${fmtInt(nDocs)} Chinese papers (${corpusPhrase()}). The English–Chinese comparison (H2) is under Languages.`
+      : `What the pipeline finds in ${fmtInt(nDocs)} English papers (${corpusPhrase()}).${S.corpora.some((c) => c.h2_reference) ? ' The English–Chinese comparison (H2) is under Languages, on the Chinese corpus.' : ' The Chinese comparison (H2) and the extraction-quality study (H3) need data that is not in yet.'}`)));
   if (hasLLMPairs()) {
     const opts = [['all', 'All renamings'], ['seed', 'Expert list'], ['llm', 'LLM-added']];
     const seg = h('div', { class: 'seg', role: 'group', 'aria-label': 'Seed list' }, opts.map(([v, label]) => h('button', {
@@ -1110,10 +1114,14 @@ function caveats() {
   const src = (D.meta.sources || [])[0] || {};
   const nSeed = D.concepts.filter((c) => c.status !== 'llm').length;
   const nSeedNames = D.terms.filter((t) => t.provenance !== 'llm').length;
-  const out = [`The expert seed list (${fmtInt(nSeed)} concepts, ${fmtInt(nSeedNames)} names) and its event years were written by the team from domain knowledge and extended in December 2026; not every entry has been checked yet. It is English-only.`];
+  const nZhNames = D.terms.filter((t) => t.provenance !== 'llm' && t.lang && t.lang !== 'en').length;
+  const out = [`The expert seed list (${fmtInt(nSeed)} concepts, ${fmtInt(nSeedNames)} names${nZhNames ? `, ${fmtInt(nZhNames)} of them Chinese` : ''}) and its event years were written by the team from domain knowledge; not every entry has been checked yet.${nZhNames ? '' : ' It is English-only.'}`];
   if (D.terms.some((t) => t.provenance === 'llm')) out.push('The LLM-added renamings are a separate list. An LLM proposed and checked them, and the team has not reviewed them yet.');
   if (src.id === 'abstracts') {
     out.push('Counts come from 38 metals journals at Elsevier and Springer Nature chosen by the team. 18,260 of the 61,900 papers are on metal additive manufacturing, so AM names have far more papers than other concepts.');
+  } else if (src.id === 'zh') {
+    out.push('The Chinese corpus samples six years only (2005, 2007, 2010, 2015, 2020 and 2024), from Chinese metallurgy journals listed on NAPSTIC. A first year or switch year can only be one of these years, and a first year of 2005 means 2005 or earlier.');
+    out.push('The time-sequence model reads English text only, so it is not run on this corpus.');
   } else if (src.id === 'fulltext') {
     out.push('Only the Elsevier part of the team corpus (18 journals) has full text. The Springer Nature papers are in the abstracts corpus only.');
     out.push('Full text also counts names in methods sections. Instrument and software names are counted more often than in abstracts: OIM is also the name of the EBSD software, which is why orientation imaging microscopy switches to EBSD so late here.');
@@ -1447,6 +1455,10 @@ function viewDrift() {
     h('p', null, 'A word-embedding model is trained separately on each period of the corpus, and the periods are rotated into one shared space. A term\'s neighbours show what it was used alongside in each period; a low similarity between periods means its usage changed.'));
   page.append(intro);
   if (!D.drift) {
+    if (((S.D.meta.sources || [])[0] || {}).id === 'zh') {
+      page.append(h('div', { class: 'empty' }, h('strong', null, 'Not run on this corpus.'), 'The time-sequence model reads English text only. Pick an English corpus in the corpus menu to see it.'));
+      return page;
+    }
     page.append(h('div', { class: 'empty' }, h('strong', null, 'The time-sequence model has not been exported yet.'), 'drift.json is empty or missing. Once the per-period embeddings are trained, this page shows each term\'s neighbours by period, its path through the shared space, and temporal analogies.'));
     return page;
   }
@@ -1671,21 +1683,51 @@ function viewLanguages() {
   page.append(h('div', { class: 'section-title' }, h('h2', null, 'Across languages'),
     h('p', null, 'H2 asks whether Chinese literature adopts English-origin terms after a delay, and whether it borrows the sound or translates the meaning. First years are first appearances in our corpus, not historical origins.')));
   const zhLangs = [...new Set(D.terms.map((t) => t.lang).filter((l) => l && l !== 'en'))];
+  const cur = S.corpora.find((c) => c.id === S.corpus) || {};
+  const ref = cur.h2_reference ? S.corpora.find((c) => c.id === cur.h2_reference) : null;
+  let enFirst = (cid) => firstYearByLang(cid, 'en');
+  if (ref) {
+    S.refTerms = S.refTerms || {};
+    if (!(ref.id in S.refTerms)) {
+      S.refTerms[ref.id] = null; // loading
+      fetchJSON(`data/${ref.id}/terms.json`).then((v) => {
+        S.refTerms[ref.id] = v || [];
+        if (currentRoute().name === 'languages' && S.corpus === cur.id) render();
+      });
+    }
+    const byC = new Map();
+    for (const t of S.refTerms[ref.id] || []) {
+      if (t.lang === 'en' && isNum(t.first_year)) byC.set(t.concept_id, Math.min(byC.get(t.concept_id) ?? Infinity, t.first_year));
+    }
+    enFirst = (cid) => (byC.has(cid) ? byC.get(cid) : null);
+    page.append(h('p', { class: 'muted' }, `English first years: ${ref.label}. Chinese first years: ${cur.label}, which samples only 2005, 2007, 2010, 2015, 2020 and 2024, so a Chinese first year of 2005 means 2005 or earlier.`));
+  } else if (S.corpora.some((c) => c.h2_reference)) {
+    page.append(h('p', { class: 'muted' }, 'This is an English corpus; the few Chinese names below come from papers in it that contain Chinese text. Pick the Chinese corpus in the corpus menu to compare it with English.'));
+  }
   // dumbbell
   const rows = [];
   for (const c of D.concepts) {
-    const en = firstYearByLang(c.id, 'en');
+    const en = enFirst(c.id);
     for (const l of zhLangs) {
       const o = firstYearByLang(c.id, l);
       if (en != null && o != null) rows.push({ c, en, o, lang: l, lag: o - en });
     }
   }
+  if (ref && rows.length) {
+    // a Chinese first year equal to the first sampled year only says "this year or earlier": no lag can be read off
+    const first = Math.min(...rows.map((r) => r.o));
+    const censored = rows.filter((r) => r.o === first);
+    rows.splice(0, rows.length, ...rows.filter((r) => r.o !== first));
+    page.append(h('p', { class: 'muted' }, `${fmtInt(censored.length)} concepts already appear in the first Chinese sample (${first}), so their lag cannot be measured; they are left out of the chart. ${fmtInt(rows.length)} concepts first appear in a later Chinese sample.`));
+  }
   const dumb = h('section', { class: 'panel' }, h('div', { class: 'panel-head' }, h('div', { class: 'section-title' }, h('h3', null, 'Adoption lag'),
     h('p', null, 'First year a concept appears in English (left dot) and in Chinese (right dot). The number is the lag in years.'))));
   page.append(dumb);
   if (!rows.length) {
-    dumb.append(h('div', { class: 'empty' }, h('strong', null, 'Chinese counts are not in yet.'),
-      zhLangs.length ? 'Chinese names are listed from the seed list, but the Chinese corpus has not been counted, so there are no first-appearance years to compare. This chart fills in once it is.' : 'No non-English names are in the data yet.'));
+    dumb.append(h('div', { class: 'empty' }, h('strong', null, S.corpora.some((c) => c.h2_reference) ? 'Nothing to compare.' : 'Chinese counts are not in yet.'),
+      ref && S.refTerms[ref.id] === null ? 'Loading the English corpus…'
+        : S.corpora.some((c) => c.h2_reference) ? 'No concept has both an English and a Chinese first year here.'
+        : zhLangs.length ? 'Chinese names are listed from the seed list, but the Chinese corpus has not been counted, so there are no first-appearance years to compare. This chart fills in once it is.' : 'No non-English names are in the data yet.'));
   } else {
     requestAnimationFrame(() => drawDumbbell(dumb, rows));
     onResize(() => { dumb.querySelectorAll('svg').forEach((s) => s.remove()); drawDumbbell(dumb, rows); });
