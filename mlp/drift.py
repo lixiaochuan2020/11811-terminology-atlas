@@ -25,6 +25,7 @@ import multiprocessing as mp
 import collections
 import hashlib
 import json
+import pickle
 import re
 
 import numpy as np
@@ -141,6 +142,26 @@ def build_corpora(seeds: dict, workers: int = 1):
     return corp
 
 
+def save_model(model: Word2Vec, path) -> None:
+    """Write a checkpoint atomically: to <path>.tmp, then rename. gensim puts arrays above `sep_limit` into
+    side files named after the file it writes (<path>.tmp.wv.vectors.npy), which the rename would leave
+    behind, so every array is kept inside the one file."""
+    tmp = path.with_name(path.name + ".tmp")
+    model.save(str(tmp), sep_limit=2 ** 62)
+    tmp.rename(path)
+
+
+def load_model(path):
+    """-> the checkpoint, or None if there is none or it cannot be read (the period is then trained again)."""
+    if not path.exists():
+        return None
+    try:
+        return Word2Vec.load(str(path))
+    except (OSError, EOFError, ValueError, pickle.UnpicklingError) as e:  # missing side file, truncated file
+        print(f"  checkpoint {path.name} cannot be read ({e}); training again", flush=True)
+        return None
+
+
 def unit(m: np.ndarray) -> np.ndarray:
     return m / np.maximum(np.linalg.norm(m, axis=1, keepdims=True), 1e-9)
 
@@ -197,15 +218,12 @@ def main(argv=None):
         epochs = 10 if n > 3_000_000 else 25
         sig = hashlib.md5(f"{n}-{len(sents)}-{mc}-{epochs}-{DIM}".encode()).hexdigest()[:10]
         path = OUTDIR / f"w2v_{pid}_{sig}.model"
-        if path.exists():  # checkpoint from an earlier (preempted) run
-            model = Word2Vec.load(str(path))
-        else:
+        model = load_model(path)  # checkpoint from an earlier (preempted) run
+        if model is None:
             print(f"training {pid} ({label}): {n:,} tokens, {len(sents):,} sentences", flush=True)
             model = Word2Vec(sents, vector_size=DIM, window=5, min_count=mc, sg=1, negative=10,
                              epochs=epochs, workers=a.workers, seed=42)
-            tmp = path.with_name(path.name + ".tmp")
-            model.save(str(tmp))
-            tmp.rename(path)
+            save_model(model, path)
         kv[pid] = model.wv
         freqs[pid] = collections.Counter({w: model.wv.get_vecattr(w, "count") for w in model.wv.index_to_key})
         print(f"  {pid}: vocab {len(model.wv):,}", flush=True)
