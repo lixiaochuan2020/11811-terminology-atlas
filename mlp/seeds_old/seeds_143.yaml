@@ -1,0 +1,1866 @@
+# Seed concepts for the terminology graph.
+# Drafted from domain knowledge; Pawan and Brian should check every entry (years, origins, relations).
+# EN-ONLY COPY: all Chinese (lang: zh) terms and their translation links removed.
+# 2026-12 expansion: concepts added across taxonomy sections A-R. Renamings without a checked naming
+# event carry no year (series.py measures the switch from the corpus); events below 1993 or after
+# 2021 were checked against public sources when added.
+#
+# Per term:
+#   surface      the name as written (lowercase unless it is a proper noun)
+#   lang         en | zh
+#   abbrevs      acronyms, matched case-sensitively and only in documents that also contain a context word
+#   variants     other spellings counted as the same term
+#   needs_context  true -> the surface form itself is ambiguous; count it only with a context word
+#   context      optional term-level context words (override the concept's list for this term)
+#   origin       native | native_craft | transliteration | calque | acronym | trade_name | standard
+#   romanization / gloss_en   for Chinese terms
+# Relations use term surfaces (or concept ids for concept-level edges).
+#   renamed_to (older -> newer, with year) | translation_of (zh -> en) | same_as | broader | related | depends_on
+
+# Acronyms that are too ambiguous on their own: they count only when a long-form term of the
+# same concept also appears in the document.
+weak_abbrevs: [AM, RP, SFF, SLS, LBM, LENS, DMD, LMD, DLD, LSF, SMD, TAP, APT, DCT, DIC, ODF, AGG, GBE, BKD, CCA, CCAs, MEA,
+               ALM, BJ, BJT, CSAM, SPS, FAST, MIM, PIM, GA, STEM, IIT, DSI, DRX, SPD, SRO, CSRO, PLC, DSA, GND, DP, SMA, MMC,
+               CGI, ADI, PEO, MAO, ASD, ALE, LSP, TBC, MAG, LD, BOS, ESR, VAR, VIM, DFT, MGI, HE, HIC, HELP, HEDE, MIC, HPF,
+               AF, DCI, DSS, NGO, SME, AMC, SSD, SSDs, NFA, NFAs, LCO, HSM, HSMs, ECP, CFB, MDF, GOES, DS, SSM, BOP, SGI]
+
+events:
+  - {year: 1993, label: "Orientation imaging microscopy (OIM) introduced", detail: "Adams, Wright & Kunze coin 'orientation imaging'; automated EBSD mapping spreads.", concepts: [c.ebsd]}
+  - {year: 2004, label: "High-entropy alloys named", detail: "Yeh et al. and Cantor et al. publish the first HEA papers.", concepts: [c.hea]}
+  - {year: 2009, label: "ASTM F42 / F2792 terminology", detail: "ASTM committee F42 forms and issues F2792 'Standard Terminology for Additive Manufacturing'.", concepts: [c.am, c.lpbf, c.ded]}
+  - {year: 2015, label: "ISO/ASTM 52900", detail: "Joint ISO/ASTM standard defines 'powder bed fusion' and 'directed energy deposition' as process categories.", concepts: [c.am, c.lpbf, c.ebpbf, c.ded]}
+  - {year: 2017, label: "Miracle & Senkov review", detail: "Critical review popularises 'complex concentrated alloys' and 'multi-principal element alloys'.", concepts: [c.hea]}
+  - {year: 2021, label: "ISO/ASTM 52900:2021", detail: "Revision introduces PBF-LB/M and PBF-EB/M designations.", concepts: [c.lpbf, c.ebpbf]}
+  - {year: 1932, label: "Anodic spark deposition described", detail: "Güntherschulze & Betz report anodic oxidation under spark discharge, the origin of MAO/PEO.", concepts: [c.peo]}
+  - {year: 1949, label: "Magnesium-treated ductile iron patented", detail: "INCO (Millis, Gagnebin & Pilling) receive US patent 2,485,760.", concepts: [c.ductile_iron]}
+  - {year: 1952, label: "First LD (oxygen) converter", detail: "VÖEST starts the first industrial LD converter in Linz (Nov 1952); Donawitz follows in 1953.", concepts: [c.bof]}
+  - {year: 1959, label: "Nitinol named", detail: "Buehler at the Naval Ordnance Laboratory names the NiTi alloy NITINOL.", concepts: [c.sma]}
+  - {year: 1974, label: "Atomic layer epitaxy devised", detail: "Suntola at Instrumentarium devises the method as 'atomic layer epitaxy' (ALE), later called ALD.", concepts: [c.ald]}
+  - {year: 1991, label: "Friction stir welding invented", detail: "Wayne Thomas and colleagues at TWI invent and patent FSW.", concepts: [c.fsw, c.fsp, c.afsd]}
+  - {year: 1992, label: "Oliver-Pharr method", detail: "Oliver & Pharr publish the load- and depth-sensing indentation analysis (J. Mater. Res. 7, 1564).", concepts: [c.nanoindent]}
+  - {year: 2000, label: "MAX phases named", detail: "Barsoum's review labels the Nowotny H-phases 'Mn+1AXn' or MAX phases (Prog. Solid State Chem. 28, 201).", concepts: [c.max]}
+  - {year: 2003, label: "Quenching and partitioning proposed", detail: "Speer, Matlock, De Cooman & Schroth, Acta Mater. 51, 2611.", concepts: [c.qp]}
+  - {year: 2006, label: "Cross-correlation (HR-) EBSD", detail: "Wilkinson, Meaden & Dingley measure elastic strain from EBSD pattern shifts (Ultramicroscopy 106, 307).", concepts: [c.hrebsd, c.gnd]}
+  - {year: 2008, label: "NRC report on ICME", detail: "National Research Council: 'Integrated Computational Materials Engineering'.", concepts: [c.icme]}
+  - {year: 2010, label: "Refractory high-entropy alloys", detail: "Senkov et al., 'Refractory high-entropy alloys', Intermetallics 18, 1758.", concepts: [c.rhea]}
+  - {year: 2011, label: "Materials Genome Initiative", detail: "US Materials Genome Initiative announced on 24 June 2011.", concepts: [c.ml, c.icme]}
+  - {year: 2012, label: "Transmission EBSD reported", detail: "Keller & Geiss publish 't-EBSD' (J. Microsc. 245, 245); 'transmission Kikuchi diffraction' (TKD) is proposed soon after.", concepts: [c.tkd]}
+
+concepts:
+  # ---------------- K. Additive manufacturing ----------------
+  - id: c.am
+    label: Additive manufacturing
+    definition: Building parts layer by layer from a digital model.
+    taxonomy: {primary: K.84}
+    facets: {process_stage: [additive manufacturing]}
+    context: [layer, printing, printed, prototyp, additive, freeform, build]
+    terms:
+      - {surface: rapid prototyping, lang: en, abbrevs: [RP], origin: native, term_type: process}
+      - {surface: solid freeform fabrication, lang: en, abbrevs: [SFF], variants: [solid free-form fabrication, freeform fabrication, free-form fabrication], origin: native, term_type: process}
+      - {surface: additive layer manufacturing, lang: en, abbrevs: [ALM], origin: native, term_type: process}
+      - {surface: layered manufacturing, lang: en, variants: [layer manufacturing], origin: native, term_type: process}
+      - {surface: additive manufacturing, lang: en, abbrevs: [AM], variants: [additively manufactured, additive manufacture], origin: standard, term_type: process}
+      - {surface: 3d printing, lang: en, variants: [three-dimensional printing, 3d printed], origin: native, term_type: process}
+    relations:
+      - {source: rapid prototyping, target: additive manufacturing, type: renamed_to, year: 2009}
+      - {source: solid freeform fabrication, target: additive manufacturing, type: renamed_to, year: 2009}
+      - {source: layered manufacturing, target: additive manufacturing, type: renamed_to, year: 2009}
+      - {source: 3d printing, target: additive manufacturing, type: same_as, note: "popular vs technical register"}
+      - {source: additive layer manufacturing, target: additive manufacturing, type: same_as, note: "UK/aerospace usage"}
+
+  - id: c.lpbf
+    label: Laser powder bed fusion
+    definition: A laser melts selected regions of a thin metal powder layer, one layer at a time.
+    taxonomy: {primary: K.84, secondary: [K.85]}
+    facets: {process_stage: [additive manufacturing], material_class: [Ti, Ni superalloy, steel, Al]}
+    context: [laser, powder, additive, layer, melt pool, build, scan]
+    terms:
+      - {surface: selective laser melting, lang: en, abbrevs: [SLM], origin: native, term_type: process}
+      - {surface: laser powder bed fusion, lang: en, abbrevs: [LPBF, L-PBF, LBPF], variants: [laser powder-bed fusion, laser-based powder bed fusion], origin: standard, term_type: process}
+      - {surface: powder bed fusion-laser beam, lang: en, abbrevs: [PBF-LB, PBF-LB/M, LB-PBF], variants: [laser beam powder bed fusion], origin: standard, term_type: process}
+      - {surface: direct metal laser sintering, lang: en, abbrevs: [DMLS], origin: trade_name, term_type: process}
+      - {surface: laser beam melting, lang: en, abbrevs: [LBM], origin: native, term_type: process, needs_context: true, context: [powder, additive, layer, build]}
+    relations:
+      - {source: selective laser melting, target: laser powder bed fusion, type: renamed_to, year: 2015}
+      - {source: laser powder bed fusion, target: powder bed fusion-laser beam, type: renamed_to, year: 2021}
+      - {source: direct metal laser sintering, target: selective laser melting, type: same_as, note: "EOS trade name"}
+      - {source: laser beam melting, target: selective laser melting, type: same_as}
+      - {source: c.am, target: c.lpbf, type: broader}
+      - {source: c.sls, target: c.lpbf, type: related, note: "SLS was used for metals before full melting was possible"}
+
+  - id: c.sls
+    label: Selective laser sintering
+    definition: A laser partially fuses powder particles (mostly polymers); the precursor of laser melting of metals.
+    taxonomy: {primary: K.84}
+    facets: {process_stage: [additive manufacturing], material_class: [polymer, metal]}
+    context: [laser, powder, sinter, layer, additive]
+    terms:
+      - {surface: selective laser sintering, lang: en, abbrevs: [SLS], origin: native, term_type: process}
+
+  - id: c.ebpbf
+    label: Electron beam powder bed fusion
+    definition: An electron beam melts selected regions of a pre-heated metal powder bed under vacuum.
+    taxonomy: {primary: K.84}
+    facets: {process_stage: [additive manufacturing], material_class: [Ti, TiAl, Ni superalloy]}
+    context: [powder, additive, layer, build, preheat]
+    terms:
+      - {surface: electron beam melting, lang: en, abbrevs: [EBM], origin: native, term_type: process, needs_context: true}
+      - {surface: electron beam selective melting, lang: en, abbrevs: [EBSM], origin: native, term_type: process}
+      - {surface: electron beam powder bed fusion, lang: en, abbrevs: [EB-PBF, E-PBF], variants: [electron-beam powder bed fusion], origin: standard, term_type: process}
+      - {surface: powder bed fusion-electron beam, lang: en, abbrevs: [PBF-EB, PBF-EB/M], origin: standard, term_type: process}
+    relations:
+      - {source: electron beam melting, target: electron beam powder bed fusion, type: renamed_to, year: 2015}
+      - {source: electron beam powder bed fusion, target: powder bed fusion-electron beam, type: renamed_to, year: 2021}
+      - {source: electron beam selective melting, target: electron beam melting, type: same_as}
+      - {source: c.am, target: c.ebpbf, type: broader}
+
+  - id: c.ded
+    label: Directed energy deposition
+    definition: Powder or wire is fed into a melt pool made by a laser, electron beam or arc, building material bead by bead.
+    taxonomy: {primary: K.84}
+    facets: {process_stage: [additive manufacturing, cladding]}
+    context: [laser, deposition, powder, additive, clad, bead, layer]
+    terms:
+      - {surface: laser engineered net shaping, lang: en, abbrevs: [LENS], variants: [laser-engineered net shaping], origin: trade_name, term_type: process}
+      - {surface: direct metal deposition, lang: en, abbrevs: [DMD], origin: native, term_type: process}
+      - {surface: laser metal deposition, lang: en, abbrevs: [LMD], origin: native, term_type: process}
+      - {surface: direct laser deposition, lang: en, abbrevs: [DLD], origin: native, term_type: process}
+      - {surface: laser solid forming, lang: en, abbrevs: [LSF], origin: calque, term_type: process}
+      - {surface: directed energy deposition, lang: en, abbrevs: [DED], origin: standard, term_type: process}
+      - {surface: laser directed energy deposition, lang: en, abbrevs: [L-DED, LDED, DED-LB, DED-LB/M, DED-L], variants: [laser-directed energy deposition, laser beam directed energy deposition, directed energy deposition-laser beam], origin: standard, term_type: process}
+      - {surface: electron beam freeform fabrication, lang: en, abbrevs: [EBF3], variants: [electron beam free-form fabrication], origin: native, term_type: process}
+    relations:
+      - {source: laser engineered net shaping, target: directed energy deposition, type: renamed_to, year: 2015}
+      - {source: direct metal deposition, target: directed energy deposition, type: renamed_to, year: 2015}
+      - {source: laser metal deposition, target: directed energy deposition, type: same_as}
+      - {source: direct laser deposition, target: laser metal deposition, type: same_as}
+      - {source: laser metal deposition, target: laser directed energy deposition, type: renamed_to, note: "DED-LB designation: check against ISO/ASTM 52900:2021 text"}
+      - {source: directed energy deposition, target: laser directed energy deposition, type: broader}
+      - {source: electron beam freeform fabrication, target: directed energy deposition, type: related, note: "NASA EBF3; electron-beam DED"}
+      - {source: c.am, target: c.ded, type: broader}
+
+  - id: c.waam
+    label: Wire arc additive manufacturing
+    definition: An electric arc melts a wire feedstock to deposit large metal parts layer by layer.
+    taxonomy: {primary: K.84, secondary: [L.88]}
+    facets: {process_stage: [additive manufacturing, welding]}
+    context: [arc, wire, deposition, additive, layer, weld]
+    terms:
+      - {surface: shaped metal deposition, lang: en, abbrevs: [SMD], origin: native, term_type: process}
+      - {surface: wire arc additive manufacturing, lang: en, abbrevs: [WAAM], variants: [wire and arc additive manufacturing, wire-arc additive manufacturing], origin: native, term_type: process}
+      - {surface: arc-based additive manufacturing, lang: en, variants: [arc based additive manufacturing, arc additive manufacturing], origin: native, term_type: process}
+      - {surface: wire arc directed energy deposition, lang: en, abbrevs: [DED-arc, DED-Arc, WA-DED], variants: [directed energy deposition-arc, arc directed energy deposition], origin: standard, term_type: process}
+    relations:
+      - {source: shaped metal deposition, target: wire arc additive manufacturing, type: renamed_to, year: 2012}
+      - {source: arc-based additive manufacturing, target: wire arc additive manufacturing, type: same_as}
+      - {source: wire arc additive manufacturing, target: wire arc directed energy deposition, type: renamed_to, note: "DED-arc designation: check against ISO/ASTM 52900:2021 text"}
+      - {source: c.ded, target: c.waam, type: broader}
+
+  # ---------------- P. Characterization ----------------
+  - id: c.ebsd
+    label: Electron backscatter diffraction
+    definition: SEM technique that indexes Kikuchi patterns to map crystal orientation point by point.
+    taxonomy: {primary: P.151, secondary: [F.43]}
+    facets: {method_type: [experimental]}
+    context: [orientation, diffraction, kikuchi, sem, microscop, misorientation, grain, texture]
+    terms:
+      - {surface: electron backscatter pattern, lang: en, abbrevs: [EBSP], variants: [electron back-scatter pattern, electron backscattering pattern, electron backscatter patterns], origin: native, term_type: method}
+      - {surface: orientation imaging microscopy, lang: en, abbrevs: [OIM], origin: trade_name, term_type: method}
+      - {surface: electron backscatter diffraction, lang: en, abbrevs: [EBSD], variants: [electron back-scatter diffraction, electron backscattered diffraction, electron back scatter diffraction, electron back-scattered diffraction, electron backscattering diffraction], origin: native, term_type: method}
+      - {surface: backscatter kikuchi diffraction, lang: en, abbrevs: [BKD], variants: [backscattered kikuchi diffraction], origin: native, term_type: method}
+    relations:
+      - {source: electron backscatter pattern, target: electron backscatter diffraction, type: renamed_to, year: 1995}
+      - {source: orientation imaging microscopy, target: electron backscatter diffraction, type: renamed_to, year: 2000, note: "OIM persists as the TSL/EDAX software name"}
+      - {source: backscatter kikuchi diffraction, target: electron backscatter diffraction, type: same_as}
+      - {source: c.ebsd, target: c.texture, type: related}
+
+  - id: c.apt
+    label: Atom probe tomography
+    definition: Field evaporation of atoms from a needle tip, with time-of-flight mass spectrometry, to reconstruct composition in 3-D at near-atomic resolution.
+    taxonomy: {primary: P.153}
+    facets: {method_type: [experimental]}
+    context: [atom, field, evaporation, tip, specimen, cluster, precipitate, reconstruction]
+    terms:
+      - {surface: atom probe field ion microscopy, lang: en, abbrevs: [APFIM], variants: [atom-probe field-ion microscopy, atom probe field-ion microscopy], origin: native, term_type: method}
+      - {surface: position-sensitive atom probe, lang: en, abbrevs: [PoSAP], variants: [position sensitive atom probe], origin: native, term_type: method}
+      - {surface: tomographic atom probe, lang: en, abbrevs: [TAP], origin: native, term_type: method}
+      - {surface: three-dimensional atom probe, lang: en, abbrevs: [3DAP], variants: [3d atom probe, three dimensional atom probe], origin: native, term_type: method}
+      - {surface: local electrode atom probe, lang: en, abbrevs: [LEAP], origin: trade_name, term_type: method}
+      - {surface: atom probe tomography, lang: en, abbrevs: [APT], origin: native, term_type: method}
+    relations:
+      - {source: atom probe field ion microscopy, target: three-dimensional atom probe, type: renamed_to, year: 1995}
+      - {source: position-sensitive atom probe, target: three-dimensional atom probe, type: renamed_to, year: 1995}
+      - {source: tomographic atom probe, target: atom probe tomography, type: renamed_to, year: 2005}
+      - {source: three-dimensional atom probe, target: atom probe tomography, type: renamed_to, year: 2005}
+      - {source: local electrode atom probe, target: atom probe tomography, type: same_as, note: "instrument name"}
+
+  - id: c.hedm
+    label: High-energy X-ray diffraction microscopy
+    definition: Synchrotron diffraction method that maps grains and their orientations/strains inside bulk samples in 3-D.
+    taxonomy: {primary: P.152, secondary: [P.156]}
+    facets: {method_type: [experimental]}
+    context: [synchrotron, x-ray, diffraction, grain, beam, detector]
+    terms:
+      - {surface: three-dimensional x-ray diffraction, lang: en, abbrevs: [3DXRD], variants: [3d x-ray diffraction, three dimensional x-ray diffraction], origin: native, term_type: method}
+      - {surface: high-energy diffraction microscopy, lang: en, abbrevs: [HEDM], variants: [high energy diffraction microscopy, high-energy x-ray diffraction microscopy, high energy x-ray diffraction microscopy], origin: native, term_type: method}
+      - {surface: diffraction contrast tomography, lang: en, abbrevs: [DCT], origin: native, term_type: method}
+    relations:
+      - {source: three-dimensional x-ray diffraction, target: high-energy diffraction microscopy, type: same_as, note: "regional naming: Risø/ESRF vs APS"}
+      - {source: diffraction contrast tomography, target: high-energy diffraction microscopy, type: related}
+
+  - id: c.dic
+    label: Digital image correlation
+    definition: Tracking a surface speckle pattern between images to measure displacement and strain fields.
+    taxonomy: {primary: P.157}
+    facets: {method_type: [experimental]}
+    context: [strain, displacement, speckle, image, deformation, field]
+    terms:
+      - {surface: digital speckle correlation, lang: en, variants: [digital speckle photography], origin: native, term_type: method}
+      - {surface: digital image correlation, lang: en, abbrevs: [DIC], origin: native, term_type: method}
+    relations:
+      - {source: digital speckle correlation, target: digital image correlation, type: renamed_to, year: 1995}
+
+  - id: c.texture
+    label: Crystallographic texture
+    definition: Non-random distribution of crystal orientations in a polycrystal.
+    taxonomy: {primary: F.43}
+    facets: {phenomenon: [deformation, recrystallization]}
+    context: [orientation, pole figure, crystallograph, rolling, recrystalli, grain, odf, fiber, fibre]
+    terms:
+      - {surface: preferred orientation, lang: en, variants: [preferred orientations], origin: native, term_type: microstructure}
+      - {surface: crystallographic texture, lang: en, origin: native, term_type: microstructure}
+      - {surface: texture, lang: en, variants: [textures], origin: native, term_type: microstructure, needs_context: true}
+      - {surface: orientation distribution function, lang: en, abbrevs: [ODF], origin: native, term_type: method}
+    relations:
+      - {source: preferred orientation, target: texture, type: renamed_to, year: 1970}
+      - {source: crystallographic texture, target: texture, type: same_as}
+      - {source: orientation distribution function, target: texture, type: related, note: "the quantitative description of texture"}
+
+  # ---------------- F. Physical metallurgy ----------------
+  - id: c.agg
+    label: Abnormal grain growth
+    definition: A few grains grow much faster than the rest, consuming the matrix.
+    taxonomy: {primary: F.42}
+    facets: {phenomenon: [recrystallization, grain growth]}
+    context: [grain, growth, boundary, anneal, recrystalli, texture]
+    terms:
+      - {surface: secondary recrystallization, lang: en, variants: [secondary recrystallisation], origin: native, term_type: phenomenon}
+      - {surface: exaggerated grain growth, lang: en, origin: native, term_type: phenomenon}
+      - {surface: discontinuous grain growth, lang: en, origin: native, term_type: phenomenon}
+      - {surface: abnormal grain growth, lang: en, abbrevs: [AGG], origin: native, term_type: phenomenon}
+    relations:
+      - {source: secondary recrystallization, target: abnormal grain growth, type: renamed_to, year: 1980, note: "'secondary recrystallization' survives in electrical steels"}
+      - {source: exaggerated grain growth, target: abnormal grain growth, type: same_as}
+      - {source: discontinuous grain growth, target: abnormal grain growth, type: same_as}
+
+  - id: c.gbe
+    label: Grain boundary engineering
+    definition: Processing to raise the fraction of special (low-Σ CSL) boundaries and improve properties.
+    taxonomy: {primary: F.41}
+    facets: {phenomenon: [grain boundaries]}
+    context: [boundary, csl, twin, sigma, special, character]
+    terms:
+      - {surface: grain boundary design, lang: en, origin: native, term_type: process}
+      - {surface: grain boundary engineering, lang: en, abbrevs: [GBE], origin: native, term_type: process}
+      - {surface: grain boundary character distribution, lang: en, abbrevs: [GBCD], origin: native, term_type: microstructure}
+    relations:
+      - {source: grain boundary design, target: grain boundary engineering, type: renamed_to, year: 1995}
+      - {source: grain boundary character distribution, target: grain boundary engineering, type: related}
+
+  - id: c.ecap
+    label: Equal channel angular pressing
+    definition: Severe plastic deformation by pressing a billet through two channels meeting at an angle.
+    taxonomy: {primary: F.48}
+    facets: {process_stage: [forming], phenomenon: [deformation]}
+    context: [channel, die, pass, billet, deformation, ultrafine, grain]
+    terms:
+      - {surface: equal channel angular extrusion, lang: en, abbrevs: [ECAE], variants: [equal-channel angular extrusion], origin: native, term_type: process}
+      - {surface: equal channel angular pressing, lang: en, abbrevs: [ECAP], variants: [equal-channel angular pressing, equal channel angular processing, equal-channel angular processing, eca pressing], origin: native, term_type: process}
+    relations:
+      - {source: equal channel angular extrusion, target: equal channel angular pressing, type: renamed_to, year: 1996}
+
+  - id: c.cpfem
+    label: Crystal plasticity finite element method
+    definition: Finite-element simulation in which each material point follows slip-system-based crystal plasticity.
+    taxonomy: {primary: G.57, secondary: [Q.163]}
+    facets: {method_type: [computational]}
+    context: [slip, crystal, finite element, plasticity, polycrystal, simulation]
+    terms:
+      - {surface: crystal plasticity finite element, lang: en, abbrevs: [CPFEM, CPFE], variants: [crystal plasticity finite element method, crystal-plasticity finite-element], origin: native, term_type: model}
+
+  # ---------------- M. Alloy systems ----------------
+  - id: c.hea
+    label: High-entropy alloys
+    definition: Alloys with several principal elements in near-equal proportions.
+    taxonomy: {primary: M.117}
+    facets: {material_class: [HEA]}
+    context: [alloy, entropy, principal, element, equiatomic, cantor]
+    terms:
+      - {surface: high-entropy alloy, lang: en, abbrevs: [HEA, HEAs], variants: [high entropy alloy, high-entropy alloys, high entropy alloys], origin: native, term_type: material}
+      - {surface: multi-principal element alloy, lang: en, abbrevs: [MPEA, MPEAs], variants: [multi-principal element alloys, multiple principal element alloy, multiple principal element alloys, multi-principal-element alloy], origin: native, term_type: material}
+      - {surface: complex concentrated alloy, lang: en, abbrevs: [CCA, CCAs], variants: [complex concentrated alloys, compositionally complex alloy, compositionally complex alloys], origin: native, term_type: material}
+      - {surface: medium-entropy alloy, lang: en, abbrevs: [MEA], variants: [medium entropy alloy, medium-entropy alloys], origin: native, term_type: material}
+    relations:
+      - {source: multi-principal element alloy, target: high-entropy alloy, type: broader}
+      - {source: complex concentrated alloy, target: high-entropy alloy, type: broader}
+      - {source: medium-entropy alloy, target: high-entropy alloy, type: related}
+
+  - id: c.mg
+    label: Metallic glasses
+    definition: Metals with an amorphous (non-crystalline) atomic structure, made by rapid cooling.
+    taxonomy: {primary: M.119, secondary: [D.27]}
+    facets: {material_class: [glass]}
+    context: [amorphous, glass, quench, crystallization, supercooled]
+    terms:
+      - {surface: glassy metal, lang: en, variants: [glassy metals], origin: native, term_type: material}
+      - {surface: amorphous alloy, lang: en, variants: [amorphous alloys], origin: native, term_type: material}
+      - {surface: metallic glass, lang: en, variants: [metallic glasses], origin: native, term_type: material}
+      - {surface: bulk metallic glass, lang: en, abbrevs: [BMG, BMGs], variants: [bulk metallic glasses], origin: native, term_type: material}
+    relations:
+      - {source: glassy metal, target: metallic glass, type: renamed_to, year: 1985}
+      - {source: amorphous alloy, target: metallic glass, type: same_as}
+      - {source: metallic glass, target: bulk metallic glass, type: broader}
+
+  # ---------------- E/J. Phase transformation and heat treatment (H2 examples) ----------------
+  - id: c.martensite
+    label: Martensite
+    definition: Hard phase formed by diffusionless (displacive) transformation, named after Adolf Martens.
+    taxonomy: {primary: E.34}
+    facets: {phenomenon: [phase transformation], material_class: [steel]}
+    terms:
+      - {surface: martensite, lang: en, variants: [martensitic], origin: native, term_type: microstructure}
+
+  - id: c.bainite
+    label: Bainite
+    definition: Ferrite-carbide microstructure formed between pearlite and martensite temperatures, named after E. C. Bain.
+    taxonomy: {primary: E.34}
+    facets: {phenomenon: [phase transformation], material_class: [steel]}
+    terms:
+      - {surface: bainite, lang: en, variants: [bainitic], origin: native, term_type: microstructure}
+
+  - id: c.austenite
+    label: Austenite
+    definition: Face-centred cubic iron phase, named after W. Roberts-Austen.
+    taxonomy: {primary: E.34}
+    facets: {phenomenon: [phase transformation], material_class: [steel]}
+    terms:
+      - {surface: austenite, lang: en, variants: [austenitic], origin: native, term_type: microstructure}
+
+  - id: c.pearlite
+    label: Pearlite
+    definition: Lamellar ferrite-cementite microstructure with a pearly lustre.
+    taxonomy: {primary: E.34}
+    facets: {phenomenon: [phase transformation], material_class: [steel]}
+    terms:
+      - {surface: pearlite, lang: en, variants: [pearlitic], origin: native, term_type: microstructure}
+
+  - id: c.ferrite
+    label: Ferrite
+    definition: Body-centred cubic iron phase.
+    taxonomy: {primary: E.34}
+    facets: {phenomenon: [phase transformation], material_class: [steel]}
+    terms:
+      - {surface: ferrite, lang: en, variants: [ferritic], origin: native, term_type: microstructure}
+
+  - id: c.quenching
+    label: Quenching
+    definition: Rapid cooling from high temperature, typically to form martensite.
+    taxonomy: {primary: J.75}
+    facets: {process_stage: [heat treatment]}
+    terms:
+      - {surface: quenching, lang: en, variants: [quenched, quench], origin: native, term_type: process}
+
+  - id: c.tempering
+    label: Tempering
+    definition: Reheating a quenched steel below the critical temperature to restore toughness.
+    taxonomy: {primary: J.74}
+    facets: {process_stage: [heat treatment]}
+    terms:
+      - {surface: tempering, lang: en, variants: [tempered], origin: native, term_type: process}
+
+  - id: c.annealing
+    label: Annealing
+    definition: Heating and slow cooling to soften, recrystallize or relieve stress.
+    taxonomy: {primary: J.74}
+    facets: {process_stage: [heat treatment]}
+    terms:
+      - {surface: annealing, lang: en, variants: [annealed], origin: native, term_type: process}
+
+  - id: c.qp
+    label: Quenching and partitioning
+    definition: Partial quench followed by a hold that partitions carbon into retained austenite (Speer et al., 2003).
+    taxonomy: {primary: J.77}
+    facets: {process_stage: [heat treatment], material_class: [steel]}
+    context: [austenite, martensite, steel, carbon, partition]
+    terms:
+      - {surface: quenching and partitioning, lang: en, abbrevs: [Q&P], variants: [quench and partition, quenching-partitioning, quenching and partitioning process], origin: native, term_type: process}
+    relations:
+      - {source: c.qp, target: c.martensite, type: depends_on}
+
+  - id: c.trip
+    label: Transformation-induced plasticity
+    definition: Extra ductility from strain-induced transformation of austenite to martensite.
+    taxonomy: {primary: F.44, secondary: [M.97]}
+    facets: {phenomenon: [deformation, phase transformation], material_class: [steel]}
+    context: [austenite, martensite, steel, strain, ductility]
+    terms:
+      - {surface: transformation-induced plasticity, lang: en, abbrevs: [TRIP], variants: [transformation induced plasticity], origin: native, term_type: phenomenon}
+    relations:
+      - {source: c.trip, target: c.martensite, type: depends_on}
+
+  - id: c.twip
+    label: Twinning-induced plasticity
+    definition: Extra strain hardening from deformation twinning, typical of high-Mn austenitic steels.
+    taxonomy: {primary: F.44, secondary: [M.97]}
+    facets: {phenomenon: [deformation], material_class: [steel]}
+    context: [twin, austenite, steel, manganese, stacking fault]
+    terms:
+      - {surface: twinning-induced plasticity, lang: en, abbrevs: [TWIP], variants: [twinning induced plasticity], origin: native, term_type: phenomenon}
+
+  # ======================================================================================
+  # 2026-12 expansion. Concepts below were added from the taxonomy (A-R) and from word2vec
+  # neighbours of the first 28 seeds in the three corpora. Drafted; MSE review pending.
+  # ======================================================================================
+
+  # ---------------- K. Powder metallurgy and additive manufacturing (added) ----------------
+  - id: c.binder_jet
+    label: Binder jetting
+    definition: A liquid binder is jetted onto a powder bed to bind each layer; the green part is then debound and sintered.
+    taxonomy: {primary: K.84, secondary: [K.83]}
+    facets: {process_stage: [additive manufacturing]}
+    context: [binder, powder, sinter, green, additive, layer, debind, jet]
+    terms:
+      - {surface: binder jet printing, lang: en, variants: [binder-jet printing, binder jet 3d printing], origin: native, term_type: process}
+      - {surface: binder jetting, lang: en, abbrevs: [BJ, BJT], variants: [binder-jetting, binder jet additive manufacturing], origin: standard, term_type: process}
+    relations:
+      - {source: binder jet printing, target: binder jetting, type: renamed_to, note: "ISO/ASTM 52900 process category"}
+      - {source: c.am, target: c.binder_jet, type: broader}
+
+  - id: c.cold_spray
+    label: Cold spray
+    definition: Solid powder particles are accelerated in a supersonic gas jet and bond on impact without melting; used for coatings, repair and additive manufacturing.
+    taxonomy: {primary: O.142, secondary: [K.84]}
+    facets: {process_stage: [surface treatment, additive manufacturing]}
+    context: [spray, particle, deposit, coating, gas, supersonic, impact, nozzle]
+    terms:
+      - {surface: cold gas dynamic spraying, lang: en, abbrevs: [CGDS], variants: [cold gas dynamic spray, cold gas-dynamic spraying, cold gas spraying], origin: native, term_type: process}
+      - {surface: cold spray, lang: en, variants: [cold spraying, cold sprayed], origin: native, term_type: process}
+      - {surface: cold spray additive manufacturing, lang: en, abbrevs: [CSAM], origin: native, term_type: process}
+    relations:
+      - {source: cold gas dynamic spraying, target: cold spray, type: renamed_to}
+      - {source: cold spray, target: cold spray additive manufacturing, type: broader}
+      - {source: c.am, target: c.cold_spray, type: related}
+
+  - id: c.uam
+    label: Ultrasonic additive manufacturing
+    definition: Metal foils are bonded layer by layer by ultrasonic welding, with CNC machining between layers (sheet lamination).
+    taxonomy: {primary: K.84, secondary: [L.89]}
+    facets: {process_stage: [additive manufacturing, joining]}
+    context: [ultrasonic, foil, sonotrode, consolidation, additive, bond]
+    terms:
+      - {surface: ultrasonic consolidation, lang: en, origin: native, term_type: process}
+      - {surface: ultrasonic additive manufacturing, lang: en, abbrevs: [UAM], origin: native, term_type: process}
+    relations:
+      - {source: ultrasonic consolidation, target: ultrasonic additive manufacturing, type: renamed_to}
+      - {source: c.am, target: c.uam, type: broader}
+
+  - id: c.afsd
+    label: Additive friction stir deposition
+    definition: Solid-state additive process in which a hollow rotating tool feeds and plastically deposits filler material through friction heating.
+    taxonomy: {primary: K.84, secondary: [L.89]}
+    facets: {process_stage: [additive manufacturing]}
+    context: [friction, stir, deposition, additive, solid-state, feedstock, tool]
+    terms:
+      - {surface: meld, lang: en, origin: trade_name, term_type: process, needs_context: true, context: [friction, stir, additive, deposition]}
+      - {surface: additive friction stir deposition, lang: en, abbrevs: [AFSD], variants: [additive friction-stir deposition, additive friction stir], origin: native, term_type: process}
+    relations:
+      - {source: meld, target: additive friction stir deposition, type: same_as, note: "MELD Manufacturing trade name"}
+      - {source: c.am, target: c.afsd, type: broader}
+      - {source: c.afsd, target: c.fsw, type: related}
+
+  - id: c.sps
+    label: Field-assisted sintering
+    definition: Powder is sintered under uniaxial pressure while a pulsed DC current heats the die and sample directly.
+    taxonomy: {primary: K.83}
+    facets: {process_stage: [powder consolidation]}
+    context: [sinter, powder, current, pulse, die, densif, consolidat]
+    terms:
+      - {surface: spark plasma sintering, lang: en, abbrevs: [SPS], variants: [spark plasma sintered], origin: trade_name, term_type: process}
+      - {surface: pulsed electric current sintering, lang: en, abbrevs: [PECS], origin: native, term_type: process}
+      - {surface: field assisted sintering technique, lang: en, abbrevs: [FAST], variants: [field-assisted sintering technique, field assisted sintering, field-assisted sintering], origin: native, term_type: process}
+      - {surface: electric current activated sintering, lang: en, abbrevs: [ECAS], variants: [electric current assisted sintering], origin: native, term_type: process}
+    relations:
+      - {source: spark plasma sintering, target: field assisted sintering technique, type: same_as, note: "naming debate: no plasma is shown to form"}
+      - {source: pulsed electric current sintering, target: spark plasma sintering, type: same_as}
+      - {source: electric current activated sintering, target: spark plasma sintering, type: same_as}
+
+  - id: c.mim
+    label: Metal injection moulding
+    definition: Fine metal powder mixed with a polymer binder is injection moulded, debound and sintered to near-net shape.
+    taxonomy: {primary: K.83}
+    facets: {process_stage: [powder consolidation]}
+    context: [powder, binder, feedstock, debind, sinter, injection, mould, mold]
+    terms:
+      - {surface: powder injection moulding, lang: en, abbrevs: [PIM], variants: [powder injection molding], origin: native, term_type: process}
+      - {surface: metal injection moulding, lang: en, abbrevs: [MIM], variants: [metal injection molding, metal powder injection moulding, metal powder injection molding], origin: native, term_type: process}
+    relations:
+      - {source: powder injection moulding, target: metal injection moulding, type: broader}
+
+  - id: c.hip
+    label: Hot isostatic pressing
+    definition: Simultaneous high temperature and isostatic gas pressure to consolidate powder or close internal porosity.
+    taxonomy: {primary: K.83, secondary: [K.86]}
+    facets: {process_stage: [powder consolidation, heat treatment]}
+    context: [isostatic, pressure, porosity, powder, densif, argon, consolidat]
+    terms:
+      - {surface: hot isostatic pressing, lang: en, abbrevs: [HIP], variants: [hot isostatically pressed, hot isostatic press, hot-isostatic pressing], origin: native, term_type: process}
+
+  - id: c.atomization
+    label: Powder atomization
+    definition: A melt stream is broken into droplets by gas, water or plasma, or by a spinning electrode, to make metal powder.
+    taxonomy: {primary: K.82}
+    facets: {process_stage: [powder production]}
+    context: [powder, atomiz, atomis, particle, droplet, melt, satellite]
+    terms:
+      - {surface: gas atomization, lang: en, abbrevs: [GA], variants: [gas atomisation, gas atomized, gas atomised, gas-atomized, gas-atomised], origin: native, term_type: process}
+      - {surface: plasma rotating electrode process, lang: en, abbrevs: [PREP], variants: [plasma rotating electrode], origin: native, term_type: process}
+      - {surface: electrode induction melting gas atomization, lang: en, abbrevs: [EIGA], variants: [electrode induction-melting gas atomization, electrode induction melting inert gas atomization], origin: native, term_type: process}
+      - {surface: plasma atomization, lang: en, variants: [plasma atomisation, plasma atomized], origin: native, term_type: process}
+    relations:
+      - {source: electrode induction melting gas atomization, target: gas atomization, type: related}
+
+  - id: c.keyhole
+    label: Keyhole porosity
+    definition: Pores left when an unstable vapour depression (keyhole) in a deep laser or electron-beam melt pool collapses.
+    taxonomy: {primary: K.85, secondary: [L.92]}
+    facets: {process_stage: [additive manufacturing, welding]}
+    context: [melt pool, laser, keyhole, vapor, vapour, pore, depression]
+    terms:
+      - {surface: keyhole porosity, lang: en, variants: [keyhole pores, keyhole pore, keyhole-induced porosity, keyhole mode, keyholing], origin: native, term_type: phenomenon}
+    relations:
+      - {source: c.lpbf, target: c.keyhole, type: related}
+
+  - id: c.lof
+    label: Lack-of-fusion defects
+    definition: Irregular voids where adjacent tracks or layers failed to melt together because energy input was too low.
+    taxonomy: {primary: K.85, secondary: [L.92]}
+    facets: {process_stage: [additive manufacturing, welding]}
+    context: [layer, melt pool, pore, porosity, energy density, scan]
+    terms:
+      - {surface: lack of fusion, lang: en, variants: [lack-of-fusion, lack of fusion porosity, lack-of-fusion porosity, lack of fusion defects], origin: native, term_type: phenomenon}
+    relations:
+      - {source: c.lof, target: c.keyhole, type: related, note: "opposite ends of the process window"}
+
+  - id: c.laser_cladding
+    label: Laser cladding
+    definition: A laser melts powder or wire onto a substrate to form a dense, metallurgically bonded surface layer.
+    taxonomy: {primary: O.145, secondary: [L.95, K.84]}
+    facets: {process_stage: [surface treatment, cladding]}
+    context: [laser, clad, coating, powder, substrate, dilution, track]
+    terms:
+      - {surface: laser cladding, lang: en, variants: [laser clad, laser-clad, laser cladded], origin: native, term_type: process}
+    relations:
+      - {source: c.laser_cladding, target: c.ded, type: related, note: "same equipment; cladding is a coating, DED builds parts"}
+
+  - id: c.monitoring
+    label: In-situ process monitoring in AM
+    definition: Sensing the melt pool, layer or part during the build (cameras, pyrometers, acoustic sensors) to detect defects.
+    taxonomy: {primary: K.87, secondary: [Q.168]}
+    facets: {process_stage: [additive manufacturing], method_type: [experimental]}
+    context: [melt pool, layer, build, additive, sensor, camera, defect]
+    terms:
+      - {surface: melt pool monitoring, lang: en, variants: [melt-pool monitoring], origin: native, term_type: method}
+      - {surface: in-situ monitoring, lang: en, variants: [in situ monitoring, in-process monitoring], origin: native, term_type: method, needs_context: true}
+    relations:
+      - {source: in-situ monitoring, target: melt pool monitoring, type: broader}
+
+  # ---------------- P. Characterization (added) ----------------
+  - id: c.sem
+    label: Scanning electron microscopy
+    definition: Imaging a surface with a focused, rastered electron beam using secondary or backscattered electrons.
+    taxonomy: {primary: P.151}
+    facets: {method_type: [experimental]}
+    context: [electron, microscop, image, micrograph, fracture, surface, beam]
+    terms:
+      - {surface: scanning electron microscopy, lang: en, abbrevs: [SEM], variants: [scanning electron microscope, scanning electron micrograph, scanning electron micrographs], origin: native, term_type: method}
+    relations:
+      - {source: c.ebsd, target: c.sem, type: depends_on}
+
+  - id: c.tem
+    label: Transmission electron microscopy
+    definition: Imaging and diffraction with electrons transmitted through a thin foil, down to atomic resolution (HRTEM).
+    taxonomy: {primary: P.151, secondary: [P.153]}
+    facets: {method_type: [experimental]}
+    context: [electron, microscop, foil, diffraction, dislocation, precipitate, image]
+    terms:
+      - {surface: transmission electron microscopy, lang: en, abbrevs: [TEM], variants: [transmission electron microscope, transmission electron micrograph, transmission electron micrographs], origin: native, term_type: method}
+      - {surface: high-resolution transmission electron microscopy, lang: en, abbrevs: [HRTEM, HREM], variants: [high resolution transmission electron microscopy, high-resolution electron microscopy, high resolution electron microscopy], origin: native, term_type: method}
+    relations:
+      - {source: transmission electron microscopy, target: high-resolution transmission electron microscopy, type: broader}
+
+  - id: c.stem
+    label: STEM and HAADF imaging
+    definition: A focused probe is scanned across a thin foil; high-angle annular dark-field (Z-contrast) images show atomic-number contrast.
+    taxonomy: {primary: P.151, secondary: [P.153]}
+    facets: {method_type: [experimental]}
+    context: [electron, microscop, annular, dark-field, atomic, probe, column, contrast]
+    terms:
+      - {surface: z-contrast imaging, lang: en, variants: [z-contrast image, z contrast imaging, z-contrast], origin: native, term_type: method}
+      - {surface: scanning transmission electron microscopy, lang: en, abbrevs: [STEM], variants: [scanning transmission electron microscope], origin: native, term_type: method}
+      - {surface: high-angle annular dark-field, lang: en, abbrevs: [HAADF, HAADF-STEM], variants: [high angle annular dark field, high-angle annular dark field], origin: native, term_type: method}
+    relations:
+      - {source: z-contrast imaging, target: high-angle annular dark-field, type: renamed_to}
+      - {source: scanning transmission electron microscopy, target: high-angle annular dark-field, type: broader}
+      - {source: c.tem, target: c.stem, type: broader}
+
+  - id: c.eds
+    label: Energy-dispersive X-ray spectroscopy
+    definition: Chemical analysis from characteristic X-rays excited by the electron beam, recorded by an energy-dispersive detector.
+    taxonomy: {primary: P.151, secondary: [P.154]}
+    facets: {method_type: [experimental]}
+    context: [x-ray, spectr, composition, element, map, electron, microanalysis]
+    terms:
+      - {surface: edax, lang: en, origin: trade_name, term_type: method, needs_context: true, context: [spectr, x-ray, composition, element, analysis]}
+      - {surface: energy-dispersive x-ray spectroscopy, lang: en, abbrevs: [EDS, EDX, EDXS], variants: [energy dispersive x-ray spectroscopy, energy-dispersive spectroscopy, energy dispersive spectroscopy, energy-dispersive spectrometry, energy dispersive spectrometry, energy-dispersive x-ray analysis, energy dispersive x-ray analysis, energy-dispersive x-ray spectrometry, energy dispersive x-ray spectrometry], origin: native, term_type: method}
+    relations:
+      - {source: edax, target: energy-dispersive x-ray spectroscopy, type: same_as, note: "company name used for the method"}
+
+  - id: c.ecci
+    label: Electron channelling contrast imaging
+    definition: SEM imaging of dislocations and other defects near the surface using diffraction (channelling) contrast of backscattered electrons.
+    taxonomy: {primary: P.151}
+    facets: {method_type: [experimental]}
+    context: [channel, dislocation, backscatter, sem, contrast, defect]
+    terms:
+      - {surface: electron channelling pattern, lang: en, abbrevs: [ECP], variants: [electron channeling pattern, electron channelling patterns, electron channeling patterns], origin: native, term_type: method}
+      - {surface: electron channelling contrast imaging, lang: en, abbrevs: [ECCI], variants: [electron channeling contrast imaging, electron channelling contrast, electron channeling contrast], origin: native, term_type: method}
+    relations:
+      - {source: electron channelling pattern, target: electron channelling contrast imaging, type: related}
+      - {source: c.ecci, target: c.sem, type: depends_on}
+
+  - id: c.tkd
+    label: Transmission Kikuchi diffraction
+    definition: Orientation mapping in the SEM from Kikuchi patterns of electrons transmitted through a thin foil, at nanometre resolution.
+    taxonomy: {primary: P.151, secondary: [F.43]}
+    facets: {method_type: [experimental]}
+    context: [kikuchi, orientation, thin, foil, ebsd, transmission, nanocrystal]
+    terms:
+      - {surface: transmission ebsd, lang: en, abbrevs: [t-EBSD, TEBSD], variants: [transmission electron backscatter diffraction, transmission electron backscattered diffraction], origin: native, term_type: method}
+      - {surface: transmission kikuchi diffraction, lang: en, abbrevs: [TKD], variants: [transmitted kikuchi diffraction], origin: native, term_type: method}
+      - {surface: transmission electron forward scatter diffraction, lang: en, abbrevs: [t-EFSD], variants: [transmission electron forward scattered diffraction], origin: native, term_type: method}
+    relations:
+      - {source: transmission ebsd, target: transmission kikuchi diffraction, type: renamed_to, year: 2012}
+      - {source: transmission electron forward scatter diffraction, target: transmission kikuchi diffraction, type: same_as}
+      - {source: c.ebsd, target: c.tkd, type: broader}
+
+  - id: c.hrebsd
+    label: High-resolution EBSD
+    definition: Cross-correlation of EBSD patterns against a reference to measure elastic strain and small lattice rotations (~1e-4).
+    taxonomy: {primary: P.151, secondary: [P.159]}
+    facets: {method_type: [experimental]}
+    context: [ebsd, strain, cross-correlation, pattern, rotation, dislocation]
+    terms:
+      - {surface: cross-correlation ebsd, lang: en, abbrevs: [CC-EBSD], variants: [cross correlation ebsd, cross-correlation-based ebsd, cross-correlation based ebsd], origin: native, term_type: method}
+      - {surface: high-resolution ebsd, lang: en, abbrevs: [HR-EBSD, HREBSD], variants: [high resolution ebsd, high-resolution electron backscatter diffraction, high resolution electron backscatter diffraction], origin: native, term_type: method}
+    relations:
+      - {source: cross-correlation ebsd, target: high-resolution ebsd, type: renamed_to}
+      - {source: c.ebsd, target: c.hrebsd, type: broader}
+
+  - id: c.kam
+    label: Kernel average misorientation
+    definition: Average misorientation between an EBSD point and its neighbours, used as a proxy for local plastic strain.
+    taxonomy: {primary: P.151, secondary: [F.40]}
+    facets: {method_type: [experimental]}
+    context: [misorientation, ebsd, strain, kernel, orientation]
+    terms:
+      - {surface: kernel average misorientation, lang: en, abbrevs: [KAM], variants: [kernel-average misorientation], origin: native, term_type: method}
+    relations:
+      - {source: c.kam, target: c.ebsd, type: depends_on}
+
+  - id: c.gnd
+    label: Geometrically necessary dislocations
+    definition: Dislocations required to accommodate lattice curvature (strain gradients); density estimated from EBSD via the Nye tensor.
+    taxonomy: {primary: F.40, secondary: [F.45]}
+    facets: {phenomenon: [deformation]}
+    context: [dislocation, gradient, curvature, nye, ebsd, density, misorientation]
+    terms:
+      - {surface: geometrically necessary dislocations, lang: en, abbrevs: [GND, GNDs], variants: [geometrically necessary dislocation, geometrically-necessary dislocations], origin: native, term_type: microstructure}
+      - {surface: statistically stored dislocations, lang: en, abbrevs: [SSD, SSDs], variants: [statistically stored dislocation], origin: native, term_type: microstructure}
+    relations:
+      - {source: statistically stored dislocations, target: geometrically necessary dislocations, type: related}
+      - {source: c.hrebsd, target: c.gnd, type: related}
+
+  - id: c.xct
+    label: X-ray computed tomography
+    definition: 3-D reconstruction of internal structure (pores, cracks, inclusions) from many X-ray radiographs.
+    taxonomy: {primary: P.156, secondary: [P.158]}
+    facets: {method_type: [experimental]}
+    context: [x-ray, tomograph, pore, porosity, reconstruct, 3d, voxel]
+    terms:
+      - {surface: x-ray computed tomography, lang: en, abbrevs: [XCT, XRCT], variants: [x-ray computed micro-tomography, x-ray computed microtomography, x-ray micro-computed tomography, x-ray tomography, x-ray microtomography, x-ray micro-tomography], origin: native, term_type: method}
+      - {surface: micro-computed tomography, lang: en, abbrevs: [micro-CT, µCT, μCT], variants: [micro computed tomography, microcomputed tomography], origin: native, term_type: method}
+    relations:
+      - {source: micro-computed tomography, target: x-ray computed tomography, type: same_as}
+      - {source: c.xct, target: c.hedm, type: related}
+
+  - id: c.fib
+    label: Focused ion beam and serial sectioning
+    definition: A focused Ga or plasma ion beam mills material for site-specific TEM/APT specimens and for 3-D serial-section tomography.
+    taxonomy: {primary: P.156, secondary: [P.151]}
+    facets: {method_type: [experimental]}
+    context: [ion, beam, mill, lift-out, section, specimen, tomograph]
+    terms:
+      - {surface: focused ion beam, lang: en, abbrevs: [FIB, FIB-SEM], variants: [focused ion beam milling, focussed ion beam, dual-beam fib], origin: native, term_type: method}
+      - {surface: serial sectioning, lang: en, variants: [serial-sectioning, serial section tomography, fib tomography, fib-sem tomography], origin: native, term_type: method}
+    relations:
+      - {source: focused ion beam, target: serial sectioning, type: related}
+      - {source: c.apt, target: c.fib, type: depends_on}
+
+  - id: c.sas
+    label: Small-angle scattering
+    definition: Small-angle neutron or X-ray scattering to measure size distribution and volume fraction of nanoscale precipitates or pores.
+    taxonomy: {primary: P.152}
+    facets: {method_type: [experimental]}
+    context: [scattering, small-angle, neutron, precipitate, nanoscale, size distribution]
+    terms:
+      - {surface: small-angle neutron scattering, lang: en, abbrevs: [SANS], variants: [small angle neutron scattering], origin: native, term_type: method}
+      - {surface: small-angle x-ray scattering, lang: en, abbrevs: [SAXS], variants: [small angle x-ray scattering], origin: native, term_type: method}
+    relations:
+      - {source: small-angle neutron scattering, target: small-angle x-ray scattering, type: related}
+      - {source: c.sas, target: c.apt, type: related}
+
+  - id: c.dsc
+    label: Differential scanning calorimetry
+    definition: Measures heat flow versus temperature to detect transformations, precipitation, melting and glass transition.
+    taxonomy: {primary: P.155}
+    facets: {method_type: [experimental]}
+    context: [calorimetr, heat flow, thermal analysis, peak, exotherm, endotherm, heating rate]
+    terms:
+      - {surface: differential scanning calorimetry, lang: en, abbrevs: [DSC], variants: [differential scanning calorimeter], origin: native, term_type: method}
+      - {surface: differential thermal analysis, lang: en, abbrevs: [DTA], origin: native, term_type: method}
+    relations:
+      - {source: differential thermal analysis, target: differential scanning calorimetry, type: related}
+
+  - id: c.nanoindent
+    label: Nanoindentation
+    definition: Indentation with continuous load and depth recording to extract hardness and modulus at sub-micron scale.
+    taxonomy: {primary: P.157}
+    facets: {method_type: [experimental]}
+    context: [indent, hardness, modulus, berkovich, load, depth, displacement]
+    terms:
+      - {surface: depth-sensing indentation, lang: en, abbrevs: [DSI], variants: [depth sensing indentation, load and depth sensing indentation, load and displacement sensing indentation], origin: native, term_type: method}
+      - {surface: instrumented indentation, lang: en, abbrevs: [IIT], variants: [instrumented indentation testing, instrumented indentation test], origin: standard, term_type: method}
+      - {surface: nanoindentation, lang: en, variants: [nano-indentation, nanoindenter, nano-indenter], origin: native, term_type: method}
+    relations:
+      - {source: depth-sensing indentation, target: nanoindentation, type: renamed_to}
+      - {source: instrumented indentation, target: nanoindentation, type: same_as, note: "ISO 14577 name vs common name"}
+
+  - id: c.micropillar
+    label: Micropillar compression
+    definition: Compression of FIB-machined micron-scale pillars to study size effects and single-slip behaviour.
+    taxonomy: {primary: P.157, secondary: [G.50]}
+    facets: {method_type: [experimental]}
+    context: [pillar, compression, size effect, fib, micro, slip]
+    terms:
+      - {surface: micropillar compression, lang: en, variants: [micro-pillar compression, micropillar, micropillars, micro-pillars], origin: native, term_type: method}
+    relations:
+      - {source: c.micropillar, target: c.fib, type: depends_on}
+
+  # ---------------- F. Physical metallurgy (added) ----------------
+  - id: c.recryst
+    label: Recrystallization
+    definition: Formation of new strain-free grains in a deformed metal during or after annealing (static, metadynamic).
+    taxonomy: {primary: F.42}
+    facets: {phenomenon: [recrystallization]}
+    context: [anneal, grain, deform, nucleat, recrystalli, softening, stored energy]
+    terms:
+      - {surface: recrystallization, lang: en, variants: [recrystallisation, recrystallized, recrystallised], origin: native, term_type: phenomenon}
+      - {surface: static recrystallization, lang: en, abbrevs: [SRX], variants: [static recrystallisation], origin: native, term_type: phenomenon}
+      - {surface: metadynamic recrystallization, lang: en, abbrevs: [MDRX], variants: [metadynamic recrystallisation, meta-dynamic recrystallization], origin: native, term_type: phenomenon}
+    relations:
+      - {source: recrystallization, target: static recrystallization, type: broader}
+      - {source: recrystallization, target: metadynamic recrystallization, type: broader}
+      - {source: c.recryst, target: c.drx, type: broader}
+      - {source: c.recryst, target: c.agg, type: related}
+      - {source: c.recryst, target: c.annealing, type: related}
+
+  - id: c.drx
+    label: Dynamic recrystallization
+    definition: Recrystallization during hot deformation, by nucleation and growth (discontinuous) or by progressive subgrain rotation (continuous).
+    taxonomy: {primary: F.42, secondary: [I.67]}
+    facets: {phenomenon: [recrystallization, deformation], process_stage: [forming]}
+    context: [hot, deformation, strain rate, flow stress, recrystalli, grain, subgrain]
+    terms:
+      - {surface: dynamic recrystallization, lang: en, abbrevs: [DRX], variants: [dynamic recrystallisation, dynamically recrystallized, dynamically recrystallised], origin: native, term_type: phenomenon}
+      - {surface: discontinuous dynamic recrystallization, lang: en, abbrevs: [DDRX], variants: [discontinuous dynamic recrystallisation], origin: native, term_type: phenomenon}
+      - {surface: continuous dynamic recrystallization, lang: en, abbrevs: [CDRX], variants: [continuous dynamic recrystallisation], origin: native, term_type: phenomenon}
+      - {surface: geometric dynamic recrystallization, lang: en, abbrevs: [GDRX], variants: [geometric dynamic recrystallisation], origin: native, term_type: phenomenon}
+      - {surface: continuous recrystallization, lang: en, variants: [continuous recrystallisation, recrystallization in situ, in-situ recrystallization], origin: native, term_type: phenomenon}
+      - {surface: extended recovery, lang: en, origin: native, term_type: phenomenon, needs_context: true, context: [recrystalli, anneal, subgrain, grain, deform]}
+    relations:
+      - {source: dynamic recrystallization, target: discontinuous dynamic recrystallization, type: broader}
+      - {source: dynamic recrystallization, target: continuous dynamic recrystallization, type: broader}
+      - {source: dynamic recrystallization, target: geometric dynamic recrystallization, type: broader}
+      - {source: continuous recrystallization, target: continuous dynamic recrystallization, type: related, note: "older/static usage; 'extended recovery' is a competing name"}
+      - {source: extended recovery, target: continuous recrystallization, type: same_as, note: "competing names for the same process"}
+
+  - id: c.psn
+    label: Particle-stimulated nucleation
+    definition: Recrystallization nuclei form in deformation zones around large (> ~1 µm) second-phase particles.
+    taxonomy: {primary: F.42}
+    facets: {phenomenon: [recrystallization]}
+    context: [particle, recrystalli, nucleat, deformation zone, texture, anneal]
+    terms:
+      - {surface: particle-stimulated nucleation, lang: en, abbrevs: [PSN], variants: [particle stimulated nucleation, particle-stimulated nucleation of recrystallization], origin: native, term_type: phenomenon}
+    relations:
+      - {source: c.recryst, target: c.psn, type: broader}
+
+  - id: c.spd
+    label: Severe plastic deformation
+    definition: Processing that imposes very large strains without changing sample shape, to refine grains to the ultrafine or nano range.
+    taxonomy: {primary: F.48}
+    facets: {process_stage: [forming], phenomenon: [deformation]}
+    context: [strain, grain refine, ultrafine, nanostructur, deformation, pass]
+    terms:
+      - {surface: severe plastic deformation, lang: en, abbrevs: [SPD], variants: [severe plastic deformations, severely plastically deformed], origin: native, term_type: process}
+      - {surface: multi-directional forging, lang: en, abbrevs: [MDF], variants: [multidirectional forging, multi directional forging, multiaxial forging, multi-axial forging], origin: native, term_type: process}
+    relations:
+      - {source: severe plastic deformation, target: multi-directional forging, type: broader}
+      - {source: c.spd, target: c.ecap, type: broader}
+      - {source: c.spd, target: c.hpt, type: broader}
+      - {source: c.spd, target: c.arb, type: broader}
+      - {source: c.spd, target: c.nano_ufg, type: related}
+
+  - id: c.hpt
+    label: High-pressure torsion
+    definition: A disc held under GPa-level pressure between anvils is twisted to very large shear strain.
+    taxonomy: {primary: F.48}
+    facets: {process_stage: [forming], phenomenon: [deformation]}
+    context: [torsion, anvil, pressure, disc, disk, turn, shear strain]
+    terms:
+      - {surface: bridgman anvil, lang: en, variants: [bridgman anvils], origin: native, term_type: process, needs_context: true, context: [torsion, shear, strain, deformation]}
+      - {surface: high-pressure torsion, lang: en, abbrevs: [HPT], variants: [high pressure torsion], origin: native, term_type: process}
+    relations:
+      - {source: bridgman anvil, target: high-pressure torsion, type: renamed_to}
+
+  - id: c.arb
+    label: Accumulative roll bonding
+    definition: Sheet is repeatedly rolled to half thickness, cut, stacked and roll-bonded again.
+    taxonomy: {primary: F.48, secondary: [M.125]}
+    facets: {process_stage: [forming], phenomenon: [deformation]}
+    context: [roll, bond, sheet, cycle, stack, layer]
+    terms:
+      - {surface: accumulative roll bonding, lang: en, abbrevs: [ARB], variants: [accumulative roll-bonding, accumulated roll bonding, accumulative rolling bonding], origin: native, term_type: process}
+
+  - id: c.nano_ufg
+    label: Nanocrystalline and ultrafine-grained metals
+    definition: Polycrystalline metals with grain sizes below ~1 µm (ultrafine-grained) or ~100 nm (nanocrystalline).
+    taxonomy: {primary: F.48, secondary: [M.124]}
+    facets: {material_class: [nanocrystalline]}
+    context: [grain size, nanostructur, ultrafine, nano, grain, refine]
+    terms:
+      - {surface: ultrafine-grained, lang: en, abbrevs: [UFG], variants: [ultrafine grained, ultra-fine grained, ultra-fine-grained, ultrafine grain, ultrafine grains], origin: native, term_type: microstructure}
+      - {surface: nanocrystalline, lang: en, variants: [nano-crystalline], origin: native, term_type: microstructure}
+      - {surface: nanostructured metals, lang: en, variants: [nanostructured metal, nanostructured alloys, nanostructured alloy, nanograined, nano-grained], origin: native, term_type: microstructure}
+    relations:
+      - {source: ultrafine-grained, target: nanocrystalline, type: related}
+      - {source: nanocrystalline, target: nanostructured metals, type: same_as}
+
+  - id: c.hetero
+    label: Heterostructured materials
+    definition: Metals with deliberately mixed zones of very different strength (bimodal, gradient, harmonic, laminate) for strength-ductility synergy.
+    taxonomy: {primary: F.49}
+    facets: {phenomenon: [deformation], property_target: [strength, ductility]}
+    context: [grain, gradient, bimodal, heterogeneous, strength, ductility, back stress]
+    terms:
+      - {surface: bimodal grain size distribution, lang: en, variants: [bimodal grain structure, bimodal microstructure, bimodal grain size], origin: native, term_type: microstructure}
+      - {surface: gradient nanostructure, lang: en, variants: [gradient nano-grained, gradient nanostructured, gradient nanograined], origin: native, term_type: microstructure}
+      - {surface: heterogeneous lamella structure, lang: en, variants: [heterogeneous lamellar structure], origin: native, term_type: microstructure}
+      - {surface: heterostructured materials, lang: en, abbrevs: [HSM, HSMs], variants: [heterostructured material, heterostructured metals, heterostructure materials, heterogeneous structured materials], origin: native, term_type: microstructure}
+    relations:
+      - {source: bimodal grain size distribution, target: heterostructured materials, type: renamed_to}
+      - {source: heterostructured materials, target: gradient nanostructure, type: broader}
+      - {source: heterostructured materials, target: heterogeneous lamella structure, type: broader}
+
+  - id: c.sfe
+    label: Stacking fault energy
+    definition: Energy per area of a stacking fault; controls dislocation dissociation and whether slip, twinning or transformation dominates.
+    taxonomy: {primary: F.40, secondary: [F.44]}
+    facets: {phenomenon: [deformation]}
+    context: [stacking fault, twin, partial, dislocation, fcc, austenit]
+    terms:
+      - {surface: stacking fault energy, lang: en, abbrevs: [SFE], variants: [stacking-fault energy], origin: native, term_type: property}
+    relations:
+      - {source: c.twip, target: c.sfe, type: depends_on}
+      - {source: c.trip, target: c.sfe, type: depends_on}
+
+  - id: c.hall_petch
+    label: Hall-Petch relation
+    definition: Yield strength rises with the inverse square root of grain size; it can reverse at very small grain sizes (inverse Hall-Petch).
+    taxonomy: {primary: F.45}
+    facets: {phenomenon: [deformation], property_target: [strength]}
+    context: [grain size, yield, strength, grain boundary, strengthen]
+    terms:
+      - {surface: hall-petch, lang: en, variants: [hall-petch relation, hall-petch relationship, hall-petch effect, hall-petch equation, petch-hall], origin: native, term_type: model}
+      - {surface: inverse hall-petch, lang: en, variants: [inverse hall-petch effect, inverse hall-petch relation, reverse hall-petch], origin: native, term_type: model}
+    relations:
+      - {source: inverse hall-petch, target: hall-petch, type: related}
+      - {source: c.nano_ufg, target: c.hall_petch, type: related}
+
+  - id: c.sro
+    label: Short-range order
+    definition: Non-random local arrangement of atoms in a solid solution, now studied as chemical short-range order in concentrated alloys.
+    taxonomy: {primary: F.46, secondary: [M.117]}
+    facets: {phenomenon: [ordering], material_class: [HEA]}
+    context: [order, solid solution, atom, pair, local chemical, cluster]
+    terms:
+      - {surface: short-range order, lang: en, abbrevs: [SRO], variants: [short range order, short-range ordering, short range ordering], origin: native, term_type: microstructure}
+      - {surface: chemical short-range order, lang: en, abbrevs: [CSRO], variants: [chemical short range order, chemical short-range ordering], origin: native, term_type: microstructure}
+      - {surface: local chemical order, lang: en, abbrevs: [LCO], variants: [local chemical ordering], origin: native, term_type: microstructure}
+    relations:
+      - {source: short-range order, target: chemical short-range order, type: renamed_to, note: "renewed term in the HEA era"}
+      - {source: local chemical order, target: chemical short-range order, type: same_as}
+      - {source: c.hea, target: c.sro, type: related}
+
+  - id: c.plc
+    label: Serrated flow
+    definition: Repeated stress drops and strain bands during straining, caused by solute atoms repeatedly pinning moving dislocations (dynamic strain ageing).
+    taxonomy: {primary: G.50, secondary: [G.54]}
+    facets: {phenomenon: [deformation]}
+    context: [serrat, strain rate, solute, band, dislocation, stress drop, aging, ageing]
+    terms:
+      - {surface: portevin-le chatelier, lang: en, abbrevs: [PLC], variants: [portevin-le chatelier effect], origin: native, term_type: phenomenon}
+      - {surface: dynamic strain aging, lang: en, abbrevs: [DSA], variants: [dynamic strain ageing], origin: native, term_type: phenomenon}
+      - {surface: serrated flow, lang: en, variants: [serrated yielding], origin: native, term_type: phenomenon, needs_context: true, context: [strain rate, solute, dislocation, stress drop, aging, ageing, tensile]}
+    relations:
+      - {source: serrated flow, target: portevin-le chatelier, type: related}
+      - {source: dynamic strain aging, target: portevin-le chatelier, type: related, note: "mechanism vs observed effect"}
+
+  # ---------------- E. Phase transformations, precipitation, diffusion (added) ----------------
+  - id: c.age_hard
+    label: Precipitation (age) hardening
+    definition: Strengthening by fine precipitates (GP zones, coherent and semi-coherent phases) formed during ageing of a supersaturated solid solution.
+    taxonomy: {primary: E.35, secondary: [J.76, F.45]}
+    facets: {phenomenon: [precipitation], process_stage: [heat treatment]}
+    context: [precipitat, aging, ageing, solid solution, hardness, peak, solute]
+    terms:
+      - {surface: age hardening, lang: en, variants: [age-hardening, age hardened, age-hardened, age hardenable, age-hardenable], origin: native, term_type: phenomenon}
+      - {surface: precipitation hardening, lang: en, variants: [precipitation-hardening, precipitation hardened, precipitation-hardened, precipitation strengthening], origin: native, term_type: phenomenon}
+      - {surface: guinier-preston zones, lang: en, variants: [guinier-preston zone, gp zones, gp zone, g.p. zones], origin: native, term_type: microstructure}
+    relations:
+      - {source: age hardening, target: precipitation hardening, type: same_as}
+      - {source: guinier-preston zones, target: precipitation hardening, type: related}
+      - {source: c.age_hard, target: c.solution_treat, type: depends_on}
+
+  - id: c.spinodal
+    label: Spinodal decomposition
+    definition: Phase separation without a nucleation barrier, by uphill diffusion that amplifies composition waves.
+    taxonomy: {primary: E.34}
+    facets: {phenomenon: [phase transformation]}
+    context: [spinodal, decompos, composition, modulat, phase separation, miscibility]
+    terms:
+      - {surface: spinodal decomposition, lang: en, variants: [spinodally decomposed, spinodal decompositions], origin: native, term_type: phenomenon}
+
+  - id: c.ostwald
+    label: Ostwald ripening
+    definition: Coarsening of a precipitate population as large particles grow at the expense of small ones (LSW theory).
+    taxonomy: {primary: E.35}
+    facets: {phenomenon: [precipitation]}
+    context: [coarsen, precipitat, particle, ripening, lsw]
+    terms:
+      - {surface: ostwald ripening, lang: en, variants: [ostwald-ripening], origin: native, term_type: phenomenon}
+
+  - id: c.kirkendall
+    label: Kirkendall effect
+    definition: Marker motion and vacancy flux caused by unequal intrinsic diffusivities in a diffusion couple; can leave Kirkendall voids.
+    taxonomy: {primary: E.36}
+    facets: {phenomenon: [diffusion]}
+    context: [diffusion, couple, vacanc, void, marker, interdiffusion]
+    terms:
+      - {surface: kirkendall effect, lang: en, variants: [kirkendall voids, kirkendall void, kirkendall porosity], origin: native, term_type: phenomenon}
+
+  - id: c.cementite
+    label: Cementite
+    definition: Iron carbide Fe3C, the carbide phase in pearlite, bainite and white cast iron.
+    taxonomy: {primary: E.34}
+    facets: {phenomenon: [phase transformation], material_class: [steel]}
+    terms:
+      - {surface: cementite, lang: en, variants: [cementitic], origin: native, term_type: microstructure}
+    relations:
+      - {source: c.pearlite, target: c.cementite, type: related}
+
+  - id: c.widmanstatten
+    label: Widmanstätten structure
+    definition: Plate- or lath-shaped ferrite (or α in Ti) growing along preferred planes of the parent grain, named after Alois von Widmanstätten.
+    taxonomy: {primary: E.34}
+    facets: {phenomenon: [phase transformation], material_class: [steel, Ti]}
+    terms:
+      - {surface: widmanstätten, lang: en, variants: [widmanstatten, widmanstaetten, widmannstätten, widmanstätten ferrite, widmanstatten ferrite, widmanstätten structure, widmanstatten structure], origin: native, term_type: microstructure}
+    relations:
+      - {source: c.ferrite, target: c.widmanstatten, type: related}
+
+  - id: c.ledeburite
+    label: Ledeburite
+    definition: Austenite-cementite eutectic in white cast iron and ledeburitic tool steels, named after Adolf Ledebur.
+    taxonomy: {primary: E.34, secondary: [D.30]}
+    facets: {phenomenon: [solidification], material_class: [cast iron, steel]}
+    terms:
+      - {surface: ledeburite, lang: en, variants: [ledeburitic], origin: native, term_type: microstructure}
+    relations:
+      - {source: c.ledeburite, target: c.cementite, type: related}
+
+  - id: c.sorbite
+    label: Sorbite (historical)
+    definition: Historical name, after H. C. Sorby, for fine ferrite-carbide structures (fine pearlite or high-temperature tempered martensite); dropped in English but still used in Chinese.
+    taxonomy: {primary: E.34, secondary: [J.74]}
+    facets: {phenomenon: [phase transformation], material_class: [steel]}
+    terms:
+      - {surface: sorbite, lang: en, variants: [sorbitic, tempered sorbite], origin: native, term_type: microstructure}
+    relations:
+      - {source: c.sorbite, target: c.pearlite, type: related, note: "quenched sorbite = fine pearlite"}
+      - {source: c.sorbite, target: c.tempering, type: related, note: "tempered sorbite = high-temperature tempered martensite"}
+
+  - id: c.troostite
+    label: Troostite (historical)
+    definition: Historical name, after L. J. Troost, for very fine pearlite or medium-temperature tempered martensite; dropped in English but still used in Chinese.
+    taxonomy: {primary: E.34, secondary: [J.74]}
+    facets: {phenomenon: [phase transformation], material_class: [steel]}
+    terms:
+      - {surface: troostite, lang: en, variants: [troostitic, tempered troostite], origin: native, term_type: microstructure, needs_context: true, context: [steel, temper, pearlite, martensite, carbide, ferrite]}
+    relations:
+      - {source: c.troostite, target: c.pearlite, type: related}
+      - {source: c.troostite, target: c.tempering, type: related}
+
+  - id: c.acicular_ferrite
+    label: Acicular ferrite
+    definition: Interlocking needle-like ferrite plates nucleated intragranularly on inclusions; tough weld-metal and pipeline-steel microstructure.
+    taxonomy: {primary: E.34, secondary: [L.91]}
+    facets: {phenomenon: [phase transformation], material_class: [steel]}
+    context: [ferrite, weld, inclusion, intragranular, toughness, steel]
+    terms:
+      - {surface: acicular ferrite, lang: en, abbrevs: [AF], variants: [acicular ferritic], origin: native, term_type: microstructure}
+    relations:
+      - {source: c.ferrite, target: c.acicular_ferrite, type: broader}
+
+  - id: c.cfb
+    label: Nanostructured bainite
+    definition: Very fine bainitic ferrite plates with carbon-enriched retained austenite and no cementite, formed by low-temperature transformation of high-Si steels.
+    taxonomy: {primary: M.97, secondary: [E.34]}
+    facets: {phenomenon: [phase transformation], material_class: [steel]}
+    context: [bainit, austenite, silicon, low temperature, plate, carbide]
+    terms:
+      - {surface: carbide-free bainite, lang: en, abbrevs: [CFB], variants: [carbide free bainite, carbide-free bainitic], origin: native, term_type: microstructure}
+      - {surface: nanostructured bainite, lang: en, variants: [nano-structured bainite, nanobainite, nano-bainite, nanostructured bainitic], origin: native, term_type: microstructure}
+      - {surface: low-temperature bainite, lang: en, variants: [low temperature bainite], origin: native, term_type: microstructure}
+      - {surface: superbainite, lang: en, variants: [super bainite], origin: trade_name, term_type: microstructure}
+    relations:
+      - {source: carbide-free bainite, target: nanostructured bainite, type: broader}
+      - {source: low-temperature bainite, target: nanostructured bainite, type: same_as}
+      - {source: superbainite, target: nanostructured bainite, type: same_as, note: "trade name"}
+      - {source: c.bainite, target: c.cfb, type: broader}
+
+  # ---------------- J. Heat treatment (added) ----------------
+  - id: c.normalizing
+    label: Normalizing
+    definition: Austenitizing followed by air cooling to refine and homogenize the grain structure of steel.
+    taxonomy: {primary: J.74}
+    facets: {process_stage: [heat treatment], material_class: [steel]}
+    context: [steel, austenit, air cool, ferrite, pearlite, temper, heat treat]
+    terms:
+      - {surface: normalizing, lang: en, variants: [normalising, normalized and tempered, normalised and tempered], origin: native, term_type: process, needs_context: true}
+
+  - id: c.austempering
+    label: Austempering
+    definition: Quenching to and holding above Ms so austenite transforms isothermally to bainite (or ausferrite in cast iron).
+    taxonomy: {primary: J.77}
+    facets: {process_stage: [heat treatment], material_class: [steel, cast iron]}
+    context: [bainit, austenit, isothermal, salt bath, ausferrite]
+    terms:
+      - {surface: austempering, lang: en, variants: [austempered], origin: native, term_type: process}
+      - {surface: martempering, lang: en, variants: [marquenching, martempered], origin: native, term_type: process}
+    relations:
+      - {source: martempering, target: austempering, type: related}
+      - {source: c.austempering, target: c.bainite, type: depends_on}
+
+  - id: c.solution_treat
+    label: Solution treatment
+    definition: Heating to dissolve second phases into a single solid solution, then quenching to keep it supersaturated before ageing.
+    taxonomy: {primary: J.76}
+    facets: {process_stage: [heat treatment]}
+    context: [solution, aging, ageing, quench, precipitat, dissolv, supersaturat]
+    terms:
+      - {surface: solution treatment, lang: en, variants: [solution treated, solution-treated, solution heat treatment, solution heat-treated, solutionizing, solutionising, solutionized, solution annealing, solution annealed], origin: native, term_type: process}
+
+  - id: c.cryo
+    label: Deep cryogenic treatment
+    definition: Soaking at liquid-nitrogen temperatures to transform retained austenite and refine carbides in tool steels.
+    taxonomy: {primary: J.78}
+    facets: {process_stage: [heat treatment]}
+    context: [cryogenic, liquid nitrogen, retained austenite, carbide, tool steel, soak]
+    terms:
+      - {surface: deep cryogenic treatment, lang: en, variants: [deep cryogenic treated, deep cryogenic processing], origin: native, term_type: process}
+      - {surface: cryogenic treatment, lang: en, variants: [cryotreatment, cryo-treatment, sub-zero treatment, subzero treatment], origin: native, term_type: process}
+    relations:
+      - {source: cryogenic treatment, target: deep cryogenic treatment, type: broader}
+
+  - id: c.carburizing
+    label: Carburizing
+    definition: Diffusing carbon into the surface of low-carbon steel at high temperature, then quenching to form a hard case.
+    taxonomy: {primary: J.79}
+    facets: {process_stage: [heat treatment, surface treatment], material_class: [steel]}
+    context: [case, carbon, surface, hardness, depth, quench, gear]
+    terms:
+      - {surface: carburizing, lang: en, variants: [carburising, carburized, carburised, carburization, carburisation, case carburizing], origin: native, term_type: process}
+      - {surface: carbonitriding, lang: en, variants: [carbo-nitriding, carbonitrided], origin: native, term_type: process}
+    relations:
+      - {source: carbonitriding, target: carburizing, type: related}
+
+  - id: c.nitriding
+    label: Nitriding
+    definition: Diffusing nitrogen into a steel surface below the eutectoid temperature to form a hard nitride case (gas, salt-bath or plasma).
+    taxonomy: {primary: J.79, secondary: [O.148]}
+    facets: {process_stage: [heat treatment, surface treatment]}
+    context: [nitrid, case, compound layer, diffusion, hardness, surface, plasma]
+    terms:
+      - {surface: ion nitriding, lang: en, variants: [ion-nitriding, ion nitrided, glow discharge nitriding], origin: native, term_type: process}
+      - {surface: plasma nitriding, lang: en, variants: [plasma-nitriding, plasma nitrided, plasma-nitrided], origin: native, term_type: process}
+      - {surface: gas nitriding, lang: en, variants: [gas nitrided], origin: native, term_type: process}
+      - {surface: nitriding, lang: en, variants: [nitrided, nitridation], origin: native, term_type: process, needs_context: true, context: [steel, case, surface, hardness, compound layer, diffusion zone]}
+    relations:
+      - {source: ion nitriding, target: plasma nitriding, type: renamed_to}
+      - {source: nitriding, target: plasma nitriding, type: broader}
+      - {source: nitriding, target: gas nitriding, type: broader}
+
+  # ---------------- I. Thermomechanical processing and forming (added) ----------------
+  - id: c.press_hard
+    label: Press hardening
+    definition: A blank of boron steel is austenitized, formed and quenched in a cooled die to give a martensitic part.
+    taxonomy: {primary: I.70, secondary: [J.75]}
+    facets: {process_stage: [forming, heat treatment], material_class: [steel], sector: [automotive]}
+    context: [boron, 22mnb5, die, blank, martensite, austenitiz, steel, quench]
+    terms:
+      - {surface: hot stamping, lang: en, variants: [hot-stamping, hot stamped, hot-stamped], origin: native, term_type: process, needs_context: true}
+      - {surface: press hardening, lang: en, variants: [press-hardening, press hardened, press-hardened, press hardening steel], origin: native, term_type: process}
+      - {surface: hot press forming, lang: en, abbrevs: [HPF], variants: [hot-press forming], origin: native, term_type: process}
+      - {surface: form hardening, lang: en, variants: [press quenching, die quenching], origin: native, term_type: process}
+    relations:
+      - {source: hot stamping, target: press hardening, type: same_as, note: "regional naming: hot stamping (Asia/North America) vs press hardening (Europe)"}
+      - {source: hot press forming, target: press hardening, type: same_as}
+      - {source: form hardening, target: press hardening, type: same_as}
+
+  - id: c.tmcp
+    label: Thermomechanical controlled processing
+    definition: Controlled rolling in set temperature windows followed by accelerated cooling to refine ferrite grains in plate steels.
+    taxonomy: {primary: I.69}
+    facets: {process_stage: [forming], material_class: [steel]}
+    context: [rolling, cooling, plate, steel, ferrite, finish, austenite]
+    terms:
+      - {surface: controlled rolling, lang: en, variants: [controlled-rolling, controlled rolled], origin: native, term_type: process}
+      - {surface: thermomechanical controlled processing, lang: en, abbrevs: [TMCP], variants: [thermo-mechanical controlled processing, thermomechanical control process, thermo-mechanical control process, thermomechanically controlled processing], origin: native, term_type: process}
+    relations:
+      - {source: controlled rolling, target: thermomechanical controlled processing, type: renamed_to}
+
+  # ---------------- M. Alloy systems (added) ----------------
+  - id: c.ahss
+    label: Advanced high-strength steels
+    definition: Multiphase automotive sheet steels (DP, TRIP, CP, MS, TWIP, Q&P, medium-Mn) with high strength and formability.
+    taxonomy: {primary: M.97}
+    facets: {material_class: [steel], sector: [automotive]}
+    context: [steel, sheet, automotive, martensite, ferrite, austenite, formability]
+    terms:
+      - {surface: advanced high-strength steel, lang: en, abbrevs: [AHSS], variants: [advanced high strength steel, advanced high-strength steels, advanced high strength steels], origin: native, term_type: material}
+      - {surface: third-generation advanced high-strength steel, lang: en, variants: [third generation advanced high strength steel, 3rd generation ahss, third-generation ahss, third generation ahss], origin: native, term_type: material}
+    relations:
+      - {source: advanced high-strength steel, target: third-generation advanced high-strength steel, type: broader}
+      - {source: c.ahss, target: c.dp, type: broader}
+      - {source: c.ahss, target: c.medium_mn, type: broader}
+      - {source: c.ahss, target: c.trip, type: related}
+      - {source: c.ahss, target: c.qp, type: related}
+
+  - id: c.dp
+    label: Dual-phase steel
+    definition: Ferrite matrix with islands of martensite, giving continuous yielding and high work hardening.
+    taxonomy: {primary: M.97}
+    facets: {material_class: [steel], sector: [automotive]}
+    context: [ferrite, martensite, steel, intercritical, sheet]
+    terms:
+      - {surface: dual-phase steel, lang: en, abbrevs: [DP], variants: [dual phase steel, dual-phase steels, dual phase steels], origin: native, term_type: material}
+
+  - id: c.medium_mn
+    label: Medium-Mn steel
+    definition: Steels with about 3-12 wt.% Mn, intercritically annealed to retain much austenite for TRIP-assisted ductility.
+    taxonomy: {primary: M.97}
+    facets: {material_class: [steel]}
+    context: [manganese, austenite, intercritical, steel, partition, trip]
+    terms:
+      - {surface: medium-mn steel, lang: en, variants: [medium mn steel, medium manganese steel, medium-manganese steel, medium-mn steels, medium manganese steels], origin: native, term_type: material}
+    relations:
+      - {source: c.medium_mn, target: c.trip, type: depends_on}
+
+  - id: c.hsla
+    label: HSLA and microalloyed steels
+    definition: Low-carbon steels strengthened by small additions of Nb, V or Ti through grain refinement and precipitation.
+    taxonomy: {primary: M.96, secondary: [R.171]}
+    facets: {material_class: [steel]}
+    context: [steel, niobium, vanadium, microalloy, ferrite, pipeline, rolling]
+    terms:
+      - {surface: high-strength low-alloy steel, lang: en, abbrevs: [HSLA], variants: [high strength low alloy steel, high-strength low-alloy steels, high strength low alloy steels, high-strength low-alloy], origin: native, term_type: material}
+      - {surface: microalloyed steel, lang: en, variants: [microalloyed steels, micro-alloyed steel, micro-alloyed steels], origin: native, term_type: material}
+    relations:
+      - {source: microalloyed steel, target: high-strength low-alloy steel, type: same_as}
+      - {source: c.hsla, target: c.tmcp, type: related}
+
+  - id: c.maraging
+    label: Maraging steel
+    definition: Low-carbon Fe-Ni(-Co-Mo-Ti) steels hardened by intermetallic precipitation in martensite.
+    taxonomy: {primary: M.103}
+    facets: {material_class: [steel]}
+    context: [martensite, aging, ageing, nickel, precipitat, steel]
+    terms:
+      - {surface: maraging steel, lang: en, variants: [maraging steels, maraging], origin: native, term_type: material}
+    relations:
+      - {source: c.maraging, target: c.martensite, type: depends_on}
+      - {source: c.maraging, target: c.age_hard, type: depends_on}
+
+  - id: c.duplex
+    label: Duplex stainless steel
+    definition: Stainless steel with roughly equal austenite and ferrite, combining strength with chloride corrosion resistance.
+    taxonomy: {primary: M.98}
+    facets: {material_class: [steel]}
+    context: [ferrite, austenite, stainless, chromium, pitting, sigma]
+    terms:
+      - {surface: duplex stainless steel, lang: en, abbrevs: [DSS], variants: [duplex stainless steels, super duplex stainless steel, lean duplex stainless steel], origin: native, term_type: material}
+
+  - id: c.ods
+    label: Oxide dispersion strengthened alloys
+    definition: Alloys made by mechanical alloying with nanoscale oxide particles for creep and irradiation resistance.
+    taxonomy: {primary: M.104, secondary: [K.82, N.133]}
+    facets: {material_class: [steel, Ni superalloy], sector: [nuclear]}
+    context: [oxide, dispersion, yttri, mechanical alloying, creep, irradiat, nanocluster]
+    terms:
+      - {surface: oxide dispersion strengthened, lang: en, abbrevs: [ODS], variants: [oxide-dispersion-strengthened, oxide dispersion-strengthened, oxide dispersion strengthening], origin: native, term_type: material}
+      - {surface: nanostructured ferritic alloys, lang: en, abbrevs: [NFA, NFAs], variants: [nanostructured ferritic alloy], origin: native, term_type: material}
+    relations:
+      - {source: oxide dispersion strengthened, target: nanostructured ferritic alloys, type: broader}
+
+  - id: c.go_steel
+    label: Grain-oriented electrical steel
+    definition: Fe-3%Si sheet with a sharp Goss texture from secondary recrystallization, for transformer cores.
+    taxonomy: {primary: M.100, secondary: [F.43]}
+    facets: {material_class: [steel], property_target: [magnetic]}
+    context: [silicon, goss, magnetic, transformer, core loss, texture]
+    terms:
+      - {surface: grain-oriented electrical steel, lang: en, abbrevs: [GOES], variants: [grain oriented electrical steel, grain-oriented silicon steel, grain oriented silicon steel], origin: native, term_type: material}
+      - {surface: non-oriented electrical steel, lang: en, abbrevs: [NOES, NGO], variants: [non oriented electrical steel, non-oriented silicon steel], origin: native, term_type: material}
+    relations:
+      - {source: grain-oriented electrical steel, target: non-oriented electrical steel, type: related}
+      - {source: c.go_steel, target: c.agg, type: depends_on}
+
+  - id: c.ductile_iron
+    label: Ductile iron
+    definition: Cast iron with graphite as spheroids (made by Mg or Ce treatment), giving much higher ductility than grey iron.
+    taxonomy: {primary: D.30, secondary: [M.102]}
+    facets: {material_class: [cast iron]}
+    context: [graphite, nodul, spheroid, cast iron, magnesium, inocul, matrix]
+    terms:
+      - {surface: nodular cast iron, lang: en, variants: [nodular iron, nodular graphite iron, nodular graphite cast iron], origin: native, term_type: material}
+      - {surface: spheroidal graphite iron, lang: en, abbrevs: [SGI], variants: [spheroidal graphite cast iron, sg iron, sg cast iron, spheroidal-graphite cast iron], origin: native, term_type: material}
+      - {surface: ductile iron, lang: en, abbrevs: [DCI], variants: [ductile cast iron, ductile irons], origin: native, term_type: material}
+    relations:
+      - {source: nodular cast iron, target: ductile iron, type: same_as}
+      - {source: spheroidal graphite iron, target: ductile iron, type: same_as, note: "British/ISO usage vs American 'ductile iron'"}
+
+  - id: c.cgi
+    label: Compacted graphite iron
+    definition: Cast iron with short, thick, interconnected (vermicular) graphite, between grey and ductile iron in properties.
+    taxonomy: {primary: D.30, secondary: [M.102]}
+    facets: {material_class: [cast iron], sector: [automotive]}
+    context: [graphite, cast iron, vermicular, compacted, nodularity]
+    terms:
+      - {surface: vermicular graphite iron, lang: en, variants: [vermicular graphite cast iron, vermicular cast iron, vermicular iron], origin: native, term_type: material}
+      - {surface: compacted graphite iron, lang: en, abbrevs: [CGI], variants: [compacted graphite cast iron, compacted-graphite iron], origin: native, term_type: material}
+    relations:
+      - {source: vermicular graphite iron, target: compacted graphite iron, type: renamed_to}
+
+  - id: c.adi
+    label: Austempered ductile iron
+    definition: Ductile iron austempered to an ausferrite matrix of bainitic ferrite and high-carbon austenite.
+    taxonomy: {primary: D.30, secondary: [J.77]}
+    facets: {material_class: [cast iron]}
+    context: [ductile iron, ausferrite, austemper, graphite, austenite]
+    terms:
+      - {surface: austempered ductile iron, lang: en, abbrevs: [ADI], variants: [austempered ductile cast iron, austempered spheroidal graphite iron], origin: native, term_type: material}
+    relations:
+      - {source: c.ductile_iron, target: c.adi, type: broader}
+      - {source: c.adi, target: c.austempering, type: depends_on}
+
+  - id: c.superalloy
+    label: Superalloys
+    definition: Ni-, Co- or Fe-Ni-base alloys for service above ~650 °C, typically strengthened by γ′ precipitates.
+    taxonomy: {primary: M.109, secondary: [N.134]}
+    facets: {material_class: [Ni superalloy], sector: [aerospace, energy]}
+    context: [nickel, gamma, creep, turbine, precipitat, high temperature]
+    terms:
+      - {surface: heat-resisting alloy, lang: en, variants: [heat resisting alloy, heat-resistant alloy, heat resistant alloy, heat-resisting alloys, heat-resistant alloys], origin: native, term_type: material}
+      - {surface: superalloy, lang: en, variants: [super-alloy, superalloys, nickel-based superalloy, nickel-base superalloy, ni-based superalloy, ni-base superalloy, nickel based superalloy], origin: native, term_type: material}
+    relations:
+      - {source: heat-resisting alloy, target: superalloy, type: renamed_to}
+
+  - id: c.in718
+    label: Alloy 718
+    definition: Ni-Fe-Cr superalloy strengthened by γ″ (Ni3Nb); the most used wrought and AM superalloy.
+    taxonomy: {primary: M.109}
+    facets: {material_class: [Ni superalloy], sector: [aerospace]}
+    terms:
+      - {surface: inconel 718, lang: en, variants: [inconel® 718], origin: trade_name, term_type: material}
+      - {surface: alloy 718, lang: en, variants: [in718, in-718, ni718, uns n07718], origin: standard, term_type: material}
+      - {surface: gh4169, lang: en, variants: [gh169, gh 4169], origin: standard, term_type: material}
+    relations:
+      - {source: inconel 718, target: alloy 718, type: same_as, note: "trade name vs generic name"}
+      - {source: gh4169, target: alloy 718, type: same_as, note: "Chinese GB grade, used in English papers too"}
+      - {source: c.superalloy, target: c.in718, type: broader}
+
+  - id: c.ti64
+    label: Ti-6Al-4V
+    definition: The workhorse α+β titanium alloy (Grade 5), widely used in aerospace, implants and AM.
+    taxonomy: {primary: M.107}
+    facets: {material_class: [Ti], sector: [aerospace, biomedical]}
+    terms:
+      - {surface: ti-6al-4v, lang: en, variants: [ti6al4v, ti-6al-4v eli], origin: standard, term_type: material}
+      - {surface: ti64, lang: en, variants: [ti-64], origin: native, term_type: material}
+      - {surface: tc4, lang: en, origin: standard, term_type: material}
+    relations:
+      - {source: ti64, target: ti-6al-4v, type: same_as}
+      - {source: tc4, target: ti-6al-4v, type: same_as, note: "Chinese GB grade, used in English papers too"}
+
+  - id: c.tial
+    label: Titanium aluminides
+    definition: Ordered γ-TiAl and α2-Ti3Al intermetallics, light and creep resistant, used in turbine blades.
+    taxonomy: {primary: M.107, secondary: [M.120]}
+    facets: {material_class: [Ti, intermetallic], sector: [aerospace]}
+    context: [tial, gamma, lamellar, intermetallic, ti3al, aluminide]
+    terms:
+      - {surface: titanium aluminide, lang: en, variants: [titanium aluminides, gamma titanium aluminide, γ-tial, gamma-tial, tial alloy, tial alloys, tial-based alloy, tial-based alloys], origin: native, term_type: material}
+
+  - id: c.biodeg_mg
+    label: Biodegradable metals
+    definition: Mg-, Zn- and Fe-based implant alloys designed to corrode away safely in the body.
+    taxonomy: {primary: N.132, secondary: [M.106, H.59]}
+    facets: {material_class: [Mg], sector: [biomedical]}
+    context: [implant, degradation, corrosion, body, in vivo, magnesium, physiological]
+    terms:
+      - {surface: biocorrodible, lang: en, variants: [biocorrodible metals, biocorrodible alloys], origin: native, term_type: material}
+      - {surface: bioresorbable, lang: en, variants: [bioresorbable metals, bioresorbable magnesium, bioabsorbable], origin: native, term_type: material, needs_context: true, context: [magnesium, zinc, iron, alloy, metal]}
+      - {surface: biodegradable metals, lang: en, variants: [biodegradable metal, biodegradable magnesium, biodegradable magnesium alloy, biodegradable magnesium alloys, biodegradable mg alloys, biodegradable zinc, biodegradable zn alloys], origin: native, term_type: material}
+    relations:
+      - {source: biocorrodible, target: biodegradable metals, type: same_as}
+      - {source: bioresorbable, target: biodegradable metals, type: same_as}
+
+  - id: c.rhea
+    label: Refractory high-entropy alloys
+    definition: Multi-principal-element alloys based on refractory elements (W, Mo, Nb, Ta, Hf, Zr, V, Ti) for high-temperature use.
+    taxonomy: {primary: M.118, secondary: [M.113]}
+    facets: {material_class: [HEA, refractory]}
+    context: [refractory, entropy, niobium, tantalum, tungsten, bcc, principal]
+    terms:
+      - {surface: refractory high-entropy alloy, lang: en, abbrevs: [RHEA, RHEAs], variants: [refractory high entropy alloy, refractory high-entropy alloys, refractory high entropy alloys], origin: native, term_type: material}
+      - {surface: refractory complex concentrated alloy, lang: en, abbrevs: [RCCA, RCCAs], variants: [refractory complex concentrated alloys], origin: native, term_type: material}
+    relations:
+      - {source: refractory complex concentrated alloy, target: refractory high-entropy alloy, type: broader}
+      - {source: c.hea, target: c.rhea, type: broader}
+
+  - id: c.sma
+    label: Shape memory alloys
+    definition: Alloys (NiTi, Cu- and Fe-based) that recover a deformed shape on heating via a reversible martensitic transformation.
+    taxonomy: {primary: M.121}
+    facets: {material_class: [shape memory], sector: [biomedical, aerospace]}
+    context: [martensit, shape memory, transformation, recover, austenite, niti]
+    terms:
+      - {surface: nitinol, lang: en, variants: [nitinol alloy], origin: trade_name, term_type: material}
+      - {surface: niti, lang: en, variants: [tini, ni-ti, ti-ni, nickel-titanium, nickel titanium, niti alloy, niti alloys], origin: native, term_type: material}
+      - {surface: shape memory alloy, lang: en, abbrevs: [SMA, SMAs], variants: [shape-memory alloy, shape memory alloys, shape-memory alloys], origin: native, term_type: material}
+      - {surface: shape memory effect, lang: en, abbrevs: [SME], variants: [shape-memory effect], origin: native, term_type: phenomenon}
+    relations:
+      - {source: nitinol, target: niti, type: same_as, note: "Naval Ordnance Laboratory name"}
+      - {source: shape memory alloy, target: niti, type: broader}
+      - {source: shape memory effect, target: shape memory alloy, type: related}
+      - {source: c.sma, target: c.martensite, type: depends_on}
+
+  - id: c.superelastic
+    label: Superelasticity
+    definition: Large recoverable strain from stress-induced martensite that reverts on unloading, above Af.
+    taxonomy: {primary: M.121, secondary: [F.44]}
+    facets: {phenomenon: [phase transformation, deformation], material_class: [shape memory]}
+    context: [martensit, recover, hysteresis, unloading, shape memory, niti]
+    terms:
+      - {surface: pseudoelasticity, lang: en, variants: [pseudo-elasticity, pseudoelastic, pseudo-elastic], origin: native, term_type: phenomenon}
+      - {surface: superelasticity, lang: en, variants: [super-elasticity, superelastic, super-elastic], origin: native, term_type: phenomenon}
+    relations:
+      - {source: pseudoelasticity, target: superelasticity, type: same_as}
+      - {source: c.sma, target: c.superelastic, type: related}
+
+  - id: c.max
+    label: MAX phases
+    definition: Layered hexagonal carbides and nitrides Mn+1AXn that combine metal-like and ceramic-like properties; parents of MXenes.
+    taxonomy: {primary: M.120}
+    facets: {material_class: [intermetallic]}
+    context: [ti3sic2, ti2alc, ti3alc2, layered, carbide, nitride, mxene]
+    terms:
+      - {surface: h-phases, lang: en, variants: [h-phase, h phases, hägg phases, nowotny phases, nowotny phase], origin: native, term_type: material, needs_context: true}
+      - {surface: max phases, lang: en, variants: [max phase, max-phase, max-phases, mn+1axn phases], origin: native, term_type: material, needs_context: true}
+    relations:
+      - {source: h-phases, target: max phases, type: renamed_to, year: 2000}
+
+  - id: c.laves
+    label: Laves phases
+    definition: Topologically close-packed AB2 intermetallics (C14, C15, C36), often embrittling in steels and superalloys.
+    taxonomy: {primary: M.120, secondary: [E.37]}
+    facets: {material_class: [intermetallic]}
+    terms:
+      - {surface: laves phase, lang: en, variants: [laves phases, laves-phase], origin: native, term_type: microstructure}
+
+  - id: c.mmc
+    label: Metal matrix composites
+    definition: A metallic matrix reinforced with ceramic particles, whiskers or fibres.
+    taxonomy: {primary: M.122}
+    facets: {material_class: [composite]}
+    context: [reinforce, matrix, particle, sic, al2o3, tib2, composite]
+    terms:
+      - {surface: metal matrix composite, lang: en, abbrevs: [MMC, MMCs], variants: [metal matrix composites, metal-matrix composite, metal-matrix composites], origin: native, term_type: material}
+      - {surface: aluminium matrix composite, lang: en, abbrevs: [AMC, AMCs], variants: [aluminum matrix composite, aluminium matrix composites, aluminum matrix composites, al matrix composite, al matrix composites], origin: native, term_type: material}
+    relations:
+      - {source: metal matrix composite, target: aluminium matrix composite, type: broader}
+
+  - id: c.metal_foam
+    label: Metal foams
+    definition: Metals with a high volume fraction of open or closed pores, for light weight and energy absorption.
+    taxonomy: {primary: M.123}
+    facets: {material_class: [porous]}
+    context: [pore, porosity, cell, energy absorption, density, foam]
+    terms:
+      - {surface: metal foam, lang: en, variants: [metal foams, metallic foam, metallic foams, aluminium foam, aluminum foam, aluminium foams, aluminum foams], origin: native, term_type: material}
+      - {surface: cellular metals, lang: en, variants: [cellular metal, porous metals, porous metal], origin: native, term_type: material, needs_context: true, context: [pore, porosity, foam, energy absorption, relative density]}
+    relations:
+      - {source: cellular metals, target: metal foam, type: broader}
+
+  - id: c.lattice
+    label: Lattice and architected materials
+    definition: Periodic strut or sheet (e.g. TPMS, gyroid) cellular structures, usually additively manufactured, designed for tailored mechanics.
+    taxonomy: {primary: M.123, secondary: [K.85]}
+    facets: {material_class: [porous], process_stage: [additive manufacturing]}
+    context: [strut, unit cell, gyroid, porous, cellular, additive, energy absorption, relative density]
+    terms:
+      - {surface: lattice structures, lang: en, variants: [lattice structure, lattice materials, lattice material, metallic lattice, metallic lattices], origin: native, term_type: material, needs_context: true}
+      - {surface: triply periodic minimal surface, lang: en, abbrevs: [TPMS], variants: [triply periodic minimal surfaces, triply-periodic minimal surface], origin: native, term_type: material}
+      - {surface: architected materials, lang: en, variants: [architected material, architectured materials, architectured material, architected lattices], origin: native, term_type: material}
+      - {surface: mechanical metamaterials, lang: en, variants: [mechanical metamaterial, metallic metamaterials], origin: native, term_type: material}
+    relations:
+      - {source: lattice structures, target: architected materials, type: renamed_to}
+      - {source: architected materials, target: mechanical metamaterials, type: related}
+      - {source: lattice structures, target: triply periodic minimal surface, type: broader}
+      - {source: c.metal_foam, target: c.lattice, type: related}
+
+  # ---------------- L. Joining and welding (added) ----------------
+  - id: c.fsw
+    label: Friction stir welding
+    definition: Solid-state joining in which a rotating pin tool plasticizes and stirs the abutting material without melting.
+    taxonomy: {primary: L.89}
+    facets: {process_stage: [joining]}
+    context: [stir, tool, rotat, weld, joint, nugget, shoulder]
+    terms:
+      - {surface: friction stir welding, lang: en, abbrevs: [FSW], variants: [friction-stir welding, friction stir welded, friction-stir welded, friction stir weld, friction stir welds], origin: native, term_type: process}
+
+  - id: c.fsp
+    label: Friction stir processing
+    definition: Using a friction stir tool on a single piece to refine and homogenize the surface microstructure.
+    taxonomy: {primary: I.73}
+    facets: {process_stage: [forming, surface treatment]}
+    context: [stir, tool, rotat, stir zone, refine, surface]
+    terms:
+      - {surface: friction stir processing, lang: en, abbrevs: [FSP], variants: [friction-stir processing, friction stir processed, friction-stir processed], origin: native, term_type: process}
+    relations:
+      - {source: c.fsw, target: c.fsp, type: related}
+
+  - id: c.gtaw
+    label: Gas tungsten arc welding
+    definition: Arc welding with a non-consumable tungsten electrode under inert gas shielding.
+    taxonomy: {primary: L.88}
+    facets: {process_stage: [welding]}
+    context: [arc, weld, tungsten, electrode, shielding, argon, filler]
+    terms:
+      - {surface: tungsten inert gas welding, lang: en, abbrevs: [TIG], variants: [tungsten inert gas, tig welding, tig welded, tig-welded], origin: native, term_type: process}
+      - {surface: gas tungsten arc welding, lang: en, abbrevs: [GTAW], variants: [gas tungsten arc, gas tungsten arc welded, gas-tungsten arc welding], origin: standard, term_type: process}
+    relations:
+      - {source: tungsten inert gas welding, target: gas tungsten arc welding, type: renamed_to, note: "AWS standard name"}
+
+  - id: c.gmaw
+    label: Gas metal arc welding
+    definition: Arc welding with a continuously fed consumable wire electrode under inert (MIG) or active (MAG) shielding gas.
+    taxonomy: {primary: L.88}
+    facets: {process_stage: [welding]}
+    context: [arc, weld, wire, shielding, electrode, filler, droplet]
+    terms:
+      - {surface: metal inert gas welding, lang: en, abbrevs: [MIG], variants: [metal inert gas, mig welding, mig welded], origin: native, term_type: process}
+      - {surface: metal active gas welding, lang: en, abbrevs: [MAG], variants: [metal active gas, mag welding], origin: native, term_type: process}
+      - {surface: gas metal arc welding, lang: en, abbrevs: [GMAW], variants: [gas metal arc, gas metal arc welded, gas-metal arc welding], origin: standard, term_type: process}
+      - {surface: cold metal transfer, lang: en, abbrevs: [CMT], origin: trade_name, term_type: process}
+    relations:
+      - {source: metal inert gas welding, target: gas metal arc welding, type: renamed_to, note: "AWS standard name"}
+      - {source: metal active gas welding, target: gas metal arc welding, type: renamed_to}
+      - {source: gas metal arc welding, target: cold metal transfer, type: broader}
+      - {source: c.waam, target: c.gmaw, type: depends_on}
+
+  - id: c.haz
+    label: Heat-affected zone
+    definition: Base metal next to a weld whose microstructure is altered by the weld thermal cycle without melting.
+    taxonomy: {primary: L.91}
+    facets: {process_stage: [welding]}
+    context: [weld, fusion zone, base metal, thermal cycle, joint, coarse-grained]
+    terms:
+      - {surface: heat-affected zone, lang: en, abbrevs: [HAZ, HAZs], variants: [heat affected zone, heat-affected zones, heat affected zones], origin: native, term_type: microstructure}
+
+  - id: c.solid_crack
+    label: Solidification cracking
+    definition: Intergranular cracking in the mushy zone of a weld, casting or AM melt pool as liquid films fail under shrinkage strain.
+    taxonomy: {primary: L.91, secondary: [D.26, K.85]}
+    facets: {phenomenon: [solidification], process_stage: [welding, casting, additive manufacturing]}
+    context: [crack, solidif, mushy, weld, liquid film, interdendritic, shrinkage]
+    terms:
+      - {surface: hot cracking, lang: en, variants: [hot-cracking, hot crack, hot cracks], origin: native, term_type: phenomenon}
+      - {surface: hot tearing, lang: en, variants: [hot tear, hot tears, hot-tearing], origin: native, term_type: phenomenon}
+      - {surface: solidification cracking, lang: en, variants: [solidification crack, solidification cracks], origin: native, term_type: phenomenon}
+      - {surface: liquation cracking, lang: en, variants: [liquation crack, liquation cracks], origin: native, term_type: phenomenon}
+    relations:
+      - {source: hot cracking, target: solidification cracking, type: broader}
+      - {source: hot cracking, target: liquation cracking, type: broader}
+      - {source: hot tearing, target: solidification cracking, type: same_as, note: "casting vs welding register"}
+
+  # ---------------- O. Surface engineering (added) ----------------
+  - id: c.peo
+    label: Plasma electrolytic oxidation
+    definition: High-voltage anodizing of Al, Mg or Ti in which micro-discharges grow a thick, hard ceramic oxide coating.
+    taxonomy: {primary: O.149}
+    facets: {process_stage: [surface treatment], material_class: [Al, Mg, Ti]}
+    context: [coating, discharge, oxide, electrolyte, anodi, voltage, spark]
+    terms:
+      - {surface: anodic spark deposition, lang: en, abbrevs: [ASD], variants: [anodic spark oxidation, spark anodizing, spark anodising, spark discharge anodizing], origin: native, term_type: process}
+      - {surface: micro-arc oxidation, lang: en, abbrevs: [MAO], variants: [microarc oxidation, micro arc oxidation, micro-arc oxidized, microarc oxidized], origin: native, term_type: process}
+      - {surface: plasma electrolytic oxidation, lang: en, abbrevs: [PEO], variants: [plasma electrolytic oxidized, plasma electrolytic oxidised, electrolytic plasma oxidation], origin: native, term_type: process}
+    relations:
+      - {source: anodic spark deposition, target: micro-arc oxidation, type: renamed_to}
+      - {source: micro-arc oxidation, target: plasma electrolytic oxidation, type: renamed_to, note: "MAO persists in Russian- and Chinese-origin literature"}
+
+  - id: c.ald
+    label: Atomic layer deposition
+    definition: Thin-film growth by alternating self-limiting gas-surface reactions, one monolayer per cycle.
+    taxonomy: {primary: O.143}
+    facets: {process_stage: [surface treatment]}
+    context: [precursor, cycle, film, self-limiting, conformal, monolayer, deposit]
+    terms:
+      - {surface: atomic layer epitaxy, lang: en, abbrevs: [ALE], origin: native, term_type: process}
+      - {surface: atomic layer deposition, lang: en, abbrevs: [ALD], variants: [atomic layer deposited, atomic-layer deposition], origin: native, term_type: process}
+    relations:
+      - {source: atomic layer epitaxy, target: atomic layer deposition, type: renamed_to}
+
+  - id: c.lsp
+    label: Laser shock peening
+    definition: Short laser pulses under a transparent overlay create shock waves that leave deep compressive residual stress.
+    taxonomy: {primary: O.145, secondary: [G.56]}
+    facets: {process_stage: [surface treatment], property_target: [fatigue]}
+    context: [laser, shock, residual stress, compressive, pulse, peen, fatigue]
+    terms:
+      - {surface: laser shock processing, lang: en, variants: [laser shock processed], origin: native, term_type: process}
+      - {surface: laser peening, lang: en, variants: [laser peened, laser-peened], origin: native, term_type: process}
+      - {surface: laser shock peening, lang: en, abbrevs: [LSP], variants: [laser shock peened, laser-shock peening], origin: native, term_type: process}
+    relations:
+      - {source: laser shock processing, target: laser shock peening, type: renamed_to}
+      - {source: laser peening, target: laser shock peening, type: same_as}
+
+  - id: c.hvof
+    label: High-velocity oxy-fuel spraying
+    definition: Thermal spray in which a supersonic combustion jet heats and accelerates powder to form dense coatings.
+    taxonomy: {primary: O.142}
+    facets: {process_stage: [surface treatment]}
+    context: [spray, coating, combustion, powder, wc-co, cermet, splat]
+    terms:
+      - {surface: high-velocity oxy-fuel, lang: en, abbrevs: [HVOF], variants: [high velocity oxy-fuel, high velocity oxy fuel, high-velocity oxygen fuel, high velocity oxygen fuel], origin: native, term_type: process}
+
+  - id: c.tbc
+    label: Thermal barrier coatings
+    definition: Ceramic topcoat (usually yttria-stabilized zirconia) over a bond coat that insulates hot-section superalloy parts.
+    taxonomy: {primary: O.147}
+    facets: {process_stage: [surface treatment], sector: [aerospace, energy]}
+    context: [zirconia, ysz, bond coat, topcoat, thermally grown oxide, turbine]
+    terms:
+      - {surface: thermal barrier coating, lang: en, abbrevs: [TBC, TBCs], variants: [thermal barrier coatings], origin: native, term_type: material}
+    relations:
+      - {source: c.superalloy, target: c.tbc, type: related}
+
+  # ---------------- H/G. Degradation and failure (added) ----------------
+  - id: c.he
+    label: Hydrogen embrittlement
+    definition: Loss of ductility and toughness from absorbed hydrogen, by mechanisms such as HELP and HEDE.
+    taxonomy: {primary: H.61}
+    facets: {phenomenon: [fracture, corrosion]}
+    context: [hydrogen, embrittl, crack, charging, trap, fracture]
+    terms:
+      - {surface: hydrogen embrittlement, lang: en, abbrevs: [HE], variants: [hydrogen-embrittlement, hydrogen embrittled], origin: native, term_type: phenomenon}
+      - {surface: hydrogen-induced cracking, lang: en, abbrevs: [HIC], variants: [hydrogen induced cracking, hydrogen-assisted cracking, hydrogen assisted cracking], origin: native, term_type: phenomenon}
+      - {surface: hydrogen-enhanced localized plasticity, lang: en, abbrevs: [HELP], variants: [hydrogen enhanced localized plasticity, hydrogen-enhanced localised plasticity], origin: native, term_type: model}
+      - {surface: hydrogen-enhanced decohesion, lang: en, abbrevs: [HEDE], variants: [hydrogen enhanced decohesion], origin: native, term_type: model}
+    relations:
+      - {source: hydrogen embrittlement, target: hydrogen-induced cracking, type: related}
+      - {source: hydrogen-enhanced localized plasticity, target: hydrogen embrittlement, type: related}
+      - {source: hydrogen-enhanced decohesion, target: hydrogen embrittlement, type: related}
+
+  - id: c.scc
+    label: Stress corrosion cracking
+    definition: Crack growth from the combined action of tensile stress and a specific corrosive environment.
+    taxonomy: {primary: H.59}
+    facets: {phenomenon: [corrosion, fracture]}
+    context: [corrosion, crack, stress, chloride, environment, intergranular]
+    terms:
+      - {surface: stress corrosion cracking, lang: en, abbrevs: [SCC], variants: [stress-corrosion cracking, stress corrosion crack, stress corrosion cracks], origin: native, term_type: phenomenon}
+    relations:
+      - {source: c.he, target: c.scc, type: related}
+
+  - id: c.mic
+    label: Microbiologically influenced corrosion
+    definition: Corrosion initiated or accelerated by microorganisms and biofilms (e.g. sulfate-reducing bacteria).
+    taxonomy: {primary: H.64}
+    facets: {phenomenon: [corrosion]}
+    context: [bacteria, biofilm, microb, sulfate-reducing, srb, corrosion]
+    terms:
+      - {surface: biocorrosion, lang: en, variants: [bio-corrosion], origin: native, term_type: phenomenon}
+      - {surface: microbial corrosion, lang: en, origin: native, term_type: phenomenon}
+      - {surface: microbiologically influenced corrosion, lang: en, abbrevs: [MIC], variants: [microbially influenced corrosion, microbiologically-influenced corrosion], origin: native, term_type: phenomenon}
+    relations:
+      - {source: biocorrosion, target: microbiologically influenced corrosion, type: same_as}
+      - {source: microbial corrosion, target: microbiologically influenced corrosion, type: same_as}
+
+  - id: c.lme
+    label: Liquid metal embrittlement
+    definition: Brittle intergranular failure of a solid metal stressed while in contact with certain liquid metals (e.g. Zn on AHSS during spot welding).
+    taxonomy: {primary: H.66}
+    facets: {phenomenon: [fracture]}
+    context: [liquid metal, zinc, gallium, crack, intergranular, wett]
+    terms:
+      - {surface: liquid metal embrittlement, lang: en, abbrevs: [LME], variants: [liquid-metal embrittlement, liquid metal induced embrittlement, liquid-metal-induced embrittlement], origin: native, term_type: phenomenon}
+
+  - id: c.dbtt
+    label: Ductile-to-brittle transition
+    definition: Change of fracture mode from ductile to cleavage as temperature falls, typical of bcc steels.
+    taxonomy: {primary: G.51}
+    facets: {phenomenon: [fracture], property_target: [toughness]}
+    context: [charpy, impact, toughness, temperature, cleavage, fracture]
+    terms:
+      - {surface: ductile-to-brittle transition temperature, lang: en, abbrevs: [DBTT], variants: [ductile to brittle transition temperature, ductile-brittle transition temperature, ductile-to-brittle transition, ductile to brittle transition], origin: native, term_type: property}
+
+  # ---------------- A/C. Extraction, steelmaking and refining (added) ----------------
+  - id: c.bof
+    label: Basic oxygen steelmaking
+    definition: Oxygen is blown onto molten pig iron in a converter to burn off carbon and make steel.
+    taxonomy: {primary: C.14}
+    facets: {process_stage: [refining], material_class: [steel]}
+    context: [converter, oxygen, lance, hot metal, slag, steelmaking, decarburi]
+    terms:
+      - {surface: ld converter, lang: en, abbrevs: [LD], variants: [ld process, linz-donawitz, linz-donawitz process, ld steelmaking], origin: native, term_type: process}
+      - {surface: basic oxygen furnace, lang: en, abbrevs: [BOF], variants: [basic oxygen furnaces, basic oxygen converter], origin: native, term_type: process}
+      - {surface: basic oxygen steelmaking, lang: en, abbrevs: [BOS, BOP], variants: [basic oxygen process, basic oxygen steel-making], origin: native, term_type: process}
+    relations:
+      - {source: ld converter, target: basic oxygen furnace, type: renamed_to}
+      - {source: basic oxygen furnace, target: basic oxygen steelmaking, type: same_as}
+
+  - id: c.eaf
+    label: Electric arc furnace steelmaking
+    definition: Scrap or DRI is melted by graphite-electrode arcs; the main low-CO2 and recycling route to steel.
+    taxonomy: {primary: C.14, secondary: [B.9]}
+    facets: {process_stage: [refining, recycling], material_class: [steel]}
+    context: [furnace, scrap, electrode, steelmaking, melt, slag]
+    terms:
+      - {surface: electric arc furnace, lang: en, abbrevs: [EAF], variants: [electric arc furnaces, electric-arc furnace], origin: native, term_type: process}
+    relations:
+      - {source: c.eaf, target: c.bof, type: related}
+
+  - id: c.dri
+    label: Direct reduction of iron ore
+    definition: Iron ore is reduced in the solid state by natural gas or hydrogen to sponge iron (DRI/HBI); the basis of hydrogen-based 'green steel'.
+    taxonomy: {primary: A.6, secondary: [B.12]}
+    facets: {process_stage: [extraction]}
+    context: [iron ore, pellet, reduc, hydrogen, shaft, sponge]
+    terms:
+      - {surface: sponge iron, lang: en, origin: native, term_type: material}
+      - {surface: direct reduced iron, lang: en, abbrevs: [DRI], variants: [direct-reduced iron, direct reduction of iron ore, direct reduction ironmaking], origin: native, term_type: material}
+      - {surface: hot briquetted iron, lang: en, abbrevs: [HBI], origin: native, term_type: material}
+      - {surface: hydrogen direct reduction, lang: en, abbrevs: [H-DR, H2-DR], variants: [hydrogen-based direct reduction, hydrogen based direct reduction, hydrogen-based reduction, hydrogen reduction of iron ore], origin: native, term_type: process}
+      - {surface: green steel, lang: en, variants: [fossil-free steel, low-carbon steelmaking], origin: native, term_type: process}
+    relations:
+      - {source: sponge iron, target: direct reduced iron, type: renamed_to}
+      - {source: direct reduced iron, target: hot briquetted iron, type: related}
+      - {source: hydrogen direct reduction, target: green steel, type: related}
+
+  - id: c.esr
+    label: Electroslag remelting
+    definition: A consumable electrode is remelted through resistively heated slag, refining inclusions and giving a sound ingot.
+    taxonomy: {primary: C.19}
+    facets: {process_stage: [refining]}
+    context: [slag, remelt, ingot, electrode, inclusion, refin]
+    terms:
+      - {surface: electroslag remelting, lang: en, abbrevs: [ESR], variants: [electro-slag remelting, electroslag remelted, electroslag refining], origin: native, term_type: process}
+
+  - id: c.var
+    label: Vacuum arc remelting
+    definition: A consumable electrode is arc-remelted under vacuum into a water-cooled crucible; often after VIM for superalloys and Ti.
+    taxonomy: {primary: C.19}
+    facets: {process_stage: [refining]}
+    context: [vacuum, remelt, ingot, electrode, crucible, arc, freckle]
+    terms:
+      - {surface: vacuum arc remelting, lang: en, abbrevs: [VAR], variants: [vacuum arc remelted, vacuum-arc remelting, vacuum arc melting, vacuum arc melted, vacuum arc-melted, vacuum arc-melting], origin: native, term_type: process}
+      - {surface: vacuum induction melting, lang: en, abbrevs: [VIM], variants: [vacuum induction melted, vacuum-induction melting], origin: native, term_type: process}
+    relations:
+      - {source: vacuum induction melting, target: vacuum arc remelting, type: related, note: "VIM+VAR route"}
+      - {source: c.esr, target: c.var, type: related}
+
+  - id: c.kroll
+    label: Kroll process
+    definition: Magnesiothermic reduction of TiCl4 to titanium sponge, the standard route to titanium metal.
+    taxonomy: {primary: A.7}
+    facets: {process_stage: [extraction], material_class: [Ti]}
+    terms:
+      - {surface: kroll process, lang: en, variants: [kroll method], origin: native, term_type: process}
+
+  - id: c.hall_heroult
+    label: Hall-Héroult process
+    definition: Electrolysis of alumina dissolved in molten cryolite to produce primary aluminium.
+    taxonomy: {primary: A.7, secondary: [A.4]}
+    facets: {process_stage: [extraction], material_class: [Al]}
+    terms:
+      - {surface: hall-héroult, lang: en, variants: [hall-heroult, hall-héroult process, hall-heroult process, hall-héroult cell, hall-heroult cell], origin: native, term_type: process}
+
+  # ---------------- D. Solidification and casting (added) ----------------
+  - id: c.cont_cast
+    label: Continuous casting
+    definition: Molten metal is solidified continuously through a water-cooled mould into a strand (slab, bloom or billet).
+    taxonomy: {primary: D.25}
+    facets: {process_stage: [casting]}
+    context: [mould, mold, strand, slab, billet, tundish, solidif]
+    terms:
+      - {surface: strand casting, lang: en, origin: native, term_type: process}
+      - {surface: continuous casting, lang: en, variants: [continuously cast, continuous-casting], origin: native, term_type: process}
+    relations:
+      - {source: strand casting, target: continuous casting, type: same_as}
+
+  - id: c.ds_sx
+    label: Directional and single-crystal solidification
+    definition: Withdrawal of a mould from a hot zone so grains grow along one direction, or as one crystal, for turbine blades.
+    taxonomy: {primary: D.28}
+    facets: {process_stage: [casting], material_class: [Ni superalloy]}
+    context: [blade, superalloy, withdrawal, bridgman, columnar, grain selector, dendrite]
+    terms:
+      - {surface: directional solidification, lang: en, abbrevs: [DS], variants: [directionally solidified, directional solidified, unidirectional solidification, unidirectionally solidified], origin: native, term_type: process}
+      - {surface: single-crystal superalloy, lang: en, variants: [single crystal superalloy, single-crystal superalloys, single crystal superalloys, single-crystal nickel-based superalloy, single crystal nickel-based superalloy], origin: native, term_type: material}
+    relations:
+      - {source: directional solidification, target: single-crystal superalloy, type: related}
+      - {source: c.superalloy, target: c.ds_sx, type: related}
+
+  - id: c.const_sc
+    label: Constitutional supercooling
+    definition: Liquid ahead of a solidification front is below its liquidus because of solute rejection, destabilizing a planar front.
+    taxonomy: {primary: D.22}
+    facets: {phenomenon: [solidification]}
+    terms:
+      - {surface: constitutional supercooling, lang: en, variants: [constitutional super-cooling, constitutionally supercooled], origin: native, term_type: phenomenon}
+      - {surface: constitutional undercooling, lang: en, variants: [constitutionally undercooled], origin: native, term_type: phenomenon}
+    relations:
+      - {source: constitutional supercooling, target: constitutional undercooling, type: same_as, note: "spelling/register competition"}
+
+  - id: c.semisolid
+    label: Semi-solid metal processing
+    definition: Forming alloys in the solid-liquid range with a non-dendritic, globular structure (rheocasting from liquid, thixoforming from reheated billet).
+    taxonomy: {primary: D.29}
+    facets: {process_stage: [casting, forming]}
+    context: [semi-solid, globular, slurry, billet, solid fraction, viscosity]
+    terms:
+      - {surface: semi-solid metal processing, lang: en, abbrevs: [SSM], variants: [semi-solid processing, semisolid processing, semi-solid metal, semi-solid forming], origin: native, term_type: process}
+      - {surface: rheocasting, lang: en, variants: [rheo-casting, rheocast, rheoforming], origin: native, term_type: process}
+      - {surface: thixoforming, lang: en, variants: [thixo-forming, thixocasting, thixomolding, thixomoulding, thixoformed], origin: native, term_type: process}
+    relations:
+      - {source: semi-solid metal processing, target: rheocasting, type: broader}
+      - {source: semi-solid metal processing, target: thixoforming, type: broader}
+
+  # ---------------- E/Q. Computational and data-driven metallurgy (added) ----------------
+  - id: c.calphad
+    label: CALPHAD
+    definition: Computational thermodynamics that fits Gibbs-energy models to data to calculate multicomponent phase diagrams.
+    taxonomy: {primary: E.32, secondary: [E.33]}
+    facets: {method_type: [computational]}
+    context: [phase diagram, gibbs, thermodynamic, database, thermo-calc, equilibrium]
+    terms:
+      - {surface: calphad, lang: en, variants: [calphad method, calphad approach, calphad-based], origin: acronym, term_type: model}
+      - {surface: computational thermodynamics, lang: en, origin: native, term_type: model}
+    relations:
+      - {source: computational thermodynamics, target: calphad, type: same_as}
+
+  - id: c.phase_field
+    label: Phase-field modelling
+    definition: Microstructure simulation with continuous order-parameter fields and diffuse interfaces.
+    taxonomy: {primary: Q.164, secondary: [E.39]}
+    facets: {method_type: [computational]}
+    terms:
+      - {surface: phase-field, lang: en, variants: [phase field, phase-field model, phase-field modeling, phase-field modelling, phase-field simulation, phase field simulation, phase-field method], origin: native, term_type: model}
+
+  - id: c.dft
+    label: First-principles calculation
+    definition: Electronic-structure calculation, mainly density functional theory, with no fitted parameters.
+    taxonomy: {primary: E.39}
+    facets: {method_type: [computational]}
+    context: [electronic, calculation, density functional, vasp, energy, band, ab initio]
+    terms:
+      - {surface: ab initio, lang: en, variants: [ab-initio], origin: native, term_type: model, needs_context: true, context: [calculation, density functional, vasp, electronic, energy, simulation]}
+      - {surface: density functional theory, lang: en, abbrevs: [DFT], variants: [density-functional theory, density functional calculations, density functional theory calculations], origin: native, term_type: model}
+      - {surface: first-principles, lang: en, variants: [first principles, first-principle, first principle], origin: native, term_type: model, needs_context: true, context: [calculation, density functional, vasp, electronic, energy, simulation]}
+    relations:
+      - {source: ab initio, target: first-principles, type: same_as}
+      - {source: density functional theory, target: first-principles, type: related, note: "DFT is the main first-principles method"}
+
+  - id: c.icme
+    label: Integrated computational materials engineering
+    definition: Linking process, microstructure and property models across scales into engineering design.
+    taxonomy: {primary: Q.162, secondary: [Q.163]}
+    facets: {method_type: [computational]}
+    context: [computational, model, multiscale, design, integrat, simulation]
+    terms:
+      - {surface: integrated computational materials engineering, lang: en, abbrevs: [ICME], origin: native, term_type: model}
+    relations:
+      - {source: c.icme, target: c.calphad, type: depends_on}
+      - {source: c.icme, target: c.phase_field, type: related}
+      - {source: c.icme, target: c.cpfem, type: related}
+
+  - id: c.ml
+    label: Data-driven materials design
+    definition: Machine learning and materials informatics applied to alloy design and property prediction.
+    taxonomy: {primary: Q.166, secondary: [Q.167, Q.169]}
+    facets: {method_type: [ML/data-driven]}
+    context: [machine learning, data, model, prediction, neural, training, dataset]
+    terms:
+      - {surface: materials informatics, lang: en, origin: native, term_type: model}
+      - {surface: materials genome, lang: en, abbrevs: [MGI], variants: [materials genome initiative, materials genome engineering], origin: native, term_type: model}
+      - {surface: machine learning, lang: en, variants: [machine-learning, machine learned, machine-learned], origin: native, term_type: model}
+    relations:
+      - {source: materials informatics, target: machine learning, type: related}
+      - {source: materials genome, target: machine learning, type: related}
+      - {source: c.icme, target: c.ml, type: related}
+
+  - id: c.vpsc
+    label: Visco-plastic self-consistent model
+    definition: Mean-field polycrystal plasticity model treating each grain as an ellipsoidal inclusion in a homogeneous effective medium.
+    taxonomy: {primary: G.57, secondary: [F.43]}
+    facets: {method_type: [computational]}
+    context: [polycrystal, texture, slip, twinning, self-consistent, plasticity]
+    terms:
+      - {surface: visco-plastic self-consistent, lang: en, abbrevs: [VPSC], variants: [viscoplastic self-consistent, visco-plastic self-consistent model, viscoplastic self-consistent model], origin: native, term_type: model}
+      - {surface: elasto-plastic self-consistent, lang: en, abbrevs: [EPSC], variants: [elastoplastic self-consistent, elasto-plastic self-consistent model], origin: native, term_type: model}
+    relations:
+      - {source: elasto-plastic self-consistent, target: visco-plastic self-consistent, type: related}
+      - {source: c.vpsc, target: c.cpfem, type: related}
+      - {source: c.vpsc, target: c.texture, type: related}

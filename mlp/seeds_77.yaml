@@ -1,0 +1,1205 @@
+# Seed concepts for the terminology graph.
+# Drafted from domain knowledge; Pawan and Brian should check every entry (years, origins, relations).
+# Concepts 1-29: the original 28 seeds plus anisotropy (split out of texture on 2026-12-10); same entries as seeds_29.yaml.
+# Concepts 30-77: seed expansion of 2026-12-10, mined from the neighbourhood of the 28 seeds in corpus.bib
+#   (co-occurrence lift >= 2 with a seed) and checked against the NAPSTIC Chinese abstracts; every zh name
+#   occurs in that sample. New relations carry no years.
+# Events: the 6 original events plus 19 added 2026-12-10 (2 from seeds_old, 17 new; each checked
+#   against a published source); this list only, not seeds_29.yaml.
+#
+# Per term:
+#   surface      the name as written (lowercase unless it is a proper noun)
+#   lang         en | zh
+#   abbrevs      acronyms, matched case-sensitively and only in documents that also contain a context word
+#   variants     other spellings counted as the same term
+#   needs_context  true -> the surface form itself is ambiguous; count it only with a context word
+#   context      optional term-level context words (override the concept's list for this term)
+#   origin       native | native_craft | transliteration | calque | acronym | trade_name | standard
+#   romanization / gloss_en   for Chinese terms
+# Relations use term surfaces (or concept ids for concept-level edges).
+#   renamed_to (older -> newer, with year) | translation_of (zh -> en) | same_as | broader | related | depends_on
+
+# Acronyms that are too ambiguous on their own: they count only when a long-form term of the
+# same concept also appears in the document. Since 2026-12-10 every acronym of 3 characters or fewer is listed here,
+# except SEM, TEM, EDS, EDX and DSC (unambiguous in this corpus; kept as ordinary acronyms by user decision).
+weak_abbrevs: [AM, RP, SFF, SLS, LBM, LENS, DMD, LMD, DLD, LSF, SMD, TAP, APT, DCT, DIC, ODF, AGG, GBE, BKD, CCA, CCAs, MEA, LC, OM, LOM, HE, DP, BJ, BJT, GA, ST, CET, SME, FAST, ASB, CCT, SPS, SLM, EBM, DED, OIM, HEA, BMG, Q&P, PBF, CMT, HIP, LOF, LoF, XCT, μCT, SRX, DRX, CSL, SPD, UFG, SFE, DSS, TTT, SMA, GFA, HAZ, HIC, IGC]
+
+events:
+  - {year: 1934, label: "Goss patents grain-oriented electrical steel", detail: "N. P. Goss, US patent 1,965,559 (1934) and Trans. ASM 23, 511 (1935): the {110}<001> texture later named after him.", concepts: [c.goss]}
+  - {year: 1951, label: "Hall reports grain-size dependence of yield", detail: "E. O. Hall, Proc. Phys. Soc. B 64, 747 (1951): first half of the Hall-Petch relation.", concepts: [c.hallpetch]}
+  - {year: 1953, label: "Petch cleavage-strength paper", detail: "N. J. Petch, J. Iron Steel Inst. 174, 25 (1953): completes the Hall-Petch relation.", concepts: [c.hallpetch]}
+  - {year: 1959, label: "Nitinol named", detail: "Buehler at the Naval Ordnance Laboratory names the NiTi alloy NITINOL.", concepts: [c.sma]}
+  - {year: 1960, label: "First metallic glass from the melt", detail: "Klement, Willens & Duwez, Nature 187, 869 (1960): amorphous Au-Si by rapid quenching.", concepts: [c.mg]}
+  - {year: 1965, label: "Hillert theory of normal and abnormal grain growth", detail: "M. Hillert, Acta Metall. 13, 227 (1965) treats 'abnormal grain growth' alongside normal growth.", concepts: [c.agg, c.graingrowth]}
+  - {year: 1965, label: "Orientation distribution function by series expansion", detail: "Bunge (Z. Metallkd. 56, 1965) and Roe (J. Appl. Phys. 36, 2024, 1965) introduce quantitative ODF texture analysis.", concepts: [c.texture]}
+  - {year: 1967, label: "TRIP steels named", detail: "Zackay, Parker, Fahr & Busch, Trans. ASM 60, 252 (1967) coin 'transformation-induced plasticity'.", concepts: [c.trip]}
+  - {year: 1973, label: "Electron back-scattering patterns named", detail: "Venables & Harland, Phil. Mag. 27, 1193 (1973) term the SEM patterns 'electron back-scattering patterns' (EBSP).", concepts: [c.ebsd]}
+  - {year: 1982, label: "Digital image correlation introduced", detail: "Peters & Ranson, Opt. Eng. 21, 427 (1982); Sutton et al., Image Vision Comput. 1, 133 (1983).", concepts: [c.dic]}
+  - {year: 1984, label: "Grain boundary design proposed", detail: "T. Watanabe, Res Mechanica 11, 47 (1984): 'An approach to grain boundary design for strong and ductile polycrystals'.", concepts: [c.gbe]}
+  - {year: 1988, label: "Position-sensitive atom probe", detail: "Cerezo, Godfrey & Smith (Oxford) report the position-sensitive atom probe (J. Phys. Colloques 49 C6, 1988).", concepts: [c.apt]}
+  - {year: 1993, label: "Orientation imaging microscopy (OIM) introduced", detail: "Adams, Wright & Kunze coin 'orientation imaging'; automated EBSD mapping spreads.", concepts: [c.ebsd]}
+  - {year: 1993, label: "Tomographic atom probe", detail: "Blavette et al., Nature 363, 432 (1993): 'An atom probe for three-dimensional tomography'.", concepts: [c.apt]}
+  - {year: 1996, label: "'Equal-channel angular pressing' paper", detail: "Iwahashi, Wang, Horita, Nemoto & Langdon, Scripta Mater. 35, 143 (1996): principle of ECA pressing.", concepts: [c.ecap]}
+  - {year: 2000, label: "High-Mn TRIP/TWIP steels paper", detail: "Grässel, Krüger, Frommeyer & Meyer, Int. J. Plast. 16, 1391 (2000): TRIP and TWIP Fe-Mn-(Al,Si) steels.", concepts: [c.twip]}
+  - {year: 2003, label: "Quenching and partitioning proposed", detail: "Speer, Matlock, De Cooman & Schroth, Acta Mater. 51, 2611.", concepts: [c.qp]}
+  - {year: 2004, label: "High-entropy alloys named", detail: "Yeh et al. and Cantor et al. publish the first HEA papers.", concepts: [c.hea]}
+  - {year: 2004, label: "First commercial local electrode atom probe", detail: "Kelly et al., Microsc. Microanal. 10, 373 (2004): first data from the Imago LEAP.", concepts: [c.apt]}
+  - {year: 2006, label: "Spark plasma sintering review", detail: "Munir, Anselmi-Tamburini & Ohyanagi, J. Mater. Sci. 41, 763 (2006): review of the SPS method and field effects.", concepts: [c.sps]}
+  - {year: 2009, label: "ASTM F42 / F2792 terminology", detail: "ASTM committee F42 forms and issues F2792 'Standard Terminology for Additive Manufacturing'.", concepts: [c.am, c.lpbf, c.ded]}
+  - {year: 2015, label: "ISO/ASTM 52900", detail: "Joint ISO/ASTM standard defines 'powder bed fusion' and 'directed energy deposition' as process categories.", concepts: [c.am, c.pbf, c.lpbf, c.ebpbf, c.ded]}
+  - {year: 2016, label: "'Wire + Arc Additive Manufacturing' review", detail: "Williams et al., Mater. Sci. Technol. 32, 641 (2016) (Cranfield).", concepts: [c.waam]}
+  - {year: 2017, label: "Miracle & Senkov review", detail: "Critical review popularises 'complex concentrated alloys' and 'multi-principal element alloys'.", concepts: [c.hea]}
+  - {year: 2021, label: "ISO/ASTM 52900:2021", detail: "Revision introduces PBF-LB/M and PBF-EB/M designations.", concepts: [c.lpbf, c.ebpbf]}
+
+concepts:
+  # ---------------- K. Additive manufacturing ----------------
+  - id: c.am
+    label: Additive manufacturing
+    definition: Building parts layer by layer from a digital model.
+    taxonomy: {primary: K.84}
+    facets: {process_stage: [additive manufacturing]}
+    context: [layer, printing, printed, prototyp, additive, freeform, build]
+    terms:
+      - {surface: rapid prototyping, lang: en, abbrevs: [RP], origin: native, term_type: process}
+      - {surface: solid freeform fabrication, lang: en, abbrevs: [SFF], variants: [solid free-form fabrication], origin: native, term_type: process}
+      - {surface: layered manufacturing, lang: en, variants: [layer manufacturing], origin: native, term_type: process}
+      - {surface: additive manufacturing, lang: en, abbrevs: [AM], variants: [additively manufactured], origin: standard, term_type: process}
+      - {surface: 3d printing, lang: en, variants: [three-dimensional printing, 3d printed], origin: native, term_type: process}
+      - {surface: 快速成型, lang: zh, romanization: kuàisù chéngxíng, gloss_en: rapid forming, origin: calque, term_type: process}
+      - {surface: 增材制造, lang: zh, romanization: zēngcái zhìzào, gloss_en: material-adding manufacturing, origin: calque, term_type: process}
+      - {surface: 3d打印, lang: zh, romanization: 3D dǎyìn, gloss_en: 3D printing, origin: calque, term_type: process}
+    relations:
+      - {source: rapid prototyping, target: additive manufacturing, type: related, note: "making prototypes, by AM or other means; not a former name of AM"}
+      - {source: solid freeform fabrication, target: additive manufacturing, type: renamed_to, year: 2009}
+      - {source: layered manufacturing, target: additive manufacturing, type: renamed_to, year: 2009}
+      - {source: 3d printing, target: additive manufacturing, type: same_as, note: "popular vs technical register"}
+      - {source: 快速成型, target: rapid prototyping, type: translation_of}
+      - {source: 增材制造, target: additive manufacturing, type: translation_of}
+      - {source: 3d打印, target: 3d printing, type: translation_of}
+      - {source: 快速成型, target: 增材制造, type: related, note: "follows the English correction: rapid prototyping is related to AM, not a former name"}
+
+  - id: c.lpbf
+    label: Laser powder bed fusion
+    definition: A laser melts selected regions of a thin metal powder layer, one layer at a time.
+    taxonomy: {primary: K.84, secondary: [K.85]}
+    facets: {process_stage: [additive manufacturing], material_class: [Ti, Ni superalloy, steel, Al]}
+    context: [laser, powder, additive, layer, melt pool, build, scan]
+    terms:
+      - {surface: selective laser melting, lang: en, abbrevs: [SLM], origin: native, term_type: process}
+      - {surface: laser powder bed fusion, lang: en, abbrevs: [LPBF, L-PBF], variants: [laser powder-bed fusion, laser-based powder bed fusion], origin: standard, term_type: process}
+      - {surface: powder bed fusion-laser beam, lang: en, abbrevs: [PBF-LB, PBF-LB/M], variants: [laser beam powder bed fusion], origin: standard, term_type: process}
+      - {surface: direct metal laser sintering, lang: en, abbrevs: [DMLS], origin: trade_name, term_type: process}
+      - {surface: laser beam melting, lang: en, abbrevs: [LBM], origin: native, term_type: process, needs_context: true, context: [powder, additive, layer, build]}
+      - {surface: 选区激光熔化, lang: zh, romanization: xuǎnqū jīguāng rónghuà, gloss_en: selected-area laser melting, variants: [选择性激光熔化, 激光选区熔化], origin: calque, term_type: process}
+      - {surface: 激光粉末床熔融, lang: zh, romanization: jīguāng fěnmòchuáng róngróng, gloss_en: laser powder-bed fusion, variants: [激光粉末床熔化], origin: calque, term_type: process}
+    relations:
+      - {source: selective laser melting, target: laser powder bed fusion, type: renamed_to, year: 2015}
+      - {source: laser powder bed fusion, target: powder bed fusion-laser beam, type: renamed_to, year: 2021}
+      - {source: direct metal laser sintering, target: selective laser melting, type: same_as, note: "EOS trade name"}
+      - {source: laser beam melting, target: selective laser melting, type: same_as}
+      - {source: 选区激光熔化, target: selective laser melting, type: translation_of}
+      - {source: 激光粉末床熔融, target: laser powder bed fusion, type: translation_of}
+      - {source: 选区激光熔化, target: 激光粉末床熔融, type: renamed_to, year: 2018}
+      - {source: c.am, target: c.lpbf, type: broader}
+      - {source: c.sls, target: c.lpbf, type: related, note: "SLS was used for metals before full melting was possible"}
+
+  - id: c.sls
+    label: Selective laser sintering
+    definition: A laser partially fuses powder particles (mostly polymers); the precursor of laser melting of metals.
+    taxonomy: {primary: K.84}
+    facets: {process_stage: [additive manufacturing], material_class: [polymer, metal]}
+    context: [laser, powder, sinter, layer, additive]
+    terms:
+      - {surface: selective laser sintering, lang: en, abbrevs: [SLS], origin: native, term_type: process}
+      - {surface: 选择性激光烧结, lang: zh, romanization: xuǎnzéxìng jīguāng shāojié, gloss_en: selective laser sintering, variants: [选区激光烧结], origin: calque, term_type: process}
+    relations:
+      - {source: 选择性激光烧结, target: selective laser sintering, type: translation_of}
+
+  - id: c.ebpbf
+    label: Electron beam powder bed fusion
+    definition: An electron beam melts selected regions of a pre-heated metal powder bed under vacuum.
+    taxonomy: {primary: K.84}
+    facets: {process_stage: [additive manufacturing], material_class: [Ti, TiAl, Ni superalloy]}
+    context: [powder, additive, layer, build, preheat]
+    terms:
+      - {surface: electron beam melting, lang: en, abbrevs: [EBM], origin: native, term_type: process, needs_context: true}
+      - {surface: electron beam selective melting, lang: en, abbrevs: [EBSM], origin: native, term_type: process}
+      - {surface: electron beam powder bed fusion, lang: en, abbrevs: [EB-PBF, E-PBF], variants: [electron-beam powder bed fusion], origin: standard, term_type: process}
+      - {surface: powder bed fusion-electron beam, lang: en, abbrevs: [PBF-EB, PBF-EB/M], origin: standard, term_type: process}
+      - {surface: 电子束选区熔化, lang: zh, romanization: diànzǐshù xuǎnqū rónghuà, gloss_en: electron-beam selected-area melting, variants: [电子束熔化], origin: calque, term_type: process}
+    relations:
+      - {source: electron beam melting, target: electron beam powder bed fusion, type: renamed_to, year: 2015}
+      - {source: electron beam powder bed fusion, target: powder bed fusion-electron beam, type: renamed_to, year: 2021}
+      - {source: electron beam selective melting, target: electron beam melting, type: same_as}
+      - {source: 电子束选区熔化, target: electron beam selective melting, type: translation_of}
+      - {source: c.am, target: c.ebpbf, type: broader}
+
+  - id: c.ded
+    label: Directed energy deposition
+    definition: Powder or wire is fed into a melt pool made by a laser, electron beam or arc, building material bead by bead.
+    taxonomy: {primary: K.84}
+    facets: {process_stage: [additive manufacturing, cladding]}
+    context: [laser, deposition, powder, additive, clad, bead, layer]
+    terms:
+      - {surface: laser engineered net shaping, lang: en, abbrevs: [LENS], variants: [laser-engineered net shaping], origin: trade_name, term_type: process}
+      - {surface: direct metal deposition, lang: en, abbrevs: [DMD], origin: native, term_type: process}
+      - {surface: laser metal deposition, lang: en, abbrevs: [LMD], origin: native, term_type: process}
+      - {surface: direct laser deposition, lang: en, abbrevs: [DLD], origin: native, term_type: process}
+      - {surface: laser solid forming, lang: en, abbrevs: [LSF], origin: calque, term_type: process}
+      - {surface: directed energy deposition, lang: en, abbrevs: [DED], origin: standard, term_type: process}
+      - {surface: 激光立体成形, lang: zh, romanization: jīguāng lìtǐ chéngxíng, gloss_en: laser solid forming, origin: native, term_type: process}
+      - {surface: 激光熔化沉积, lang: zh, romanization: jīguāng rónghuà chénjī, gloss_en: laser melting deposition, origin: calque, term_type: process}
+      - {surface: 定向能量沉积, lang: zh, romanization: dìngxiàng néngliàng chénjī, gloss_en: directed energy deposition, origin: calque, term_type: process}
+    relations:
+      - {source: laser engineered net shaping, target: directed energy deposition, type: renamed_to, year: 2015}
+      - {source: direct metal deposition, target: directed energy deposition, type: renamed_to, year: 2015}
+      - {source: laser metal deposition, target: directed energy deposition, type: same_as}
+      - {source: direct laser deposition, target: laser metal deposition, type: same_as}
+      - {source: laser solid forming, target: 激光立体成形, type: translation_of, note: "English name coined from the Chinese (NWPU) term"}
+      - {source: 定向能量沉积, target: directed energy deposition, type: translation_of}
+      - {source: c.am, target: c.ded, type: broader}
+
+  - id: c.waam
+    label: Wire arc additive manufacturing
+    definition: An electric arc melts a wire feedstock to deposit large metal parts layer by layer.
+    taxonomy: {primary: K.84, secondary: [L.88]}
+    facets: {process_stage: [additive manufacturing, welding]}
+    context: [arc, wire, deposition, additive, layer, weld]
+    terms:
+      - {surface: shaped metal deposition, lang: en, abbrevs: [SMD], origin: native, term_type: process}
+      - {surface: wire arc additive manufacturing, lang: en, abbrevs: [WAAM], variants: [wire and arc additive manufacturing, wire-arc additive manufacturing], origin: native, term_type: process}
+      - {surface: 电弧增材制造, lang: zh, romanization: diànhú zēngcái zhìzào, gloss_en: arc additive manufacturing, variants: [丝材电弧增材制造], origin: calque, term_type: process}
+    relations:
+      - {source: shaped metal deposition, target: wire arc additive manufacturing, type: renamed_to, year: 2012}
+      - {source: 电弧增材制造, target: wire arc additive manufacturing, type: translation_of}
+      - {source: c.ded, target: c.waam, type: broader}
+
+  # ---------------- P. Characterization ----------------
+  - id: c.ebsd
+    label: Electron backscatter diffraction
+    definition: SEM technique that indexes Kikuchi patterns to map crystal orientation point by point.
+    taxonomy: {primary: P.151, secondary: [F.43]}
+    facets: {method_type: [experimental]}
+    context: [orientation, diffraction, kikuchi, sem, microscop, misorientation, grain, texture]
+    terms:
+      - {surface: electron backscatter pattern, lang: en, abbrevs: [EBSP], variants: [electron back-scatter pattern, electron backscattering pattern, electron backscatter patterns], origin: native, term_type: method}
+      - {surface: orientation imaging microscopy, lang: en, abbrevs: [OIM], origin: trade_name, term_type: method}
+      - {surface: electron backscatter diffraction, lang: en, abbrevs: [EBSD], variants: [electron back-scatter diffraction, electron backscattered diffraction, electron back scatter diffraction, electron back-scattered diffraction, electron backscattering diffraction], origin: native, term_type: method}
+      - {surface: backscatter kikuchi diffraction, lang: en, abbrevs: [BKD], variants: [backscattered kikuchi diffraction], origin: native, term_type: method}
+      - {surface: 电子背散射衍射, lang: zh, romanization: diànzǐ bèisǎnshè yǎnshè, gloss_en: electron back-scatter diffraction, origin: calque, term_type: method}
+    relations:
+      - {source: electron backscatter pattern, target: electron backscatter diffraction, type: related, note: "the Kikuchi pattern that EBSD indexes"}
+      - {source: orientation imaging microscopy, target: electron backscatter diffraction, type: related, note: "automated EBSD orientation mapping; also the TSL/EDAX software name"}
+      - {source: backscatter kikuchi diffraction, target: electron backscatter diffraction, type: same_as}
+      - {source: 电子背散射衍射, target: electron backscatter diffraction, type: translation_of}
+      - {source: c.ebsd, target: c.texture, type: related}
+
+  - id: c.apt
+    label: Atom probe tomography
+    definition: Field evaporation of atoms from a needle tip, with time-of-flight mass spectrometry, to reconstruct composition in 3-D at near-atomic resolution.
+    taxonomy: {primary: P.153}
+    facets: {method_type: [experimental]}
+    context: [atom, field, evaporation, tip, specimen, cluster, precipitate, reconstruction]
+    terms:
+      - {surface: atom probe field ion microscopy, lang: en, abbrevs: [APFIM], variants: [atom-probe field-ion microscopy, atom probe field-ion microscopy], origin: native, term_type: method}
+      - {surface: position-sensitive atom probe, lang: en, abbrevs: [PoSAP], variants: [position sensitive atom probe], origin: native, term_type: method}
+      - {surface: tomographic atom probe, lang: en, abbrevs: [TAP], origin: native, term_type: method}
+      - {surface: three-dimensional atom probe, lang: en, abbrevs: [3DAP], variants: [3d atom probe, three dimensional atom probe], origin: native, term_type: method}
+      - {surface: local electrode atom probe, lang: en, abbrevs: [LEAP], origin: trade_name, term_type: method}
+      - {surface: atom probe tomography, lang: en, abbrevs: [APT], origin: native, term_type: method}
+      - {surface: 三维原子探针, lang: zh, romanization: sānwéi yuánzǐ tànzhēn, gloss_en: three-dimensional atom probe, origin: calque, term_type: method}
+      - {surface: 原子探针层析, lang: zh, romanization: yuánzǐ tànzhēn céngxī, gloss_en: atom probe tomography, origin: calque, term_type: method}
+    relations:
+      - {source: atom probe field ion microscopy, target: three-dimensional atom probe, type: related, note: "the earlier one-dimensional instrument, not the same technique"}
+      - {source: position-sensitive atom probe, target: three-dimensional atom probe, type: renamed_to, year: 1995}
+      - {source: tomographic atom probe, target: atom probe tomography, type: renamed_to, year: 2005}
+      - {source: three-dimensional atom probe, target: atom probe tomography, type: renamed_to, year: 2005}
+      - {source: local electrode atom probe, target: atom probe tomography, type: same_as, note: "instrument name"}
+      - {source: 三维原子探针, target: three-dimensional atom probe, type: translation_of}
+      - {source: 原子探针层析, target: atom probe tomography, type: translation_of}
+
+  - id: c.hedm
+    label: High-energy X-ray diffraction microscopy
+    definition: Synchrotron diffraction method that maps grains and their orientations/strains inside bulk samples in 3-D.
+    taxonomy: {primary: P.152, secondary: [P.156]}
+    facets: {method_type: [experimental]}
+    context: [synchrotron, x-ray, diffraction, grain, beam, detector]
+    terms:
+      - {surface: three-dimensional x-ray diffraction, lang: en, abbrevs: [3DXRD], variants: [3d x-ray diffraction, three dimensional x-ray diffraction], origin: native, term_type: method}
+      - {surface: high-energy diffraction microscopy, lang: en, abbrevs: [HEDM], variants: [high energy diffraction microscopy, high-energy x-ray diffraction microscopy, high energy x-ray diffraction microscopy], origin: native, term_type: method}
+      - {surface: diffraction contrast tomography, lang: en, abbrevs: [DCT], origin: native, term_type: method}
+      - {surface: 三维x射线衍射, lang: zh, romanization: sānwéi X shèxiàn yǎnshè, gloss_en: three-dimensional X-ray diffraction, origin: calque, term_type: method}
+    relations:
+      - {source: three-dimensional x-ray diffraction, target: high-energy diffraction microscopy, type: same_as, note: "regional naming: Risø/ESRF vs APS"}
+      - {source: diffraction contrast tomography, target: high-energy diffraction microscopy, type: related}
+      - {source: 三维x射线衍射, target: three-dimensional x-ray diffraction, type: translation_of}
+
+  - id: c.dic
+    label: Digital image correlation
+    definition: Tracking a surface speckle pattern between images to measure displacement and strain fields.
+    taxonomy: {primary: P.157}
+    facets: {method_type: [experimental]}
+    context: [strain, displacement, speckle, image, deformation, field]
+    terms:
+      - {surface: digital speckle correlation, lang: en, variants: [digital speckle photography], origin: native, term_type: method}
+      - {surface: digital image correlation, lang: en, abbrevs: [DIC], origin: native, term_type: method}
+      - {surface: 数字图像相关, lang: zh, romanization: shùzì túxiàng xiāngguān, gloss_en: digital image correlation, origin: calque, term_type: method}
+    relations:
+      - {source: digital speckle correlation, target: digital image correlation, type: renamed_to, year: 1995}
+      - {source: 数字图像相关, target: digital image correlation, type: translation_of}
+
+  - id: c.texture
+    label: Crystallographic texture
+    definition: Non-random distribution of crystal orientations in a polycrystal.
+    taxonomy: {primary: F.43}
+    facets: {phenomenon: [deformation, recrystallization]}
+    context: [orientation, pole figure, crystallograph, rolling, recrystalli, grain, odf, fiber, fibre]
+    terms:
+      - {surface: preferred orientation, lang: en, variants: [preferred orientations], origin: native, term_type: microstructure}
+      - {surface: crystallographic texture, lang: en, origin: native, term_type: microstructure}
+      - {surface: texture, lang: en, variants: [textures], origin: native, term_type: microstructure, needs_context: true}
+      - {surface: orientation distribution function, lang: en, abbrevs: [ODF], origin: native, term_type: method}
+      - {surface: pole figure, lang: en, variants: [pole figures], origin: native, term_type: method}
+      - {surface: 择优取向, lang: zh, romanization: zéyōu qǔxiàng, gloss_en: preferred orientation, origin: calque, term_type: microstructure}
+      - {surface: 织构, lang: zh, romanization: zhīgòu, gloss_en: woven structure, origin: calque, term_type: microstructure}
+      - {surface: 极图, lang: zh, romanization: jítú, gloss_en: pole figure, origin: calque, term_type: method}
+    relations:
+      - {source: preferred orientation, target: texture, type: renamed_to, year: 1970}
+      - {source: crystallographic texture, target: texture, type: same_as}
+      - {source: orientation distribution function, target: texture, type: related, note: "the quantitative description of texture"}
+      - {source: 择优取向, target: preferred orientation, type: translation_of}
+      - {source: 织构, target: texture, type: translation_of}
+      - {source: pole figure, target: texture, type: related, note: "the standard way texture is measured and shown"}
+      - {source: 极图, target: pole figure, type: translation_of}
+
+
+  - id: c.anisotropy
+    label: Anisotropy
+    definition: Dependence of a property (strength, ductility, magnetism, conductivity) on direction in the material; crystallographic texture is a main cause.
+    taxonomy: {primary: F.43}
+    facets: {phenomenon: [anisotropy]}
+    context: [direction, orientation, texture, build, rolling, transverse, longitudinal]
+    terms:
+      - {surface: anisotropy, lang: en, variants: [anisotropies], origin: native, term_type: property}
+      - {surface: 各向异性, lang: zh, romanization: gèxiàng yìxìng, gloss_en: each-direction difference, origin: calque, term_type: property}
+    relations:
+      - {source: 各向异性, target: anisotropy, type: translation_of}
+      - {source: c.texture, target: c.anisotropy, type: related, note: "texture is a main cause of anisotropy; split out of c.texture on 2026-12-10"}
+
+  # ---------------- F. Physical metallurgy ----------------
+  - id: c.agg
+    label: Abnormal grain growth
+    definition: A few grains grow much faster than the rest, consuming the matrix.
+    taxonomy: {primary: F.42}
+    facets: {phenomenon: [recrystallization, grain growth]}
+    context: [grain, growth, boundary, anneal, recrystalli, texture]
+    terms:
+      - {surface: secondary recrystallization, lang: en, variants: [secondary recrystallisation], origin: native, term_type: phenomenon}
+      - {surface: exaggerated grain growth, lang: en, origin: native, term_type: phenomenon}
+      - {surface: discontinuous grain growth, lang: en, origin: native, term_type: phenomenon}
+      - {surface: abnormal grain growth, lang: en, abbrevs: [AGG], origin: native, term_type: phenomenon}
+      - {surface: 二次再结晶, lang: zh, romanization: èrcì zàijiéjīng, gloss_en: secondary recrystallization, origin: calque, term_type: phenomenon}
+      - {surface: 异常晶粒长大, lang: zh, romanization: yìcháng jīnglì zhǎngdà, gloss_en: abnormal grain growth, variants: [反常晶粒长大], origin: calque, term_type: phenomenon}
+    relations:
+      - {source: secondary recrystallization, target: abnormal grain growth, type: renamed_to, year: 1980, note: "'secondary recrystallization' survives in electrical steels"}
+      - {source: exaggerated grain growth, target: abnormal grain growth, type: same_as}
+      - {source: discontinuous grain growth, target: abnormal grain growth, type: same_as}
+      - {source: 二次再结晶, target: secondary recrystallization, type: translation_of}
+      - {source: 异常晶粒长大, target: abnormal grain growth, type: translation_of}
+
+  - id: c.gbe
+    label: Grain boundary engineering
+    definition: Processing to raise the fraction of special (low-Σ CSL) boundaries and improve properties.
+    taxonomy: {primary: F.41}
+    facets: {phenomenon: [grain boundaries]}
+    context: [boundary, csl, twin, sigma, special, character]
+    terms:
+      - {surface: grain boundary design, lang: en, origin: native, term_type: process}
+      - {surface: grain boundary engineering, lang: en, abbrevs: [GBE], origin: native, term_type: process}
+      - {surface: grain boundary character distribution, lang: en, abbrevs: [GBCD], origin: native, term_type: microstructure}
+      - {surface: 晶界工程, lang: zh, romanization: jīngjiè gōngchéng, gloss_en: grain boundary engineering, origin: calque, term_type: process}
+    relations:
+      - {source: grain boundary design, target: grain boundary engineering, type: renamed_to, year: 1995}
+      - {source: grain boundary character distribution, target: grain boundary engineering, type: related}
+      - {source: 晶界工程, target: grain boundary engineering, type: translation_of}
+
+  - id: c.ecap
+    label: Equal channel angular pressing
+    definition: Severe plastic deformation by pressing a billet through two channels meeting at an angle.
+    taxonomy: {primary: F.48}
+    facets: {process_stage: [forming], phenomenon: [deformation]}
+    context: [channel, die, pass, billet, deformation, ultrafine, grain]
+    terms:
+      - {surface: equal channel angular extrusion, lang: en, abbrevs: [ECAE], variants: [equal-channel angular extrusion], origin: native, term_type: process}
+      - {surface: equal channel angular pressing, lang: en, abbrevs: [ECAP], variants: [equal-channel angular pressing, equal channel angular processing, equal-channel angular processing], origin: native, term_type: process}
+      - {surface: 等通道转角挤压, lang: zh, romanization: děng tōngdào zhuǎnjiǎo jǐyā, gloss_en: equal-channel angle extrusion, variants: [等径角挤压], origin: calque, term_type: process}
+    relations:
+      - {source: equal channel angular extrusion, target: equal channel angular pressing, type: renamed_to, year: 1996}
+      - {source: 等通道转角挤压, target: equal channel angular pressing, type: translation_of}
+
+  - id: c.cpfem
+    label: Crystal plasticity finite element method
+    definition: Finite-element simulation in which each material point follows slip-system-based crystal plasticity.
+    taxonomy: {primary: G.57, secondary: [Q.163]}
+    facets: {method_type: [computational]}
+    context: [slip, crystal, finite element, plasticity, polycrystal, simulation]
+    terms:
+      - {surface: crystal plasticity finite element, lang: en, abbrevs: [CPFEM, CPFE], variants: [crystal plasticity finite element method, crystal-plasticity finite-element], origin: native, term_type: model}
+      - {surface: 晶体塑性有限元, lang: zh, romanization: jīngtǐ sùxìng yǒuxiànyuán, gloss_en: crystal plasticity finite element, origin: calque, term_type: model}
+    relations:
+      - {source: 晶体塑性有限元, target: crystal plasticity finite element, type: translation_of}
+
+  # ---------------- M. Alloy systems ----------------
+  - id: c.hea
+    label: High-entropy alloys
+    definition: Alloys with several principal elements in near-equal proportions.
+    taxonomy: {primary: M.117}
+    facets: {material_class: [HEA]}
+    context: [alloy, entropy, principal, element, equiatomic, cantor]
+    terms:
+      - {surface: high-entropy alloy, lang: en, abbrevs: [HEA, HEAs], variants: [high entropy alloy, high-entropy alloys, high entropy alloys], origin: native, term_type: material}
+      - {surface: multi-principal element alloy, lang: en, abbrevs: [MPEA, MPEAs], variants: [multi-principal element alloys, multiple principal element alloy, multiple principal element alloys, multi-principal-element alloy], origin: native, term_type: material}
+      - {surface: complex concentrated alloy, lang: en, abbrevs: [CCA, CCAs], variants: [complex concentrated alloys, compositionally complex alloy, compositionally complex alloys], origin: native, term_type: material}
+      - {surface: medium-entropy alloy, lang: en, abbrevs: [MEA], variants: [medium entropy alloy, medium-entropy alloys], origin: native, term_type: material}
+      - {surface: 高熵合金, lang: zh, romanization: gāoshāng héjīn, gloss_en: high-entropy alloy, origin: calque, term_type: material}
+      - {surface: 多主元合金, lang: zh, romanization: duō zhǔyuán héjīn, gloss_en: multi-principal-element alloy, origin: calque, term_type: material}
+    relations:
+      - {source: multi-principal element alloy, target: high-entropy alloy, type: broader}
+      - {source: complex concentrated alloy, target: high-entropy alloy, type: broader}
+      - {source: medium-entropy alloy, target: high-entropy alloy, type: related}
+      - {source: 高熵合金, target: high-entropy alloy, type: translation_of}
+      - {source: 多主元合金, target: multi-principal element alloy, type: translation_of}
+
+  - id: c.mg
+    label: Metallic glasses
+    definition: Metals with an amorphous (non-crystalline) atomic structure, made by rapid cooling.
+    taxonomy: {primary: M.119, secondary: [D.27]}
+    facets: {material_class: [glass]}
+    context: [amorphous, glass, quench, crystallization, supercooled]
+    terms:
+      - {surface: glassy metal, lang: en, variants: [glassy metals], origin: native, term_type: material}
+      - {surface: amorphous alloy, lang: en, variants: [amorphous alloys], origin: native, term_type: material}
+      - {surface: metallic glass, lang: en, variants: [metallic glasses], origin: native, term_type: material}
+      - {surface: bulk metallic glass, lang: en, abbrevs: [BMG, BMGs], variants: [bulk metallic glasses], origin: native, term_type: material}
+      - {surface: 非晶合金, lang: zh, romanization: fēijīng héjīn, gloss_en: non-crystalline alloy, origin: calque, term_type: material}
+      - {surface: 金属玻璃, lang: zh, romanization: jīnshǔ bōli, gloss_en: metallic glass, origin: calque, term_type: material}
+      - {surface: 块体非晶, lang: zh, romanization: kuàitǐ fēijīng, gloss_en: bulk amorphous, variants: [大块非晶], origin: calque, term_type: material}
+    relations:
+      - {source: glassy metal, target: metallic glass, type: renamed_to, year: 1985}
+      - {source: amorphous alloy, target: metallic glass, type: same_as}
+      - {source: metallic glass, target: bulk metallic glass, type: broader}
+      - {source: 非晶合金, target: amorphous alloy, type: translation_of}
+      - {source: 金属玻璃, target: metallic glass, type: translation_of}
+      - {source: 块体非晶, target: bulk metallic glass, type: translation_of}
+
+  # ---------------- E/J. Phase transformation and heat treatment (H2 examples) ----------------
+  - id: c.martensite
+    label: Martensite
+    definition: Hard phase formed by diffusionless (displacive) transformation, named after Adolf Martens.
+    taxonomy: {primary: E.34}
+    facets: {phenomenon: [phase transformation], material_class: [steel]}
+    terms:
+      - {surface: martensite, lang: en, variants: [martensitic], origin: native, term_type: microstructure}
+      - {surface: 马氏体, lang: zh, romanization: mǎshìtǐ, gloss_en: Ma(rtens)-body, origin: transliteration, term_type: microstructure}
+    relations:
+      - {source: 马氏体, target: martensite, type: translation_of}
+
+  - id: c.bainite
+    label: Bainite
+    definition: Ferrite-carbide microstructure formed between pearlite and martensite temperatures, named after E. C. Bain.
+    taxonomy: {primary: E.34}
+    facets: {phenomenon: [phase transformation], material_class: [steel]}
+    terms:
+      - {surface: bainite, lang: en, variants: [bainitic], origin: native, term_type: microstructure}
+      - {surface: 贝氏体, lang: zh, romanization: bèishìtǐ, gloss_en: Bai(n)-body, origin: transliteration, term_type: microstructure}
+    relations:
+      - {source: 贝氏体, target: bainite, type: translation_of}
+
+  - id: c.austenite
+    label: Austenite
+    definition: Face-centred cubic iron phase, named after W. Roberts-Austen.
+    taxonomy: {primary: E.34}
+    facets: {phenomenon: [phase transformation], material_class: [steel]}
+    terms:
+      - {surface: austenite, lang: en, variants: [austenitic], origin: native, term_type: microstructure}
+      - {surface: 奥氏体, lang: zh, romanization: àoshìtǐ, gloss_en: Au(sten)-body, origin: transliteration, term_type: microstructure}
+    relations:
+      - {source: 奥氏体, target: austenite, type: translation_of}
+
+  - id: c.pearlite
+    label: Pearlite
+    definition: Lamellar ferrite-cementite microstructure with a pearly lustre.
+    taxonomy: {primary: E.34}
+    facets: {phenomenon: [phase transformation], material_class: [steel]}
+    terms:
+      - {surface: pearlite, lang: en, variants: [pearlitic], origin: native, term_type: microstructure}
+      - {surface: 珠光体, lang: zh, romanization: zhūguāngtǐ, gloss_en: pearl-lustre body, origin: calque, term_type: microstructure}
+    relations:
+      - {source: 珠光体, target: pearlite, type: translation_of}
+
+  - id: c.ferrite
+    label: Ferrite
+    definition: Body-centred cubic iron phase.
+    taxonomy: {primary: E.34}
+    facets: {phenomenon: [phase transformation], material_class: [steel]}
+    terms:
+      - {surface: ferrite, lang: en, variants: [ferritic], origin: native, term_type: microstructure}
+      - {surface: 铁素体, lang: zh, romanization: tiěsùtǐ, gloss_en: iron-element body, origin: calque, term_type: microstructure}
+    relations:
+      - {source: 铁素体, target: ferrite, type: translation_of}
+
+  - id: c.quenching
+    label: Quenching
+    definition: Rapid cooling from high temperature, typically to form martensite.
+    taxonomy: {primary: J.75}
+    facets: {process_stage: [heat treatment]}
+    terms:
+      - {surface: quenching, lang: en, variants: [quenched, quench], origin: native, term_type: process}
+      - {surface: 淬火, lang: zh, romanization: cuìhuǒ, gloss_en: dip-into-fire, origin: native_craft, term_type: process}
+    relations:
+      - {source: 淬火, target: quenching, type: translation_of}
+
+  - id: c.tempering
+    label: Tempering
+    definition: Reheating a quenched steel below the critical temperature to restore toughness.
+    taxonomy: {primary: J.74}
+    facets: {process_stage: [heat treatment]}
+    terms:
+      - {surface: tempering, lang: en, variants: [tempered], origin: native, term_type: process}
+      - {surface: 回火, lang: zh, romanization: huíhuǒ, gloss_en: return-to-fire, origin: native_craft, term_type: process}
+    relations:
+      - {source: 回火, target: tempering, type: translation_of}
+
+  - id: c.annealing
+    label: Annealing
+    definition: Heating and slow cooling to soften, recrystallize or relieve stress.
+    taxonomy: {primary: J.74}
+    facets: {process_stage: [heat treatment]}
+    terms:
+      - {surface: annealing, lang: en, variants: [annealed], origin: native, term_type: process}
+      - {surface: 退火, lang: zh, romanization: tuìhuǒ, gloss_en: withdraw-from-fire, origin: native_craft, term_type: process}
+    relations:
+      - {source: 退火, target: annealing, type: translation_of}
+
+  - id: c.qp
+    label: Quenching and partitioning
+    definition: Partial quench followed by a hold that partitions carbon into retained austenite (Speer et al., 2003).
+    taxonomy: {primary: J.77}
+    facets: {process_stage: [heat treatment], material_class: [steel]}
+    context: [austenite, martensite, steel, carbon, partition]
+    terms:
+      - {surface: quenching and partitioning, lang: en, abbrevs: [Q&P], variants: [quench and partition, quenching-partitioning, quenching and partitioning process], origin: native, term_type: process}
+      - {surface: 淬火-配分, lang: zh, romanization: cuìhuǒ pèifēn, gloss_en: quench-partition, variants: [淬火配分, 淬火—配分], origin: calque, term_type: process}
+    relations:
+      - {source: 淬火-配分, target: quenching and partitioning, type: translation_of}
+      - {source: c.qp, target: c.martensite, type: depends_on}
+
+  - id: c.trip
+    label: Transformation-induced plasticity
+    definition: Extra ductility from strain-induced transformation of austenite to martensite.
+    taxonomy: {primary: F.44, secondary: [M.97]}
+    facets: {phenomenon: [deformation, phase transformation], material_class: [steel]}
+    context: [austenite, martensite, steel, strain, ductility]
+    terms:
+      - {surface: transformation-induced plasticity, lang: en, abbrevs: [TRIP], variants: [transformation induced plasticity], origin: native, term_type: phenomenon}
+      - {surface: 相变诱导塑性, lang: zh, romanization: xiàngbiàn yòudǎo sùxìng, gloss_en: phase-change-induced plasticity, variants: [相变诱发塑性], origin: calque, term_type: phenomenon}
+    relations:
+      - {source: 相变诱导塑性, target: transformation-induced plasticity, type: translation_of}
+      - {source: c.trip, target: c.martensite, type: depends_on}
+
+  - id: c.twip
+    label: Twinning-induced plasticity
+    definition: Extra strain hardening from deformation twinning, typical of high-Mn austenitic steels.
+    taxonomy: {primary: F.44, secondary: [M.97]}
+    facets: {phenomenon: [deformation], material_class: [steel]}
+    context: [twin, austenite, steel, manganese, stacking fault]
+    terms:
+      - {surface: twinning-induced plasticity, lang: en, abbrevs: [TWIP], variants: [twinning induced plasticity], origin: native, term_type: phenomenon}
+      - {surface: 孪生诱导塑性, lang: zh, romanization: luánshēng yòudǎo sùxìng, gloss_en: twinning-induced plasticity, variants: [孪晶诱发塑性, 孪生诱发塑性], origin: calque, term_type: phenomenon}
+    relations:
+      - {source: 孪生诱导塑性, target: twinning-induced plasticity, type: translation_of}
+
+  # ---------------- K. Additive manufacturing and powder processing (expansion) ----------------
+  - id: c.pbf
+    label: Powder bed fusion
+    definition: Additive process category in which thermal energy selectively fuses regions of a powder bed (laser or electron beam).
+    taxonomy: {primary: K.84}
+    facets: {process_stage: [additive manufacturing]}
+    context: [powder, layer, additive, laser, beam, build]
+    terms:
+      - {surface: powder bed fusion, lang: en, abbrevs: [PBF], variants: [powder-bed fusion], origin: standard, term_type: process}
+      - {surface: 粉末床熔融, lang: zh, romanization: fěnmòchuáng róngróng, gloss_en: powder-bed fusion, variants: [粉末床熔化], origin: calque, term_type: process}
+    relations:
+      - {source: 粉末床熔融, target: powder bed fusion, type: translation_of}
+      - {source: c.am, target: c.pbf, type: broader}
+      - {source: c.pbf, target: c.lpbf, type: broader}
+      - {source: c.pbf, target: c.ebpbf, type: broader}
+  - id: c.bj
+    label: Binder jetting
+    definition: A liquid binder is jetted onto a powder bed to bond each layer; the green part is then debound and sintered.
+    taxonomy: {primary: K.84, secondary: [K.83]}
+    facets: {process_stage: [additive manufacturing, sintering]}
+    context: [binder, powder, sinter, additive, print, green part]
+    terms:
+      - {surface: binder jetting, lang: en, abbrevs: [BJ, BJT], variants: [binder jet printing, binder-jet printing], origin: standard, term_type: process}
+      - {surface: 粘结剂喷射, lang: zh, romanization: niánjiéjì pēnshè, gloss_en: binder jetting, variants: [黏结剂喷射, 黏结剂喷射成形], origin: calque, term_type: process}
+    relations:
+      - {source: 粘结剂喷射, target: binder jetting, type: translation_of}
+      - {source: c.am, target: c.bj, type: broader}
+  - id: c.cmt
+    label: Cold metal transfer
+    definition: Low-heat-input gas metal arc process in which the wire is retracted at each short circuit; widely used for wire arc additive manufacturing.
+    taxonomy: {primary: L.88, secondary: [K.84]}
+    facets: {process_stage: [welding, additive manufacturing]}
+    context: [arc, weld, wire, transfer, droplet, additive]
+    terms:
+      - {surface: cold metal transfer, lang: en, abbrevs: [CMT], variants: [cold-metal transfer], origin: trade_name, term_type: process}
+      - {surface: 冷金属过渡, lang: zh, romanization: lěng jīnshǔ guòdù, gloss_en: cold metal transition, origin: calque, term_type: process}
+    relations:
+      - {source: 冷金属过渡, target: cold metal transfer, type: translation_of}
+      - {source: c.cmt, target: c.waam, type: related, note: "seed anchor"}
+  - id: c.cladding
+    label: Laser cladding
+    definition: A laser melts powder or wire onto a substrate to form a dense, metallurgically bonded coating track by track.
+    taxonomy: {primary: L.95, secondary: [K.84]}
+    facets: {process_stage: [cladding, coating]}
+    context: [laser, clad, coating, powder, substrate, track]
+    terms:
+      - {surface: laser cladding, lang: en, abbrevs: [LC], variants: [laser cladded, laser clad], origin: native, term_type: process}
+      - {surface: 激光熔覆, lang: zh, romanization: jīguāng róngfù, gloss_en: laser melt-cladding, origin: calque, term_type: process}
+    relations:
+      - {source: 激光熔覆, target: laser cladding, type: translation_of}
+      - {source: c.cladding, target: c.ded, type: related, note: "same laser-powder deposition hardware; cladding names the coating use"}
+      - {source: c.cladding, target: c.hea, type: related, note: "seed anchor"}
+  - id: c.hip
+    label: Hot isostatic pressing
+    definition: Simultaneous high temperature and isostatic gas pressure to close internal porosity or consolidate powder.
+    taxonomy: {primary: K.83, secondary: [K.86]}
+    facets: {process_stage: [consolidation, post-processing]}
+    context: [pressure, isostatic, porosity, densif, pressing, powder]
+    terms:
+      - {surface: hot isostatic pressing, lang: en, abbrevs: [HIP], variants: [hot isostatically pressed, hot isostatic pressed, hot-isostatic pressing, hipping, hiping], origin: native, term_type: process}
+      - {surface: 热等静压, lang: zh, romanization: rè děngjìngyā, gloss_en: hot equal-static pressure, origin: calque, term_type: process}
+    relations:
+      - {source: 热等静压, target: hot isostatic pressing, type: translation_of}
+      - {source: c.hip, target: c.lpbf, type: related, note: "seed anchor; post-processing of AM parts"}
+      - {source: c.hip, target: c.ebpbf, type: related}
+  - id: c.meltpool
+    label: Melt pool
+    definition: The local liquid region created by a moving laser, electron beam or arc.
+    taxonomy: {primary: K.85, secondary: [L.91]}
+    facets: {process_stage: [additive manufacturing, welding]}
+    context: [laser, weld, melt, beam, arc, track]
+    terms:
+      - {surface: melt pool, lang: en, variants: [melt-pool], origin: native, term_type: phenomenon}
+      - {surface: molten pool, lang: en, origin: native, term_type: phenomenon}
+      - {surface: weld pool, lang: en, origin: native, term_type: phenomenon}
+      - {surface: 熔池, lang: zh, romanization: róngchí, gloss_en: melt pool, origin: calque, term_type: phenomenon}
+    relations:
+      - {source: molten pool, target: melt pool, type: same_as}
+      - {source: weld pool, target: melt pool, type: same_as, note: "welding register"}
+      - {source: 熔池, target: melt pool, type: translation_of}
+      - {source: c.meltpool, target: c.lpbf, type: related, note: "seed anchor"}
+      - {source: c.meltpool, target: c.ded, type: related}
+  - id: c.lof
+    label: Lack-of-fusion defects
+    definition: Irregular voids left where the melt pool fails to fuse a layer to the one below or to its neighbour.
+    taxonomy: {primary: K.85, secondary: [L.92]}
+    facets: {process_stage: [additive manufacturing, welding]}
+    context: [porosity, fusion, laser, defect, pore, weld]
+    terms:
+      - {surface: lack of fusion, lang: en, abbrevs: [LOF, LoF], variants: [lack-of-fusion, incomplete fusion], origin: native, term_type: defect}
+      - {surface: 未熔合, lang: zh, romanization: wèi rónghé, gloss_en: not fused, variants: [未熔合缺陷], origin: calque, term_type: defect}
+    relations:
+      - {source: 未熔合, target: lack of fusion, type: translation_of}
+      - {source: c.lof, target: c.lpbf, type: related, note: "seed anchor"}
+  - id: c.keyhole
+    label: Keyhole porosity
+    definition: Deep, vapour-depressed melt pool mode at high energy density; its collapse traps round pores.
+    taxonomy: {primary: K.85, secondary: [L.92]}
+    facets: {process_stage: [additive manufacturing, welding]}
+    context: [laser, porosity, pore, melt pool, weld, beam]
+    terms:
+      - {surface: keyhole, lang: en, variants: [keyhole porosity, keyhole mode, keyholing], origin: native, term_type: defect, needs_context: true}
+      - {surface: 匙孔, lang: zh, romanization: chíkǒng, gloss_en: spoon-hole, variants: [锁孔], origin: calque, term_type: defect}
+    relations:
+      - {source: 匙孔, target: keyhole, type: translation_of}
+      - {source: c.keyhole, target: c.lpbf, type: related, note: "seed anchor"}
+      - {source: c.keyhole, target: c.lof, type: related}
+  - id: c.atomization
+    label: Gas atomization
+    definition: A melt stream is broken up by high-pressure gas jets into spherical powder, the usual feedstock for powder bed AM.
+    taxonomy: {primary: K.82}
+    facets: {process_stage: [powder production]}
+    context: [powder, atomiz, atomis, gas, melt, particle]
+    terms:
+      - {surface: gas atomization, lang: en, abbrevs: [GA], variants: [gas atomisation, gas-atomized, gas atomized, gas-atomised, gas atomised], origin: native, term_type: process}
+      - {surface: vacuum induction gas atomization, lang: en, abbrevs: [VIGA], variants: [vacuum induction melting gas atomization], origin: native, term_type: process}
+      - {surface: electrode induction gas atomization, lang: en, abbrevs: [EIGA], variants: [electrode induction melting gas atomization], origin: native, term_type: process}
+      - {surface: 气雾化, lang: zh, romanization: qì wùhuà, gloss_en: gas atomization, variants: [气体雾化, 真空感应气雾化, 电极感应熔炼气雾化], origin: calque, term_type: process}
+    relations:
+      - {source: 气雾化, target: gas atomization, type: translation_of}
+      - {source: gas atomization, target: vacuum induction gas atomization, type: broader}
+      - {source: gas atomization, target: electrode induction gas atomization, type: broader}
+      - {source: c.atomization, target: c.lpbf, type: related, note: "seed anchor; powder feedstock"}
+  - id: c.cet
+    label: Columnar-to-equiaxed transition
+    definition: Switch from columnar to equiaxed grain growth during solidification, set by thermal gradient, growth rate and nucleants.
+    taxonomy: {primary: D.22, secondary: [K.85]}
+    facets: {phenomenon: [solidification]}
+    context: [solidification, columnar, equiaxed, grain, nucleation]
+    terms:
+      - {surface: columnar-to-equiaxed transition, lang: en, abbrevs: [CET], variants: [columnar to equiaxed transition, columnar-equiaxed transition, columnar-to-equiaxed grain transition], origin: native, term_type: phenomenon}
+      - {surface: 柱状晶向等轴晶转变, lang: zh, romanization: zhùzhuàngjīng xiàng děngzhóujīng zhuǎnbiàn, gloss_en: columnar-crystal to equiaxed-crystal transition, origin: calque, term_type: phenomenon}
+    relations:
+      - {source: 柱状晶向等轴晶转变, target: columnar-to-equiaxed transition, type: translation_of}
+      - {source: c.cet, target: c.ded, type: related, note: "seed anchor"}
+      - {source: c.cet, target: c.texture, type: related}
+  - id: c.xct
+    label: X-ray computed tomography
+    definition: Reconstruction of a 3-D attenuation map from many X-ray radiographs, used to find pores and defects inside parts.
+    taxonomy: {primary: P.156}
+    facets: {method_type: [experimental]}
+    context: [tomograph, x-ray, pore, porosity, defect, scan]
+    terms:
+      - {surface: x-ray computed tomography, lang: en, abbrevs: [XCT, X-CT, μCT, micro-CT], variants: [x-ray computed micro-tomography, x-ray microtomography, x-ray micro-computed tomography, x-ray tomography, micro-computed tomography, computed tomography], origin: native, term_type: method}
+      - {surface: x射线计算机断层扫描, lang: zh, romanization: X shèxiàn jìsuànjī duàncéng sǎomiáo, gloss_en: X-ray computer tomographic scanning, variants: [计算机断层扫描, x射线断层扫描, 工业ct, 显微ct, x射线ct], origin: calque, term_type: method}
+    relations:
+      - {source: x射线计算机断层扫描, target: x-ray computed tomography, type: translation_of}
+      - {source: c.xct, target: c.am, type: related, note: "seed anchor"}
+      - {source: c.xct, target: c.lof, type: related}
+
+  # ---------------- P. Characterization (expansion) ----------------
+  - id: c.sem
+    label: Scanning electron microscopy
+    definition: Imaging a surface by rastering a focused electron beam and collecting secondary or backscattered electrons.
+    taxonomy: {primary: P.151}
+    facets: {method_type: [experimental]}
+    context: [microscop, image, surface, morpholog, fracture, electron]
+    terms:
+      - {surface: scanning electron microscopy, lang: en, abbrevs: [SEM], variants: [scanning electron microscope, scanning electronic microscopy, scanning electron microscopic], origin: native, term_type: method}
+      - {surface: field emission scanning electron microscopy, lang: en, abbrevs: [FESEM, FE-SEM], variants: [field-emission scanning electron microscopy, field emission scanning electron microscope, field-emission scanning electron microscope], origin: native, term_type: method}
+      - {surface: 扫描电子显微镜, lang: zh, romanization: sǎomiáo diànzǐ xiǎnwēijìng, gloss_en: scanning electron microscope, variants: [扫描电镜, 场发射扫描电镜, 场发射扫描电子显微镜], origin: calque, term_type: method}
+    relations:
+      - {source: field emission scanning electron microscopy, target: scanning electron microscopy, type: broader}
+      - {source: 扫描电子显微镜, target: scanning electron microscopy, type: translation_of}
+      - {source: c.sem, target: c.ebsd, type: broader, note: "EBSD is an SEM-based technique"}
+  - id: c.tem
+    label: Transmission electron microscopy
+    definition: Imaging and diffraction with electrons transmitted through a thin foil, resolving dislocations, precipitates and lattice fringes.
+    taxonomy: {primary: P.151, secondary: [P.153]}
+    facets: {method_type: [experimental]}
+    context: [microscop, electron, dislocation, precipitat, diffraction, image]
+    terms:
+      - {surface: transmission electron microscopy, lang: en, abbrevs: [TEM], variants: [transmission electron microscope, transmission electron microscopic], origin: native, term_type: method}
+      - {surface: high-resolution transmission electron microscopy, lang: en, abbrevs: [HRTEM, HR-TEM], variants: [high resolution transmission electron microscopy, high-resolution transmission electron microscope, high resolution transmission electron microscope], origin: native, term_type: method}
+      - {surface: 透射电子显微镜, lang: zh, romanization: tòushè diànzǐ xiǎnwēijìng, gloss_en: transmission electron microscope, variants: [透射电镜], origin: calque, term_type: method}
+      - {surface: 高分辨透射电镜, lang: zh, romanization: gāofēnbiàn tòushè diànjìng, gloss_en: high-resolution transmission electron microscope, variants: [高分辨透射电子显微镜], origin: calque, term_type: method}
+    relations:
+      - {source: transmission electron microscopy, target: high-resolution transmission electron microscopy, type: broader}
+      - {source: 透射电子显微镜, target: transmission electron microscopy, type: translation_of}
+      - {source: 高分辨透射电镜, target: high-resolution transmission electron microscopy, type: translation_of}
+      - {source: c.tem, target: c.apt, type: related, note: "seed anchor; correlative nanoscale analysis"}
+  - id: c.eds
+    label: Energy-dispersive X-ray spectroscopy
+    definition: Chemical analysis from the energies of characteristic X-rays excited by the electron beam in an SEM or TEM.
+    taxonomy: {primary: P.151, secondary: [P.154]}
+    facets: {method_type: [experimental]}
+    context: [spectroscop, spectrometr, element, composition, sem, analysis]
+    terms:
+      - {surface: energy-dispersive x-ray spectroscopy, lang: en, abbrevs: [EDS, EDX, EDXS, EDXA], variants: [energy dispersive x-ray spectroscopy, energy dispersive spectroscopy, energy-dispersive spectroscopy, energy dispersive spectrometer, energy dispersive spectrometry, energy-dispersive spectrometry, energy dispersive x-ray analysis, energy-dispersive x-ray analysis, energy dispersive x-ray spectrometry, energy-dispersive x-ray spectrometry], origin: native, term_type: method}
+      - {surface: 能谱仪, lang: zh, romanization: néngpǔyí, gloss_en: energy spectrometer, variants: [能谱分析, 能量色散谱, 能量色散谱仪, 能谱], origin: calque, term_type: method}
+    relations:
+      - {source: 能谱仪, target: energy-dispersive x-ray spectroscopy, type: translation_of, note: "Chinese short form 'energy spectrum (meter)'"}
+      - {source: c.eds, target: c.sem, type: related}
+      - {source: c.eds, target: c.ebsd, type: related, note: "seed anchor"}
+  - id: c.om
+    label: Optical (light) microscopy
+    definition: Reflected-light imaging of polished and etched sections; the classical metallographic method.
+    taxonomy: {primary: P.151}
+    facets: {method_type: [experimental]}
+    context: [microscop, microstructure, etch, metallograph, grain]
+    terms:
+      - {surface: optical microscopy, lang: en, abbrevs: [OM], variants: [optical microscope, optical microscopic], origin: native, term_type: method}
+      - {surface: light optical microscopy, lang: en, abbrevs: [LOM], variants: [light microscopy, light optical microscope, light microscope], origin: native, term_type: method}
+      - {surface: optical metallography, lang: en, origin: native, term_type: method}
+      - {surface: 光学显微镜, lang: zh, romanization: guāngxué xiǎnwēijìng, gloss_en: optical microscope, variants: [光学显微], origin: calque, term_type: method}
+      - {surface: 金相显微镜, lang: zh, romanization: jīnxiàng xiǎnwēijìng, gloss_en: metallographic microscope, variants: [金相显微], origin: native, term_type: method}
+    relations:
+      - {source: light optical microscopy, target: optical microscopy, type: same_as}
+      - {source: optical metallography, target: optical microscopy, type: same_as}
+      - {source: 光学显微镜, target: optical microscopy, type: translation_of}
+      - {source: 金相显微镜, target: optical metallography, type: translation_of}
+      - {source: c.om, target: c.ebsd, type: related, note: "seed anchor"}
+  - id: c.dsc
+    label: Differential scanning calorimetry
+    definition: Measures heat flow into a sample versus a reference while heating, revealing glass transition, crystallization and phase changes.
+    taxonomy: {primary: P.155}
+    facets: {method_type: [experimental]}
+    context: [calorimetr, thermal, heating, peak, crystalliz, transformation]
+    terms:
+      - {surface: differential scanning calorimetry, lang: en, abbrevs: [DSC], variants: [differential scanning calorimeter, differential scanning calorimetric], origin: native, term_type: method}
+      - {surface: 差示扫描量热, lang: zh, romanization: chāshì sǎomiáo liàngrè, gloss_en: differential scanning calorimetry, variants: [差示扫描量热法, 差示扫描量热仪, 示差扫描量热], origin: calque, term_type: method}
+    relations:
+      - {source: 差示扫描量热, target: differential scanning calorimetry, type: translation_of}
+      - {source: c.dsc, target: c.mg, type: related, note: "seed anchor"}
+
+  # ---------------- F. Physical metallurgy (expansion) ----------------
+  - id: c.rx
+    label: Recrystallization
+    definition: Formation of new strain-free grains in a deformed metal, during annealing (static) or during hot deformation (dynamic).
+    taxonomy: {primary: F.42}
+    facets: {phenomenon: [recrystallization]}
+    context: [anneal, grain, deformed, nucleation, texture]
+    terms:
+      - {surface: recrystallization, lang: en, variants: [recrystallisation, recrystallized, recrystallised], origin: native, term_type: phenomenon}
+      - {surface: static recrystallization, lang: en, abbrevs: [SRX], variants: [static recrystallisation], origin: native, term_type: phenomenon}
+      - {surface: 再结晶, lang: zh, romanization: zàijiéjīng, gloss_en: re-crystallization, variants: [静态再结晶], origin: calque, term_type: phenomenon}
+    relations:
+      - {source: recrystallization, target: static recrystallization, type: broader}
+      - {source: 再结晶, target: recrystallization, type: translation_of}
+      - {source: c.rx, target: c.annealing, type: related, note: "seed anchor"}
+      - {source: c.rx, target: c.texture, type: related}
+  - id: c.drx
+    label: Dynamic recrystallization
+    definition: Recrystallization that occurs during hot deformation; discontinuous (new nuclei) and continuous (subgrain rotation) variants.
+    taxonomy: {primary: F.42}
+    facets: {phenomenon: [recrystallization, deformation]}
+    context: [hot, deformation, grain, strain rate, flow stress]
+    terms:
+      - {surface: dynamic recrystallization, lang: en, abbrevs: [DRX], variants: [dynamic recrystallisation], origin: native, term_type: phenomenon}
+      - {surface: discontinuous dynamic recrystallization, lang: en, abbrevs: [DDRX], variants: [discontinuous dynamic recrystallisation], origin: native, term_type: phenomenon}
+      - {surface: continuous dynamic recrystallization, lang: en, abbrevs: [CDRX], variants: [continuous dynamic recrystallisation], origin: native, term_type: phenomenon}
+      - {surface: 动态再结晶, lang: zh, romanization: dòngtài zàijiéjīng, gloss_en: dynamic recrystallization, variants: [不连续动态再结晶, 连续动态再结晶], origin: calque, term_type: phenomenon}
+    relations:
+      - {source: dynamic recrystallization, target: discontinuous dynamic recrystallization, type: broader}
+      - {source: dynamic recrystallization, target: continuous dynamic recrystallization, type: broader}
+      - {source: 动态再结晶, target: dynamic recrystallization, type: translation_of}
+      - {source: c.rx, target: c.drx, type: broader}
+      - {source: c.drx, target: c.ebsd, type: related, note: "seed anchor"}
+  - id: c.graingrowth
+    label: Grain growth
+    definition: Increase of mean grain size by boundary migration once recrystallization is complete; normal (uniform) unless abnormal.
+    taxonomy: {primary: F.42}
+    facets: {phenomenon: [grain growth]}
+    context: [grain, anneal, boundary, coarsen]
+    terms:
+      - {surface: grain growth, lang: en, origin: native, term_type: phenomenon}
+      - {surface: normal grain growth, lang: en, origin: native, term_type: phenomenon}
+      - {surface: 晶粒长大, lang: zh, romanization: jīnglì zhǎngdà, gloss_en: grain growing-up, origin: calque, term_type: phenomenon}
+    relations:
+      - {source: grain growth, target: normal grain growth, type: broader}
+      - {source: 晶粒长大, target: grain growth, type: translation_of}
+      - {source: c.graingrowth, target: c.agg, type: broader}
+      - {source: c.graingrowth, target: c.annealing, type: related, note: "seed anchor"}
+  - id: c.goss
+    label: Goss texture
+    definition: The {110}<001> texture component, named after N. P. Goss; grown by abnormal grain growth in grain-oriented electrical steel.
+    taxonomy: {primary: F.43, secondary: [M.100]}
+    facets: {phenomenon: [recrystallization, grain growth], material_class: [electrical steel]}
+    context: [texture, grain, orientation, silicon, electrical steel]
+    terms:
+      - {surface: goss texture, lang: en, variants: [goss orientation, goss grains, goss-oriented, goss component], origin: native, term_type: microstructure}
+      - {surface: 高斯织构, lang: zh, romanization: Gāosī zhīgòu, gloss_en: Goss texture, variants: [goss织构, 高斯晶粒, goss取向], origin: transliteration, term_type: microstructure}
+    relations:
+      - {source: 高斯织构, target: goss texture, type: translation_of}
+      - {source: c.texture, target: c.goss, type: broader}
+      - {source: c.goss, target: c.agg, type: related, note: "secondary recrystallization in electrical steel"}
+  - id: c.csl
+    label: Coincidence site lattice
+    definition: Description of a grain boundary by the fraction 1/Σ of lattice sites shared by the two grains; low-Σ boundaries are 'special'.
+    taxonomy: {primary: F.41}
+    facets: {phenomenon: [grain boundaries]}
+    context: [boundary, sigma, twin, grain, misorientation]
+    terms:
+      - {surface: coincidence site lattice, lang: en, abbrevs: [CSL], variants: [coincident site lattice, coincidence-site lattice], origin: native, term_type: model}
+      - {surface: 重合位置点阵, lang: zh, romanization: chónghé wèizhì diǎnzhèn, gloss_en: coincident-position lattice, variants: [重位点阵, csl晶界], origin: calque, term_type: model}
+    relations:
+      - {source: 重合位置点阵, target: coincidence site lattice, type: translation_of}
+      - {source: c.csl, target: c.gbe, type: related, note: "seed anchor"}
+  - id: c.lagb
+    label: Low-angle grain boundaries
+    definition: Boundaries with small misorientation (usually < 15°) made of dislocation arrays; subgrain boundaries.
+    taxonomy: {primary: F.40}
+    facets: {phenomenon: [grain boundaries]}
+    context: [boundary, misorientation, subgrain, dislocation, ebsd]
+    terms:
+      - {surface: low-angle grain boundary, lang: en, abbrevs: [LAGB, LAGBs], variants: [low angle grain boundary, low-angle grain boundaries, low angle grain boundaries, low-angle boundary, low angle boundary, low-angle boundaries, low angle boundaries], origin: native, term_type: microstructure}
+      - {surface: small-angle grain boundary, lang: en, variants: [small angle grain boundary, small-angle grain boundaries, small angle grain boundaries, small-angle boundary, small angle boundary, small-angle boundaries, small angle boundaries], origin: native, term_type: microstructure}
+      - {surface: 小角度晶界, lang: zh, romanization: xiǎo jiǎodù jīngjiè, gloss_en: small-angle grain boundary, variants: [小角晶界, 低角度晶界, 亚晶界], origin: calque, term_type: microstructure}
+    relations:
+      - {source: small-angle grain boundary, target: low-angle grain boundary, type: same_as}
+      - {source: 小角度晶界, target: small-angle grain boundary, type: translation_of}
+      - {source: c.lagb, target: c.ebsd, type: related, note: "seed anchor"}
+  - id: c.spd
+    label: Severe plastic deformation
+    definition: Processing that imposes very large strains without changing sample dimensions, producing ultrafine grains (ECAP, HPT, ARB).
+    taxonomy: {primary: F.48}
+    facets: {process_stage: [forming], phenomenon: [deformation]}
+    context: [deformation, grain, ultrafine, strain, refinement]
+    terms:
+      - {surface: severe plastic deformation, lang: en, abbrevs: [SPD], variants: [severely plastically deformed], origin: native, term_type: process}
+      - {surface: 剧烈塑性变形, lang: zh, romanization: jùliè sùxìng biànxíng, gloss_en: severe plastic deformation, origin: calque, term_type: process}
+      - {surface: 大塑性变形, lang: zh, romanization: dà sùxìng biànxíng, gloss_en: large plastic deformation, origin: native, term_type: process}
+    relations:
+      - {source: 剧烈塑性变形, target: severe plastic deformation, type: translation_of}
+      - {source: 大塑性变形, target: 剧烈塑性变形, type: same_as, note: "two Chinese names for the same concept"}
+      - {source: c.spd, target: c.ecap, type: broader}
+  - id: c.ufg
+    label: Ultrafine-grained metals
+    definition: Polycrystals with mean grain size roughly 100 nm–1 μm, usually made by severe plastic deformation.
+    taxonomy: {primary: F.48}
+    facets: {phenomenon: [grain refinement]}
+    context: [grain, ultrafine, refinement, deformation, nanocrystal]
+    terms:
+      - {surface: ultrafine-grained, lang: en, abbrevs: [UFG], variants: [ultrafine grained, ultra-fine grained, ultra-fine-grained, ultrafine grain, ultrafine grains], origin: native, term_type: microstructure}
+      - {surface: 超细晶, lang: zh, romanization: chāoxìjīng, gloss_en: ultrafine crystal, origin: calque, term_type: microstructure}
+    relations:
+      - {source: 超细晶, target: ultrafine-grained, type: translation_of}
+      - {source: c.ufg, target: c.ecap, type: related, note: "seed anchor"}
+      - {source: c.ufg, target: c.spd, type: depends_on}
+  - id: c.sfe
+    label: Stacking fault energy
+    definition: Energy per unit area of a stacking fault; in austenite it decides whether deformation proceeds by slip, twinning (TWIP) or martensite (TRIP).
+    taxonomy: {primary: F.40, secondary: [F.44]}
+    facets: {phenomenon: [deformation]}
+    context: [stacking, fault, twin, dislocation, austenit]
+    terms:
+      - {surface: stacking fault energy, lang: en, abbrevs: [SFE], variants: [stacking-fault energy], origin: native, term_type: property}
+      - {surface: 层错能, lang: zh, romanization: céngcuònéng, gloss_en: layer-fault energy, origin: calque, term_type: property}
+    relations:
+      - {source: 层错能, target: stacking fault energy, type: translation_of}
+      - {source: c.twip, target: c.sfe, type: depends_on}
+      - {source: c.trip, target: c.sfe, type: depends_on}
+  - id: c.hallpetch
+    label: Grain-boundary (Hall–Petch) strengthening
+    definition: Strength rises as grain size falls, yield stress scaling with d^-1/2 (Hall 1951, Petch 1953).
+    taxonomy: {primary: F.45}
+    facets: {phenomenon: [strengthening]}
+    context: [grain size, strength, hardening, boundary, refine]
+    terms:
+      - {surface: hall-petch, lang: en, variants: [hall–petch, hall petch, hall-petch relationship, hall-petch relation, hall-petch effect, hall-petch equation], origin: native, term_type: model}
+      - {surface: grain boundary strengthening, lang: en, variants: [grain-boundary strengthening, grain refinement strengthening, fine-grain strengthening, fine grain strengthening], origin: native, term_type: phenomenon}
+      - {surface: 霍尔-佩奇, lang: zh, romanization: Huò'ěr–Pèiqí, gloss_en: Hall-Petch, variants: [霍尔佩奇, hall-petch关系], origin: transliteration, term_type: model}
+      - {surface: 细晶强化, lang: zh, romanization: xìjīng qiánghuà, gloss_en: fine-grain strengthening, variants: [晶界强化], origin: native, term_type: phenomenon}
+    relations:
+      - {source: hall-petch, target: grain boundary strengthening, type: related, note: "the relation that quantifies the mechanism"}
+      - {source: 霍尔-佩奇, target: hall-petch, type: translation_of}
+      - {source: 细晶强化, target: grain boundary strengthening, type: translation_of}
+      - {source: c.hallpetch, target: c.ufg, type: related}
+      - {source: c.hallpetch, target: c.annealing, type: related, note: "seed anchor"}
+
+  # ---------------- E/J/M. Steels, phase transformations and heat treatment (expansion) ----------------
+  - id: c.cementite
+    label: Cementite
+    definition: Iron carbide Fe3C, the carbide phase of pearlite and tempered steels.
+    taxonomy: {primary: E.34}
+    facets: {phenomenon: [phase transformation], material_class: [steel]}
+    terms:
+      - {surface: cementite, lang: en, variants: [cementitic], origin: native, term_type: microstructure}
+      - {surface: 渗碳体, lang: zh, romanization: shèntàntǐ, gloss_en: carbon-infused body, origin: calque, term_type: microstructure}
+    relations:
+      - {source: 渗碳体, target: cementite, type: translation_of}
+      - {source: c.cementite, target: c.pearlite, type: related, note: "seed anchor; pearlite = ferrite + cementite"}
+  - id: c.widman
+    label: Widmanstätten structure
+    definition: Plate- or lath-shaped product (ferrite in steel, α in titanium) growing along crystallographic planes of the parent; named after A. von Widmanstätten.
+    taxonomy: {primary: E.34}
+    facets: {phenomenon: [phase transformation], material_class: [steel, Ti]}
+    context: [ferrite, plate, lath, steel, alpha, titanium]
+    terms:
+      - {surface: widmanstätten, lang: en, variants: [widmanstatten, widmannstätten, widmannstatten, widmanstaetten], origin: native, term_type: microstructure}
+      - {surface: 魏氏组织, lang: zh, romanization: Wèishì zǔzhī, gloss_en: Wid(manstätten) structure, variants: [魏氏体], origin: transliteration, term_type: microstructure}
+    relations:
+      - {source: 魏氏组织, target: widmanstätten, type: translation_of}
+      - {source: c.widman, target: c.ferrite, type: related, note: "seed anchor"}
+  - id: c.sorbite
+    label: Sorbite and troostite
+    definition: Older names (after H. C. Sorby and L. J. Troost) for fine ferrite-carbide aggregates from tempering or fast cooling; still standard in Chinese heat-treatment usage.
+    taxonomy: {primary: E.34, secondary: [J.74]}
+    facets: {phenomenon: [phase transformation], material_class: [steel]}
+    context: [steel, temper, pearlite, martensite, carbide]
+    terms:
+      - {surface: sorbite, lang: en, variants: [sorbitic], origin: native, term_type: microstructure}
+      - {surface: troostite, lang: en, variants: [troostitic], origin: native, term_type: microstructure}
+      - {surface: 索氏体, lang: zh, romanization: suǒshìtǐ, gloss_en: Sor(by)-body, origin: transliteration, term_type: microstructure}
+      - {surface: 屈氏体, lang: zh, romanization: qūshìtǐ, gloss_en: Troo(st)-body, variants: [托氏体], origin: transliteration, term_type: microstructure}
+    relations:
+      - {source: 索氏体, target: sorbite, type: translation_of}
+      - {source: 屈氏体, target: troostite, type: translation_of}
+      - {source: c.sorbite, target: c.tempering, type: related, note: "seed anchor"}
+      - {source: c.sorbite, target: c.pearlite, type: related}
+  - id: c.austempering
+    label: Austempering
+    definition: Quench to and hold above Ms so austenite transforms isothermally to bainite (or ausferrite in cast iron).
+    taxonomy: {primary: J.77}
+    facets: {process_stage: [heat treatment], material_class: [steel, cast iron]}
+    context: [bainite, steel, isothermal, iron, ausferrite]
+    terms:
+      - {surface: austempering, lang: en, variants: [austempered], origin: native, term_type: process}
+      - {surface: 等温淬火, lang: zh, romanization: děngwēn cuìhuǒ, gloss_en: isothermal quenching, origin: native, term_type: process}
+    relations:
+      - {source: 等温淬火, target: austempering, type: translation_of, note: "Chinese name means 'isothermal quenching'"}
+      - {source: c.austempering, target: c.bainite, type: depends_on}
+  - id: c.solution
+    label: Solution treatment
+    definition: Holding at high temperature to dissolve second phases into solid solution, then cooling fast to retain it.
+    taxonomy: {primary: J.76}
+    facets: {process_stage: [heat treatment]}
+    context: [solution, aging, ageing, precipitat, dissolv, quench]
+    terms:
+      - {surface: solution treatment, lang: en, abbrevs: [ST], variants: [solution treated, solution-treated, solution heat treatment, solution heat-treated, solution heat treated, solutionizing, solutionising, solutionized, solutionised], origin: native, term_type: process}
+      - {surface: 固溶处理, lang: zh, romanization: gùróng chǔlǐ, gloss_en: solid-solution treatment, variants: [固溶态], origin: calque, term_type: process}
+    relations:
+      - {source: 固溶处理, target: solution treatment, type: translation_of}
+      - {source: c.solution, target: c.quenching, type: related, note: "seed anchor"}
+  - id: c.aging
+    label: Aging (precipitation hardening)
+    definition: Holding a supersaturated solid solution at moderate temperature so fine precipitates form and harden it.
+    taxonomy: {primary: E.35, secondary: [J.76]}
+    facets: {process_stage: [heat treatment], phenomenon: [precipitation]}
+    context: [precipitat, aging, ageing, hardness, solution, peak]
+    terms:
+      - {surface: aging treatment, lang: en, variants: [ageing treatment, artificial aging, artificial ageing, natural aging, natural ageing, peak aging, peak ageing, peak-aged, age hardening, age-hardening], origin: native, term_type: process}
+      - {surface: precipitation hardening, lang: en, variants: [precipitation-hardening, precipitation hardened, precipitation strengthening], origin: native, term_type: phenomenon}
+      - {surface: 时效, lang: zh, romanization: shíxiào, gloss_en: time-effect, variants: [时效处理, 时效硬化, 人工时效, 自然时效, 峰值时效], origin: calque, term_type: process}
+      - {surface: 沉淀强化, lang: zh, romanization: chéndiàn qiánghuà, gloss_en: precipitation strengthening, variants: [析出强化, 沉淀硬化], origin: calque, term_type: phenomenon}
+    relations:
+      - {source: aging treatment, target: precipitation hardening, type: related, note: "treatment vs. resulting mechanism"}
+      - {source: 时效, target: aging treatment, type: translation_of}
+      - {source: 沉淀强化, target: precipitation hardening, type: translation_of}
+      - {source: c.aging, target: c.solution, type: depends_on}
+      - {source: c.aging, target: c.quenching, type: related, note: "seed anchor"}
+  - id: c.normalizing
+    label: Normalizing
+    definition: Austenitizing a steel and cooling in still air to refine and homogenize the ferrite-pearlite structure.
+    taxonomy: {primary: J.74}
+    facets: {process_stage: [heat treatment], material_class: [steel]}
+    context: [steel, austeniti, air, cooling, ferrite, pearlite]
+    terms:
+      - {surface: normalizing, lang: en, variants: [normalising, normalizing treatment, normalising treatment], origin: native, term_type: process}
+      - {surface: 正火, lang: zh, romanization: zhènghuǒ, gloss_en: correct-fire, origin: native_craft, term_type: process}
+    relations:
+      - {source: 正火, target: normalizing, type: translation_of}
+      - {source: c.normalizing, target: c.tempering, type: related, note: "seed anchor; with 退火, 淬火, 回火 the four classic 'fires'"}
+  - id: c.carburizing
+    label: Carburizing
+    definition: Diffusing carbon into a steel surface at high temperature, then quenching to form a hard martensitic case.
+    taxonomy: {primary: J.79}
+    facets: {process_stage: [heat treatment, surface treatment], material_class: [steel]}
+    context: [case, surface, steel, carbon, hardness, layer]
+    terms:
+      - {surface: carburizing, lang: en, variants: [carburising, carburization, carburisation, carburized, carburised, case carburizing], origin: native, term_type: process}
+      - {surface: 渗碳, lang: zh, romanization: shèntàn, gloss_en: carbon infusion, variants: [渗碳处理, 真空渗碳], origin: calque, term_type: process}
+    relations:
+      - {source: 渗碳, target: carburizing, type: translation_of}
+      - {source: c.carburizing, target: c.quenching, type: related, note: "seed anchor"}
+  - id: c.ahss
+    label: Advanced high-strength steels
+    definition: Multiphase automotive sheet steels (DP, TRIP, TWIP, Q&P, medium-Mn and others) with high strength and formability.
+    taxonomy: {primary: M.97}
+    facets: {material_class: [steel]}
+    context: [steel, automotive, strength, ductility, martensite, austenite]
+    terms:
+      - {surface: advanced high-strength steel, lang: en, abbrevs: [AHSS], variants: [advanced high strength steel, advanced high-strength steels, advanced high strength steels], origin: native, term_type: material}
+      - {surface: 先进高强钢, lang: zh, romanization: xiānjìn gāoqiánggāng, gloss_en: advanced high-strength steel, variants: [先进高强度钢, 先进高强度汽车用钢], origin: calque, term_type: material}
+    relations:
+      - {source: 先进高强钢, target: advanced high-strength steel, type: translation_of}
+      - {source: c.ahss, target: c.dp, type: broader}
+      - {source: c.ahss, target: c.qp, type: related, note: "seed anchor"}
+      - {source: c.ahss, target: c.trip, type: related}
+      - {source: c.ahss, target: c.twip, type: related}
+  - id: c.dp
+    label: Dual-phase steel
+    definition: Ferrite matrix with hard martensite islands, made by intercritical annealing and quenching.
+    taxonomy: {primary: M.97}
+    facets: {material_class: [steel]}
+    context: [ferrite, martensite, steel, intercritical, automotive]
+    terms:
+      - {surface: dual-phase steel, lang: en, abbrevs: [DP], variants: [dual phase steel, dual-phase steels, dual phase steels], origin: native, term_type: material}
+      - {surface: 双相钢, lang: zh, romanization: shuāngxiànggāng, gloss_en: dual-phase steel, origin: calque, term_type: material}
+    relations:
+      - {source: 双相钢, target: dual-phase steel, type: translation_of}
+      - {source: c.dp, target: c.ferrite, type: related, note: "seed anchor"}
+      - {source: c.dp, target: c.martensite, type: related}
+  - id: c.mnsteel
+    label: Medium-manganese steel
+    definition: Steels with roughly 3–12 wt% Mn whose intercritically annealed austenite gives TRIP or TWIP behaviour; a third-generation AHSS.
+    taxonomy: {primary: M.97}
+    facets: {material_class: [steel]}
+    context: [manganese, austenite, steel, intercritical, trip]
+    terms:
+      - {surface: medium-mn steel, lang: en, variants: [medium mn steel, medium manganese steel, medium-manganese steel, medium-mn steels, medium mn steels, medium manganese steels, medium-manganese steels], origin: native, term_type: material}
+      - {surface: 中锰钢, lang: zh, romanization: zhōngměnggāng, gloss_en: medium-manganese steel, origin: calque, term_type: material}
+    relations:
+      - {source: 中锰钢, target: medium-mn steel, type: translation_of}
+      - {source: c.mnsteel, target: c.trip, type: related, note: "seed anchor"}
+      - {source: c.ahss, target: c.mnsteel, type: broader}
+  - id: c.dss
+    label: Duplex stainless steel
+    definition: Stainless steel with roughly equal ferrite and austenite, combining strength with resistance to chloride stress corrosion.
+    taxonomy: {primary: M.98}
+    facets: {material_class: [steel]}
+    context: [ferrite, austenite, stainless, chromium, corrosion]
+    terms:
+      - {surface: duplex stainless steel, lang: en, abbrevs: [DSS], variants: [duplex stainless steels, super duplex stainless steel, lean duplex stainless steel, super duplex stainless steels, lean duplex stainless steels], origin: native, term_type: material}
+      - {surface: 双相不锈钢, lang: zh, romanization: shuāngxiàng bùxiùgāng, gloss_en: dual-phase stainless steel, variants: [超级双相不锈钢, 经济型双相不锈钢], origin: calque, term_type: material}
+    relations:
+      - {source: 双相不锈钢, target: duplex stainless steel, type: translation_of, note: "Chinese uses 双相 for both 'dual-phase' and 'duplex'"}
+      - {source: c.dss, target: c.ferrite, type: related, note: "seed anchor"}
+      - {source: c.dss, target: c.austenite, type: related}
+  - id: c.hsla
+    label: High-strength low-alloy steel
+    definition: Low-carbon steels strengthened by small additions of Nb, V or Ti (microalloying) and controlled rolling.
+    taxonomy: {primary: M.96}
+    facets: {material_class: [steel]}
+    context: [steel, microalloy, niobium, ferrite, pipeline, bainite]
+    terms:
+      - {surface: high-strength low-alloy, lang: en, abbrevs: [HSLA], variants: [high strength low alloy, high-strength low alloy, high-strength low-alloyed, high strength low alloyed], origin: native, term_type: material}
+      - {surface: microalloyed steel, lang: en, variants: [micro-alloyed steel, microalloyed steels, micro-alloyed steels], origin: native, term_type: material}
+      - {surface: 低合金高强钢, lang: zh, romanization: dī héjīn gāoqiáng gāng, gloss_en: low-alloy high-strength steel, variants: [低合金高强度钢, 高强度低合金钢], origin: calque, term_type: material}
+      - {surface: 微合金钢, lang: zh, romanization: wēihéjīngāng, gloss_en: microalloyed steel, variants: [微合金化钢], origin: calque, term_type: material}
+    relations:
+      - {source: microalloyed steel, target: high-strength low-alloy, type: same_as}
+      - {source: 低合金高强钢, target: high-strength low-alloy, type: translation_of, note: "Chinese order: low-alloy before high-strength"}
+      - {source: 微合金钢, target: microalloyed steel, type: translation_of}
+      - {source: c.hsla, target: c.bainite, type: related, note: "seed anchor"}
+  - id: c.cct
+    label: Transformation diagrams (CCT/TTT)
+    definition: Diagrams of transformation start and finish versus time and temperature, for continuous cooling (CCT) or isothermal holding (TTT).
+    taxonomy: {primary: E.34, secondary: [J.75]}
+    facets: {phenomenon: [phase transformation], material_class: [steel]}
+    context: [cooling, transformation, bainite, martensite, ferrite, diagram, curve]
+    terms:
+      - {surface: continuous cooling transformation, lang: en, abbrevs: [CCT], variants: [continuous-cooling-transformation, continuous cooling transformation diagram, continuous cooling transformation curve], origin: native, term_type: model}
+      - {surface: time-temperature-transformation, lang: en, abbrevs: [TTT], variants: [time temperature transformation, time-temperature transformation, isothermal transformation diagram], origin: native, term_type: model}
+      - {surface: 连续冷却转变, lang: zh, romanization: liánxù lěngquè zhuǎnbiàn, gloss_en: continuous cooling transformation, variants: [cct曲线, 连续冷却转变曲线], origin: calque, term_type: model}
+      - {surface: 等温转变曲线, lang: zh, romanization: děngwēn zhuǎnbiàn qūxiàn, gloss_en: isothermal transformation curve, variants: [ttt曲线, c曲线], origin: calque, term_type: model}
+    relations:
+      - {source: continuous cooling transformation, target: time-temperature-transformation, type: related}
+      - {source: 连续冷却转变, target: continuous cooling transformation, type: translation_of}
+      - {source: 等温转变曲线, target: time-temperature-transformation, type: translation_of}
+      - {source: c.cct, target: c.bainite, type: related, note: "seed anchor"}
+  - id: c.sma
+    label: Shape memory alloys
+    definition: Alloys (mainly NiTi) that recover a prior shape on heating through a reversible martensitic transformation.
+    taxonomy: {primary: M.121}
+    facets: {material_class: [SMA, Ti]}
+    context: [martensit, transformation, memory, superelastic, niti, recovery]
+    terms:
+      - {surface: shape memory alloy, lang: en, abbrevs: [SMA, SMAs], variants: [shape-memory alloy, shape memory alloys, shape-memory alloys], origin: native, term_type: material}
+      - {surface: shape memory effect, lang: en, abbrevs: [SME], variants: [shape-memory effect], origin: native, term_type: phenomenon}
+      - {surface: nitinol, lang: en, origin: native, term_type: material}
+      - {surface: 形状记忆合金, lang: zh, romanization: xíngzhuàng jìyì héjīn, gloss_en: shape memory alloy, origin: calque, term_type: material}
+      - {surface: 形状记忆效应, lang: zh, romanization: xíngzhuàng jìyì xiàoyìng, gloss_en: shape memory effect, origin: calque, term_type: phenomenon}
+    relations:
+      - {source: shape memory alloy, target: nitinol, type: broader, note: "NiTi, named for Nickel Titanium Naval Ordnance Laboratory"}
+      - {source: shape memory effect, target: shape memory alloy, type: related}
+      - {source: 形状记忆合金, target: shape memory alloy, type: translation_of}
+      - {source: 形状记忆效应, target: shape memory effect, type: translation_of}
+      - {source: c.sma, target: c.martensite, type: depends_on}
+  - id: c.superelastic
+    label: Superelasticity
+    definition: Large recoverable strain from stress-induced martensite that reverts on unloading.
+    taxonomy: {primary: M.121}
+    facets: {material_class: [SMA], phenomenon: [phase transformation]}
+    context: [martensit, niti, stress-induced, recovery, hysteresis, shape memory]
+    terms:
+      - {surface: pseudoelasticity, lang: en, variants: [pseudoelastic, pseudo-elasticity, pseudo-elastic], origin: native, term_type: phenomenon}
+      - {surface: superelasticity, lang: en, variants: [superelastic, super-elasticity, super-elastic], origin: native, term_type: phenomenon}
+      - {surface: 超弹性, lang: zh, romanization: chāotánxìng, gloss_en: super-elasticity, origin: calque, term_type: phenomenon}
+    relations:
+      - {source: pseudoelasticity, target: superelasticity, type: same_as}
+      - {source: 超弹性, target: superelasticity, type: translation_of}
+      - {source: c.sma, target: c.superelastic, type: related}
+      - {source: c.superelastic, target: c.martensite, type: depends_on}
+
+  # ---------------- M/G. Glasses, HEAs and deformation (expansion) ----------------
+  - id: c.gfa
+    label: Glass-forming ability
+    definition: How easily a melt avoids crystallization on cooling, often measured by the critical casting thickness or cooling rate.
+    taxonomy: {primary: M.119, secondary: [D.27]}
+    facets: {material_class: [glass]}
+    context: [glass, amorphous, cooling, liquid, alloy]
+    terms:
+      - {surface: glass-forming ability, lang: en, abbrevs: [GFA], variants: [glass forming ability, glass-formation ability, glass formation ability], origin: native, term_type: property}
+      - {surface: 玻璃形成能力, lang: zh, romanization: bōli xíngchéng nénglì, gloss_en: glass-forming ability, variants: [非晶形成能力], origin: calque, term_type: property}
+    relations:
+      - {source: 玻璃形成能力, target: glass-forming ability, type: translation_of}
+      - {source: c.mg, target: c.gfa, type: depends_on}
+  - id: c.shearband
+    label: Shear bands
+    definition: Narrow zones of concentrated shear; the main plastic carrier in metallic glasses and, when adiabatic, a failure mode at high strain rate.
+    taxonomy: {primary: F.44, secondary: [G.54]}
+    facets: {phenomenon: [deformation]}
+    context: [shear, band, deformation, localiz, strain]
+    terms:
+      - {surface: shear band, lang: en, variants: [shear bands, shear banding], origin: native, term_type: phenomenon}
+      - {surface: adiabatic shear band, lang: en, abbrevs: [ASB, ASBs], variants: [adiabatic shear bands, adiabatic shear banding], origin: native, term_type: phenomenon}
+      - {surface: 剪切带, lang: zh, romanization: jiǎnqiēdài, gloss_en: shear band, origin: calque, term_type: phenomenon}
+      - {surface: 绝热剪切带, lang: zh, romanization: juérè jiǎnqiēdài, gloss_en: adiabatic shear band, origin: calque, term_type: phenomenon}
+    relations:
+      - {source: shear band, target: adiabatic shear band, type: broader}
+      - {source: 剪切带, target: shear band, type: translation_of}
+      - {source: 绝热剪切带, target: adiabatic shear band, type: translation_of}
+      - {source: c.shearband, target: c.mg, type: related, note: "seed anchor"}
+  - id: c.sps
+    label: Spark plasma sintering
+    definition: Powder consolidation by pulsed DC current through a graphite die under uniaxial pressure, allowing fast heating.
+    taxonomy: {primary: K.83}
+    facets: {process_stage: [consolidation, sintering]}
+    context: [sinter, powder, densif, current, pressure]
+    terms:
+      - {surface: spark plasma sintering, lang: en, abbrevs: [SPS], variants: [spark-plasma sintering, spark plasma sintered], origin: native, term_type: process}
+      - {surface: field-assisted sintering technique, lang: en, abbrevs: [FAST], variants: [field assisted sintering technique, field-assisted sintering technology, field assisted sintering technology, pulsed electric current sintering], origin: native, term_type: process}
+      - {surface: 放电等离子烧结, lang: zh, romanization: fàngdiàn děnglízǐ shāojié, gloss_en: discharge plasma sintering, variants: [放电等离子体烧结], origin: calque, term_type: process}
+    relations:
+      - {source: spark plasma sintering, target: field-assisted sintering technique, type: same_as, note: "FAST is the name preferred by those who doubt a plasma forms"}
+      - {source: 放电等离子烧结, target: spark plasma sintering, type: translation_of}
+      - {source: c.sps, target: c.hea, type: related, note: "seed anchor"}
+
+  # ---------------- L/H. Welding, hydrogen and corrosion (expansion) ----------------
+  - id: c.haz
+    label: Heat-affected zone
+    definition: Base metal next to a weld or melt track whose microstructure is changed by the thermal cycle but not melted.
+    taxonomy: {primary: L.91}
+    facets: {process_stage: [welding]}
+    context: [weld, joint, fusion, heat input, zone]
+    terms:
+      - {surface: heat-affected zone, lang: en, abbrevs: [HAZ, CGHAZ, FGHAZ, ICHAZ], variants: [heat affected zone, coarse-grained heat-affected zone, coarse grained heat affected zone, fine-grained heat-affected zone, intercritical heat-affected zone], origin: native, term_type: microstructure}
+      - {surface: 热影响区, lang: zh, romanization: rè yǐngxiǎngqū, gloss_en: heat-affected zone, variants: [粗晶热影响区, 细晶热影响区, 临界热影响区], origin: calque, term_type: microstructure}
+    relations:
+      - {source: 热影响区, target: heat-affected zone, type: translation_of}
+      - {source: c.haz, target: c.martensite, type: related, note: "seed anchor"}
+  - id: c.he
+    label: Hydrogen embrittlement
+    definition: Loss of ductility and delayed cracking caused by absorbed hydrogen, severe in high-strength steels.
+    taxonomy: {primary: H.61}
+    facets: {phenomenon: [embrittlement], material_class: [steel]}
+    context: [hydrogen, crack, fracture, steel, charging, diffusi]
+    terms:
+      - {surface: hydrogen embrittlement, lang: en, abbrevs: [HE], variants: [hydrogen-induced embrittlement], origin: native, term_type: phenomenon}
+      - {surface: hydrogen-induced cracking, lang: en, abbrevs: [HIC], variants: [hydrogen induced cracking, hydrogen-assisted cracking, hydrogen assisted cracking], origin: native, term_type: phenomenon}
+      - {surface: 氢脆, lang: zh, romanization: qīngcuì, gloss_en: hydrogen brittleness, origin: calque, term_type: phenomenon}
+      - {surface: 氢致开裂, lang: zh, romanization: qīngzhì kāiliè, gloss_en: hydrogen-induced cracking, variants: [氢致裂纹, 氢致延迟开裂], origin: calque, term_type: phenomenon}
+    relations:
+      - {source: hydrogen-induced cracking, target: hydrogen embrittlement, type: related}
+      - {source: 氢脆, target: hydrogen embrittlement, type: translation_of}
+      - {source: 氢致开裂, target: hydrogen-induced cracking, type: translation_of}
+      - {source: c.he, target: c.martensite, type: related, note: "seed anchor"}
+  - id: c.igc
+    label: Intergranular corrosion
+    definition: Preferential attack along grain boundaries, e.g. after chromium-carbide sensitization of stainless steel.
+    taxonomy: {primary: H.59}
+    facets: {phenomenon: [corrosion], material_class: [stainless steel, Al]}
+    context: [corrosion, boundary, sensitiz, chromium, stainless]
+    terms:
+      - {surface: intergranular corrosion, lang: en, abbrevs: [IGC], variants: [intergranular attack, intercrystalline corrosion], origin: native, term_type: phenomenon}
+      - {surface: sensitization, lang: en, variants: [sensitisation], origin: native, term_type: phenomenon, needs_context: true, context: [corrosion, stainless, chromium, carbide, boundary]}
+      - {surface: 晶间腐蚀, lang: zh, romanization: jīngjiān fǔshí, gloss_en: intergranular corrosion, origin: calque, term_type: phenomenon}
+      - {surface: 敏化, lang: zh, romanization: mǐnhuà, gloss_en: sensitization, variants: [敏化处理], origin: calque, term_type: phenomenon}
+    relations:
+      - {source: sensitization, target: intergranular corrosion, type: related, note: "cause and effect"}
+      - {source: 晶间腐蚀, target: intergranular corrosion, type: translation_of}
+      - {source: 敏化, target: sensitization, type: translation_of}
+      - {source: c.igc, target: c.gbe, type: related, note: "seed anchor; GBE aims to cut intergranular attack"}
