@@ -32,7 +32,10 @@ const S = {
   drift: { term: null, query: null, period: null },
   about: { lang: null },
   lastRoute: null,
-  corpora: [], // from data/corpora.json; each corpus has its own data/<id>/ folder
+  seedLists: [], // from data/corpora.json "seed_lists": each seed list has its own corpora under <base>/<corpus id>/
+  seedList: null,
+  base: 'data',
+  corpora: [], // the current seed list's corpora; each corpus has its own <base>/<id>/ folder
   corpus: null,
   seedSet: 'all', // findings filter: 'all' | 'seed' (expert list) | 'llm' (LLM-added, docs/EXPANSION.md)
 };
@@ -156,7 +159,7 @@ const tip = {
 
 /* ---------- data loading & indexing ---------- */
 async function loadJSON(name) {
-  return fetchJSON(S.corpus ? `data/${S.corpus}/${name}.json` : `data/${name}.json`);
+  return fetchJSON(S.corpus ? `${S.base}/${S.corpus}/${name}.json` : `data/${name}.json`);
 }
 
 async function fetchJSON(path) {
@@ -1688,15 +1691,16 @@ function viewLanguages() {
   let enFirst = (cid) => firstYearByLang(cid, 'en');
   if (ref) {
     S.refTerms = S.refTerms || {};
-    if (!(ref.id in S.refTerms)) {
-      S.refTerms[ref.id] = null; // loading
-      fetchJSON(`data/${ref.id}/terms.json`).then((v) => {
-        S.refTerms[ref.id] = v || [];
-        if (currentRoute().name === 'languages' && S.corpus === cur.id) render();
+    const refKey = `${S.base}/${ref.id}`;
+    if (!(refKey in S.refTerms)) {
+      S.refTerms[refKey] = null; // loading
+      fetchJSON(`${refKey}/terms.json`).then((v) => {
+        S.refTerms[refKey] = v || [];
+        if (currentRoute().name === 'languages' && S.corpus === cur.id && `${S.base}/${ref.id}` === refKey) render();
       });
     }
     const byC = new Map();
-    for (const t of S.refTerms[ref.id] || []) {
+    for (const t of S.refTerms[refKey] || []) {
       if (t.lang === 'en' && isNum(t.first_year)) byC.set(t.concept_id, Math.min(byC.get(t.concept_id) ?? Infinity, t.first_year));
     }
     enFirst = (cid) => (byC.has(cid) ? byC.get(cid) : null);
@@ -1725,7 +1729,7 @@ function viewLanguages() {
   page.append(dumb);
   if (!rows.length) {
     dumb.append(h('div', { class: 'empty' }, h('strong', null, S.corpora.some((c) => c.h2_reference) ? 'Nothing to compare.' : 'Chinese counts are not in yet.'),
-      ref && S.refTerms[ref.id] === null ? 'Loading the English corpus…'
+      ref && S.refTerms[`${S.base}/${ref.id}`] === null ? 'Loading the English corpus…'
         : S.corpora.some((c) => c.h2_reference) ? 'No concept has both an English and a Chinese first year here.'
         : zhLangs.length ? 'Chinese names are listed from the seed list, but the Chinese corpus has not been counted, so there are no first-appearance years to compare. This chart fills in once it is.' : 'No non-English names are in the data yet.'));
   } else {
@@ -1929,6 +1933,7 @@ async function loadData() {
   const vals = await Promise.all(names.map(loadJSON));
   const raw = Object.fromEntries(names.map((n, i) => [n, vals[i]]));
   S.D = buildIndex(raw);
+  if (S.seedSet !== 'all' && !hasLLMPairs()) S.seedSet = 'all';
   document.getElementById('mock-badge').hidden = !S.D.meta.mock;
   const foot = document.getElementById('footer-gen');
   foot.textContent = '';
@@ -1939,29 +1944,73 @@ async function loadData() {
   return !!(vals[1] || vals[2]);
 }
 
-function setupCorpusPicker() {
+function fillCorpusPicker() {
   const sel = document.getElementById('corpus-sel');
-  if (!sel || S.corpora.length < 2) return;
+  if (!sel) return;
   sel.innerHTML = '';
   for (const c of S.corpora) {
-    sel.append(h('option', { value: c.id, selected: c.id === S.corpus ? true : null }, c.label));
+    sel.append(h('option', { value: c.id, selected: c.id === S.corpus ? true : null }, c.short || c.label));
   }
   sel.title = (S.corpora.find((c) => c.id === S.corpus) || {}).description || '';
-  sel.hidden = false;
+  sel.hidden = S.corpora.length < 2;
+}
+
+async function reloadData(sel) {
+  sel.disabled = true;
+  document.body.classList.add('is-switching');
+  try {
+    await loadData();
+    S.lastRoute = null;
+    render();
+  } finally {
+    sel.disabled = false;
+    document.body.classList.remove('is-switching');
+  }
+}
+
+function setupCorpusPicker() {
+  const sel = document.getElementById('corpus-sel');
+  if (!sel) return;
+  fillCorpusPicker();
   sel.addEventListener('change', async () => {
     S.corpus = sel.value;
     sel.title = (S.corpora.find((c) => c.id === S.corpus) || {}).description || '';
     try { localStorage.setItem('atlas-corpus', S.corpus); } catch (e) { /* ignore */ }
-    sel.disabled = true;
-    document.body.classList.add('is-switching');
-    try {
-      await loadData();
-      S.lastRoute = null;
-      render();
-    } finally {
-      sel.disabled = false;
-      document.body.classList.remove('is-switching');
-    }
+    await reloadData(sel);
+  });
+}
+
+function applySeedList(sl, preferredCorpus) {
+  S.seedList = sl.id;
+  S.base = sl.base || `data/${sl.id}`;
+  S.corpora = sl.corpora;
+  S.corpus = (S.corpora.find((c) => c.id === preferredCorpus) || S.corpora.find((c) => c.id === sl.default) || S.corpora[0]).id;
+  const brand = document.querySelector('.brand-text');
+  if (brand) {
+    let sub = brand.querySelector('.brand-sub');
+    if (!sub) { sub = h('span', { class: 'brand-sub' }); brand.append(sub); }
+    sub.textContent = sl.title || sl.label;
+  }
+  document.title = `Terminology Atlas (${sl.label})`;
+}
+
+function setupSeedListPicker() {
+  const sel = document.getElementById('seed-sel');
+  if (!sel || S.seedLists.length < 2) return;
+  sel.innerHTML = '';
+  for (const sl of S.seedLists) {
+    sel.append(h('option', { value: sl.id, selected: sl.id === S.seedList ? true : null, title: sl.description || '' }, sl.label));
+  }
+  sel.title = (S.seedLists.find((x) => x.id === S.seedList) || {}).description || '';
+  sel.hidden = false;
+  document.body.classList.add('has-seed-lists');
+  sel.addEventListener('change', async () => {
+    const sl = S.seedLists.find((x) => x.id === sel.value);
+    applySeedList(sl, S.corpus);
+    sel.title = sl.description || '';
+    try { localStorage.setItem('atlas-seedlist', sl.id); localStorage.setItem('atlas-corpus', S.corpus); } catch (e) { /* ignore */ }
+    fillCorpusPicker();
+    await reloadData(sel);
   });
 }
 
@@ -2029,11 +2078,18 @@ async function boot() {
     return;
   }
   const index = await fetchJSON('data/corpora.json');
-  if (index && Array.isArray(index.corpora) && index.corpora.length) {
+  let saved = null;
+  let savedList = null;
+  try { saved = localStorage.getItem('atlas-corpus'); savedList = localStorage.getItem('atlas-seedlist'); } catch (e) { /* storage unavailable */ }
+  try { const ss = localStorage.getItem('atlas-seedset'); if (['all', 'seed', 'llm'].includes(ss)) S.seedSet = ss; } catch (e) { /* ignore */ }
+  if (index && Array.isArray(index.seed_lists) && index.seed_lists.length) {
+    S.seedLists = index.seed_lists;
+    const sl = S.seedLists.find((x) => x.id === savedList) || S.seedLists.find((x) => x.id === index.default_seed_list) || S.seedLists[0];
+    applySeedList(sl, saved);
+    setupSeedListPicker();
+    setupCorpusPicker();
+  } else if (index && Array.isArray(index.corpora) && index.corpora.length) {
     S.corpora = index.corpora;
-    let saved = null;
-    try { saved = localStorage.getItem('atlas-corpus'); } catch (e) { /* storage unavailable */ }
-    try { const ss = localStorage.getItem('atlas-seedset'); if (['all', 'seed', 'llm'].includes(ss)) S.seedSet = ss; } catch (e) { /* ignore */ }
     S.corpus = (S.corpora.find((c) => c.id === saved) || S.corpora.find((c) => c.id === index.default) || S.corpora[0]).id;
     setupCorpusPicker();
   }
