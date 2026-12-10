@@ -16,7 +16,7 @@ Each corpus has its own folder (`rollett`, `abstracts`, `fulltext`); the picker 
 
 | File (in `site/data/<corpus>/`) | What the atlas takes from it |
 |---|---|
-| `concepts.json` | 28 concepts: label, taxonomy code, definition, paper count, renaming test results |
+| `concepts.json` | concepts (expert and LLM-added): label, taxonomy code, definition, paper count, renaming test results |
 | `terms.json` | 110 names: papers per year, share, first/peak year, earliest examples |
 | `edges.json` | 90 links (renamed to, translation of, same as, …) and papers that mention both names |
 | `meta.json` | corpus name and size, and the 6 naming events (year, label, concepts) |

@@ -266,6 +266,7 @@ def main(argv=None):
     # temporal analogies on the seed renamings (both directions)
     terms_by_id = {t["id"]: t for t in seeds["terms"]}
     analogies, hits = [], []
+    hits_by = collections.defaultdict(list)
     for e in seeds["edges"]:
         if e["type"] not in ("renamed_to", "same_as"):
             continue
@@ -285,9 +286,10 @@ def main(argv=None):
                 res = nearest(v, aligned[p], words[p], freqs[p], 10, 5, exclude={query})
                 r = rank_of(v, aligned[p], words[p], expect) if present(p, expect) else None
                 analogies.append({"query": query, "from_period": src, "to_period": p, "edge_type": e["type"],
-                                  "expected": expect, "hit_rank": r, "results": res})
+                                  "provenance": e["provenance"], "expected": expect, "hit_rank": r, "results": res})
                 if r is not None:
                     hits.append(r)
+                    hits_by[e["provenance"]].append(r)
 
     # candidate older names for today's terms (not in the seed list)
     candidates = []
@@ -300,6 +302,10 @@ def main(argv=None):
                 if "_" in w and sim >= 0.45:
                     candidates.append({"query": tok, "period": p, "word": w, "cos": sim})
 
+    def summary(hs):
+        return {"n": len(hs), "hits_at_1": sum(r <= 1 for r in hs), "hits_at_10": sum(r <= 10 for r in hs),
+                "hits_at_100": sum(r <= 100 for r in hs), "median_rank": float(np.median(hs)) if hs else None}
+
     meta = {
         "method": "skip-gram word2vec per period + orthogonal Procrustes alignment (Hamilton et al. 2016)",
         "periods": pids,
@@ -308,13 +314,9 @@ def main(argv=None):
         "tokens": ntok,
         "vocab": {p: len(words[p]) for p in pids},
         "anchors": anchors_used,
-        "analogy_eval": {
-            "n": len(hits),
-            "hits_at_1": sum(r <= 1 for r in hits),
-            "hits_at_10": sum(r <= 10 for r in hits),
-            "hits_at_100": sum(r <= 100 for r in hits),
-            "median_rank": float(np.median(hits)) if hits else None,
-        },
+        "analogy_eval": summary(hits),
+        "analogy_eval_by_provenance": {p: summary(h) for p, h in sorted(hits_by.items())},
+        "seed_sets": seeds.get("sets", ["expert"]),
     }
     write_json(a.out, {"model": meta, "terms": out_terms, "analogies": analogies, "candidates": candidates})
     print(json.dumps(meta, indent=1))

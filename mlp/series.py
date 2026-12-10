@@ -35,7 +35,7 @@ def rolling(arr: np.ndarray, k: int = 3) -> np.ndarray:
     return np.convolve(arr, np.ones(k), mode="same")
 
 
-def h1_pair(old_counts: dict, new_counts: dict, events: list, concept_id: str):
+def h1_pair(old_counts: dict, new_counts: dict, events: list, concept_id: str, provenance: str = "seed"):
     years = sorted(set(old_counts) | set(new_counts))
     if not years:
         return None
@@ -62,7 +62,9 @@ def h1_pair(old_counts: dict, new_counts: dict, events: list, concept_id: str):
                 change = int(vy[bk[0]])
         except Exception:
             change = None
-    rel = [e for e in events if concept_id in e.get("concepts", [])]  # only events tied to this concept
+    # only events tied to this concept; an expert pair is compared with expert events only
+    rel = [e for e in events if concept_id in e.get("concepts", [])
+           and (provenance == "llm" or e.get("provenance", "seed") == "seed")]
     ref = change or crossover
     nearest = min(rel, key=lambda e: abs(e["year"] - ref)) if (ref and rel) else None
     return {
@@ -167,10 +169,10 @@ def main(argv=None):
             continue
         oc = {int(y): n for y, n in out_terms[s["id"]]["counts"].items()}
         nc = {int(y): n for y, n in out_terms[t["id"]]["counts"].items()}
-        r = h1_pair(oc, nc, seeds["events"], s["concept_id"])
+        r = h1_pair(oc, nc, seeds["events"], s["concept_id"], e["provenance"])
         if r:
             h1.append({"edge_id": e["id"], "concept_id": s["concept_id"], "from": s["id"], "to": t["id"],
-                       "seed_year": e["year"], **r})
+                       "seed_year": e["year"], "provenance": e["provenance"], **r})
 
     # co-mention evidence for term-term edges
     edge_ev = {}

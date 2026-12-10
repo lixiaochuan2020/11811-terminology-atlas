@@ -34,6 +34,17 @@ def parse_taxonomy(path: Path) -> dict:
     return tax
 
 
+def clean_text(obj):
+    """Drop U+FFFD (undecodable bytes in OCR'd full text) from every string; the site host rejects it."""
+    if isinstance(obj, str):
+        return obj.replace("\ufffd", "")
+    if isinstance(obj, list):
+        return [clean_text(x) for x in obj]
+    if isinstance(obj, dict):
+        return {k: clean_text(v) for k, v in obj.items()}
+    return obj
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=str(SITE_DATA))
@@ -106,13 +117,14 @@ def main(argv=None):
         ev = series["edges"].get(e["id"], {})
         edges.append({**e, "evidence": ev.get("evidence", []), "cooc_docs": ev.get("cooc_docs", 0)})
 
+    meta, concepts, terms, edges = (clean_text(x) for x in (meta, concepts, terms, edges))
     write_json(out / "meta.json", meta)
     write_json(out / "concepts.json", concepts)
     write_json(out / "terms.json", terms)
     write_json(out / "edges.json", edges)
     if drift:
         drift["analogies"].sort(key=lambda a: (a["hit_rank"] is None, a["hit_rank"] or 0))
-    write_json(out / "drift.json", drift or {"model": {}, "terms": {}, "analogies": []})
+    write_json(out / "drift.json", clean_text(drift or {"model": {}, "terms": {}, "analogies": []}))
     print(f"exported to {out}: {len(concepts)} concepts, {len(terms)} terms, {len(edges)} edges, "
           f"{len((drift or {}).get('terms', {}))} drift terms")
 

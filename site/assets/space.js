@@ -87,7 +87,11 @@ export async function mountSpace(stage, ctx) {
   readPalette();
 
   /* ---------- nodes and links ---------- */
-  const concepts = D.concepts.filter((c) => (D.termsByConcept.get(c.id) || []).length);
+  // LLM-added concepts (docs/EXPANSION.md) are drawn only when they have a renaming H1 can test in this corpus;
+  // the rest stay in the cards view, so the atlas keeps a readable size.
+  const inAtlas = (c) => c.status !== 'llm' || (c.h1_all || []).some((r) => r.testable);
+  const concepts = D.concepts.filter((c) => (D.termsByConcept.get(c.id) || []).length && inAtlas(c));
+  const nHidden = D.concepts.filter((c) => (D.termsByConcept.get(c.id) || []).length && !inAtlas(c)).length;
   const NC = concepts.length;
   const laneOf = new Map(concepts.map((c, i) => [c.id, i]));
   const nodes = [];
@@ -574,6 +578,7 @@ export async function mountSpace(stage, ctx) {
   hud.append(
     h('p', { class: 'eyebrow' }, '3D atlas'),
     h('h1', { class: 'sp-title' }, `${nNames} names for ${NC} ideas`),
+    ...(nHidden ? [h('p', { class: 'sp-hint' }, `${nHidden} more LLM-added concepts without a testable renaming are in Cards.`)] : []),
     h('p', { class: 'sp-hint' }, h('span', { class: 'sp-hint-long' }, 'Drag to turn · right-drag to pan · scroll to zoom · click a tag'), h('span', { class: 'sp-hint-short' }, 'Drag to turn · two fingers to pan and zoom · tap a tag')),
   );
   const segBtns = {};

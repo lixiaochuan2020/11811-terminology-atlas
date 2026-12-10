@@ -34,6 +34,7 @@ const S = {
   lastRoute: null,
   corpora: [], // from data/corpora.json; each corpus has its own data/<id>/ folder
   corpus: null,
+  seedSet: 'all', // findings filter: 'all' | 'seed' (expert list) | 'llm' (LLM-added, docs/EXPANSION.md)
 };
 
 /* ---------- small helpers ---------- */
@@ -672,7 +673,8 @@ function conceptCard(c) {
   const code = c.taxonomy && c.taxonomy.primary;
   const shown = ts.slice(0, 6);
   return h('a', { class: 'ccard', href: conceptHref(c.id) },
-    h('div', { class: 'ccard-top' }, h('h3', null, c.label || c.id), code ? h('span', { class: 'pill', title: taxonomyName(code) }, code) : null),
+    h('div', { class: 'ccard-top' }, h('h3', null, c.label || c.id), c.status === 'llm' ? h('span', { class: 'pill', title: 'concept added by the LLM expansion, not yet reviewed' }, 'LLM') : null,
+      code ? h('span', { class: 'pill', title: taxonomyName(code) }, code) : null),
     h('div', { class: 'terms' }, shown.map((t) => h('span', null, h('i', { class: 'dot', style: `background:${langColor(t.lang)}` }), h('span', { lang: langAttr(t.lang) }, t.surface))),
       ts.length > shown.length ? h('span', null, `+${ts.length - shown.length} more`) : null),
     sparkline(c),
@@ -956,9 +958,14 @@ function tokLabel(tk) {
   const D = S.D;
   return (D.drift && D.drift.terms[tk] && D.drift.terms[tk].label) || tokText(tk);
 }
+const provOf = (x) => (x && x.provenance) || 'seed';
+const inSeedSet = (x) => S.seedSet === 'all' || provOf(x) === S.seedSet;
+function hasLLMPairs() {
+  return S.D.concepts.some((c) => (c.h1_all || []).some((r) => provOf(r) === 'llm'));
+}
 function h1Pairs() {
   const out = [];
-  for (const c of S.D.concepts) for (const r of c.h1_all || []) out.push({ ...r, c });
+  for (const c of S.D.concepts) for (const r of c.h1_all || []) if (inSeedSet(r)) out.push({ ...r, c });
   return out;
 }
 function bestAnalogies() {
@@ -968,7 +975,7 @@ function bestAnalogies() {
   const pi = (p) => periods.indexOf(p);
   const best = new Map();
   for (const a of D.drift.analogies || []) {
-    if (!a.expected || !isNum(a.hit_rank) || pi(a.to_period) >= pi(a.from_period)) continue;
+    if (!a.expected || !isNum(a.hit_rank) || pi(a.to_period) >= pi(a.from_period) || !inSeedSet(a)) continue;
     const k = `${a.query}>${a.expected}`;
     if (!best.has(k) || a.hit_rank < best.get(k).hit_rank) best.set(k, a);
   }
@@ -979,7 +986,8 @@ function findingStats() {
   const tied = pairs.filter((r) => isNum(r.gap_years));
   const within3 = tied.filter((r) => Math.abs(r.gap_years) <= 3).length;
   const med = tied.length ? d3.median(tied, (r) => Math.abs(r.gap_years)) : null;
-  const ev = (S.D.drift && S.D.drift.model && S.D.drift.model.analogy_eval) || null;
+  const m = (S.D.drift && S.D.drift.model) || {};
+  const ev = (S.seedSet === 'all' ? m.analogy_eval : (m.analogy_eval_by_provenance || {})[S.seedSet]) || null;
   return { pairs, tied, within3, med, ev };
 }
 function openAnalogy(a) {
@@ -1015,6 +1023,20 @@ function viewFindings() {
   const nDocs = (D.meta.sources || []).reduce((a, s) => a + (s.n_docs || 0), 0);
   page.append(h('div', { class: 'section-title' }, h('h2', null, 'Findings'),
     h('p', null, `What the pipeline finds in ${fmtInt(nDocs)} English papers (${corpusPhrase()}). The Chinese comparison (H2) and the extraction-quality study (H3) need data that is not in yet.`)));
+  if (hasLLMPairs()) {
+    const opts = [['all', 'All renamings'], ['seed', 'Expert list'], ['llm', 'LLM-added']];
+    const seg = h('div', { class: 'seg', role: 'group', 'aria-label': 'Seed list' }, opts.map(([v, label]) => h('button', {
+      type: 'button', 'aria-pressed': String(S.seedSet === v),
+      onclick: () => {
+        S.seedSet = v;
+        try { localStorage.setItem('atlas-seedset', v); } catch (e) { /* ignore */ }
+        const y = window.scrollY; S.lastRoute = null; render(); window.scrollTo(0, y);
+      } }, label)));
+    page.append(h('div', { class: 'seed-filter' }, h('span', { class: 'muted' }, 'Seed list'), seg,
+      h('span', { class: 'muted seed-note' }, S.seedSet === 'llm'
+        ? 'Renamings proposed and checked by an LLM, kept only if both names occur in the corpora. Not yet reviewed by the team.'
+        : S.seedSet === 'seed' ? 'The hand-written seed list.' : 'Hand-written list plus LLM-added renamings.')));
+  }
   const kpi = (big, label, sub) => h('div', { class: 'kpi' }, h('div', { class: 'kpi-big' }, big), h('div', { class: 'kpi-label' }, label), sub ? h('div', { class: 'kpi-sub' }, sub) : null);
   const ev = st.ev;
   page.append(h('div', { class: 'kpis' },
@@ -1041,7 +1063,8 @@ function viewFindings() {
     const ev1 = r.nearest_event && isNum(r.nearest_event.year) ? r.nearest_event : null;
     const gap = isNum(r.gap_years) ? `${r.gap_years > 0 ? '+' : ''}${r.gap_years} yr` : null;
     return h('a', { class: 'h1-card', href: conceptHref(r.concept_id) },
-      h('div', { class: 'h1-card-top' }, h('span', { class: 'h1-old' }, termName(r.from)), h('span', { class: 'arrow' }, '→'), h('span', { class: 'h1-new' }, termName(r.to))),
+      h('div', { class: 'h1-card-top' }, h('span', { class: 'h1-old' }, termName(r.from)), h('span', { class: 'arrow' }, '→'), h('span', { class: 'h1-new' }, termName(r.to)),
+        provOf(r) === 'llm' ? h('span', { class: 'pill', title: 'added by the LLM expansion, not yet reviewed' }, 'LLM') : null),
       h1Mini(r),
       h('div', { class: 'h1-facts' },
         h('span', null, 'change point ', h('b', null, r.change_year ?? '–')),
@@ -1085,7 +1108,10 @@ function viewFindings() {
 function caveats() {
   const D = S.D;
   const src = (D.meta.sources || [])[0] || {};
-  const out = ['The seed list (28 concepts, 110 names) and the event years were drafted by the pipeline team from domain knowledge. The MSE teammates have not reviewed them yet.'];
+  const nSeed = D.concepts.filter((c) => c.status !== 'llm').length;
+  const nSeedNames = D.terms.filter((t) => t.provenance !== 'llm').length;
+  const out = [`The expert seed list (${fmtInt(nSeed)} concepts, ${fmtInt(nSeedNames)} names) and its event years were written by the team from domain knowledge and extended in December 2026; not every entry has been checked yet. It is English-only.`];
+  if (D.terms.some((t) => t.provenance === 'llm')) out.push('The LLM-added renamings are a separate list. An LLM proposed and checked them, and the team has not reviewed them yet.');
   if (src.id === 'abstracts') {
     out.push('Counts come from 38 metals journals at Elsevier and Springer Nature chosen by the team. 18,260 of the 61,900 papers are on metal additive manufacturing, so AM names have far more papers than other concepts.');
   } else if (src.id === 'fulltext') {
@@ -1965,6 +1991,7 @@ async function boot() {
     S.corpora = index.corpora;
     let saved = null;
     try { saved = localStorage.getItem('atlas-corpus'); } catch (e) { /* storage unavailable */ }
+    try { const ss = localStorage.getItem('atlas-seedset'); if (['all', 'seed', 'llm'].includes(ss)) S.seedSet = ss; } catch (e) { /* ignore */ }
     S.corpus = (S.corpora.find((c) => c.id === saved) || S.corpora.find((c) => c.id === index.default) || S.corpora[0]).id;
     setupCorpusPicker();
   }

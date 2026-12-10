@@ -1,3 +1,5 @@
+import textwrap
+
 from mlp.match import Matcher
 from mlp.seeds import load_seeds
 
@@ -39,10 +41,19 @@ def test_needs_context_term():
     assert "t.en.texture" in found("Rolling texture and recrystallization in copper")
 
 
-def test_chinese_substring():
-    assert "t.zh.选区激光熔化" in found("采用选区激光熔化技术制备钛合金")
-    assert "t.zh.马氏体" in found("板条马氏体的回火行为")
-    assert "t.zh.回火" in found("板条马氏体的回火行为")
+def test_chinese_substring(tmp_path):
+    # the expert list is English-only since 2026-12, so the Chinese matcher is tested on its own list
+    f = tmp_path / "zh.yaml"
+    f.write_text(textwrap.dedent("""
+        concepts:
+          - {id: c.lpbf, label: LPBF, terms: [{surface: 选区激光熔化, lang: zh}]}
+          - {id: c.mart, label: Martensite, terms: [{surface: 马氏体, lang: zh}]}
+          - {id: c.temper, label: Tempering, terms: [{surface: 回火, lang: zh}]}
+    """))
+    m = Matcher(load_seeds(path=f, sets=["expert"]))
+    zh = lambda title: {x["term_id"] for x in m.match_doc({"title": title, "abstract": ""})}
+    assert "t.zh.选区激光熔化" in zh("采用选区激光熔化技术制备钛合金")
+    assert {"t.zh.马氏体", "t.zh.回火"} <= zh("板条马氏体的回火行为")
 
 
 def test_longest_match_wins():

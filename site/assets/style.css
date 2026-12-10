@@ -352,6 +352,8 @@ body.is-switching .main { opacity: 0.45; transition: opacity 0.15s; pointer-even
 }
 .seg button + button { border-left: 1px solid var(--line-strong); }
 .seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+.seed-filter { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; margin: 0 0 1.25rem; }
+.seed-filter .seed-note { font-size: .85rem; flex: 1 1 16rem; min-width: 0; }
 .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .select {
   font: inherit; font-size: var(--fs-sm); color: var(--fg); background: var(--surface); border: 1px solid var(--line-strong);
